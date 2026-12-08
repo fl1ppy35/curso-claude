@@ -5,6 +5,8 @@
 window.CURSO = {
   titulo: "Claude 101 em português",
   subtitulo: "Do primeiro prompt ao uso diário: projetos, artefatos, skills, conectores e Research.",
+  revisao: "Conteúdo conferido com o curso oficial em dezembro de 2026.",
+  versaoQuiz: 2,
   alunos: [
     { id: "felipe", nome: "Felipe" },
     { id: "arthur", nome: "Arthur" },
@@ -63,7 +65,7 @@ window.CURSO = {
 <li><b>O Claude é um assistente de IA para a vida e para o trabalho.</b> Ele foi treinado para seguir um conjunto de princípios: evitar respostas tóxicas ou discriminatórias, não ajudar em atividades ilegais ou antiéticas e agir de forma segura e útil. A Anthropic chama essa abordagem de <i>Constitutional AI</i> (IA constitucional): o modelo aprende a se alinhar a valores humanos e a agir com transparência.</li>
 <li><b>Ele é mais que um chatbot.</b> Resumir, pesquisar, escrever junto com você, responder perguntas, programar, analisar dados. Pense no Claude como alguém com quem você pensa em voz alta sobre um problema difícil, não só como uma caixa que devolve respostas curtas.</li>
 <li><b>Ele aceita direção.</b> Você pode pedir um tom, uma personalidade, um formato. Comparado a outras ferramentas, ele tende a ser mais fácil de conduzir e menos propenso a sair do trilho, então você gasta menos esforço para chegar no resultado que quer.</li>
-<li><b>Ele está onde você está.</b> Os aplicativos do Claude existem em todos os planos (Free, Pro, Max, Team e Enterprise). Conversas, projetos, memória e preferências sincronizam entre os aparelhos quando você está logado: navegador, app de computador e app de celular.</li>
+<li><b>Ele está onde você está.</b> Os aplicativos do Claude existem em todos os planos (Free, Pro, Max, Ultra, Team e Enterprise). Conversas, projetos, memória e preferências sincronizam entre os aparelhos quando você está logado: navegador, app de computador e app de celular.</li>
 </ul>`,
         },
         {
@@ -75,7 +77,7 @@ window.CURSO = {
 <dt>Pesquisa e análise</dt><dd>Explorar ângulos, juntar achados, analisar dados. Você pode enviar documentos inteiros: a "janela de contexto" do Claude comporta mais de 200 mil tokens (por volta de 500 páginas de texto), chegando a 1 milhão de tokens nos planos pagos com modelos compatíveis.</dd>
 <dt>Programação</dt><dd>Uma das maiores forças do Claude. Ele escreve, corrige e explica código em várias linguagens.</dd>
 <dt>Raciocínio e resolução de problemas</dt><dd>Matemática, análise estratégica, decisões complexas. O Claude pode responder na hora ou parar para raciocinar antes, um recurso chamado <b>Thinking</b> (pensamento estendido), útil quando o problema pede cuidado.</dd>
-<dt>Aprender coisas novas</dt><dd>Ele se adapta ao seu ritmo. Existe ainda o <b>modo de aprendizado</b>, que guia o seu raciocínio em vez de entregar a resposta pronta, bom para estudar de verdade.</dd>
+<dt>Aprender coisas novas</dt><dd>Ele se adapta ao seu ritmo. Você também pode pedir que ele <b>guie o seu raciocínio</b> com perguntas, em vez de entregar a resposta pronta. É o melhor jeito de usar para estudar de verdade.</dd>
 </dl>`,
         },
         {
@@ -110,30 +112,35 @@ window.CURSO = {
         {
           p: "Qual destas frases descreve melhor o Claude?",
           o: [
-            "Um buscador que devolve links da internet",
-            "Um assistente de IA que atua como parceiro de raciocínio em tarefas variadas",
-            "Um corretor ortográfico avançado",
-            "Um programa que só responde perguntas de sim ou não",
+            "Um buscador que devolve uma lista de links sobre o assunto",
+            "Um assistente de IA que ajuda a pensar, escrever e analisar",
+            "Um corretor de texto que só aponta erros de ortografia",
+            "Um programa que responde apenas perguntas de sim ou não",
           ],
           r: 1,
-          e: "O Claude conversa, escreve, analisa, programa e raciocina. A ideia de \"parceiro de raciocínio\" é o que o diferencia de um chatbot simples.",
+          e: "O Claude conversa, escreve, analisa, programa e raciocina junto com você. A ideia de parceiro de raciocínio é o que o diferencia de um chatbot simples.",
         },
         {
           p: "O que significa dizer que o Claude tem uma janela de contexto grande?",
           o: [
-            "Ele consegue abrir várias janelas do navegador ao mesmo tempo",
-            "Ele lembra de tudo para sempre, sem limites",
-            "Ele consegue considerar muito material de uma vez (centenas de páginas) dentro de uma mesma conversa",
-            "Ele responde mais rápido que outros modelos",
+            "Ele abre várias janelas do navegador e lê todas ao mesmo tempo",
+            "Ele guarda para sempre tudo o que foi dito em qualquer conversa",
+            "Ele considera muito material de uma vez, na casa de centenas de páginas",
+            "Ele responde bem mais rápido sempre que a pergunta inteira cabe em uma linha",
           ],
           r: 2,
-          e: "A janela de contexto é a quantidade de texto que o modelo consegue considerar de uma vez: mais de 200 mil tokens, algo como 500 páginas.",
+          e: "A janela de contexto é a quantidade de texto que o modelo considera de uma vez numa conversa: mais de 200 mil tokens, algo como 500 páginas.",
         },
         {
-          p: "Qual é a forma principal de usar o Claude que este curso acompanha?",
-          o: ["Claude Code no terminal", "Claude Tag no Slack", "Claude.ai e seus apps de computador e celular", "Claude dentro do Excel"],
-          r: 2,
-          e: "Claude.ai (com os apps) é a porta de entrada e o foco do curso. As outras ferramentas aparecem na aula 12.",
+          p: "Você quer estudar para uma prova sem receber a resposta pronta. O que dá para pedir ao Claude?",
+          o: [
+            "Que guie o seu raciocínio com perguntas, sem entregar a resposta",
+            "Que resolva tudo sozinho e mande só o resultado final para você copiar",
+            "Que apague a memória, porque ela atrapalha quem está aprendendo",
+            "Nada: ele só funciona entregando a resposta completa de uma vez",
+          ],
+          r: 0,
+          e: "Você pode pedir que o Claude conduza o seu raciocínio em vez de dar a resposta. É o jeito de usar que faz você aprender de verdade.",
         },
       ],
     },
@@ -165,7 +172,9 @@ window.CURSO = {
           h: "A interface",
           html: `
 <p>Ao abrir o Claude você vê uma caixa de texto na parte de baixo. Na barra lateral ficam o botão de nova conversa, o histórico, os <b>Projetos</b> (conversas organizadas com contexto permanente) e os <b>Artefatos</b> (as coisas que você cria com o Claude). Os dois têm aulas próprias mais à frente.</p>
-<p>Embaixo da caixa de texto aparece o <b>modelo</b> em uso. Em geral o Sonnet é o padrão do dia a dia; o Opus é o mais capaz para tarefas complexas. Trocar de modelo abre uma conversa nova. No mesmo menu você liga o <b>Thinking</b>, que faz o Claude raciocinar antes de responder (mais lento, melhor para problemas difíceis).</p>`,
+<p>Na caixa de mensagem aparece o <b>modelo</b> em uso. A lista de modelos muda com o tempo, nem todo modelo está em todo plano, e dá para trocar no meio da conversa. Clicando no nome do modelo você encontra o <b>Esforço</b>, que regula quanto o Claude raciocina antes de responder: nos modelos mais novos o raciocínio fica sempre ligado, e um esforço menor dá respostas mais rápidas. Alguns modelos mais antigos têm um botão de Thinking no lugar.</p>
+<p>O botão <b>+</b> da caixa de mensagem reúne anexos, conectores e o Research. Na versão mais nova do Claude não existe um botão separado de busca na web: ele pesquisa quando isso ajuda.</p>
+<p class="nota"><b>Sobre os nomes de menu:</b> este curso traduz os nomes que aparecem no curso oficial em inglês. No seu aparelho eles podem estar em inglês ou com outra tradução, e a Anthropic muda a tela com frequência. Se não achar um item, use a busca dentro de Configurações.</p>`,
         },
         {
           h: "O que é um bom prompt",
@@ -195,7 +204,7 @@ window.CURSO = {
 <li>Subir uma planilha de gastos e pedir as tendências dos últimos meses.</li>
 <li>Enviar um trecho de código e pedir uma explicação ou a causa de um erro.</li>
 </ul>
-<p class="nota"><b>Dica:</b> se quiser que o Claude leve em conta uma preferência em toda conversa (por exemplo, "responda sempre em português do Brasil, de forma direta"), configure em <i>Configurações › Conta › Instruções para o Claude</i>.</p>`,
+<p class="nota"><b>Dica:</b> se quiser que o Claude leve em conta uma preferência em toda conversa (por exemplo, "responda sempre em português do Brasil, de forma direta"), clique no seu nome, no canto inferior esquerdo, abra <i>Configurações</i> e procure por <i>Instruções</i>. O que você escrever ali vale para toda conversa.</p>`,
         },
         {
           h: "Iterando sobre as respostas",
@@ -213,7 +222,7 @@ window.CURSO = {
           html: `
 <p>Dois recursos fazem o Claude funcionar melhor para você com o tempo:</p>
 <ul class="pontos">
-<li><b>Memória.</b> O Claude guarda automaticamente contexto importante das conversas: o que você faz, preferências, decisões passadas. Você pode ver, editar ou apagar qualquer lembrança em Configurações, e a memória sincroniza entre aparelhos.</li>
+<li><b>Memória.</b> O Claude guarda contexto importante das conversas: o que você faz, preferências, decisões passadas. Para ligar, desligar, rever ou apagar lembranças, abra Configurações e procure por <i>Memória</i>. Nos planos pessoais, confira se ela está ligada, se quiser que ele lembre. A memória sincroniza entre aparelhos.</li>
 <li><b>Skills.</b> Conjuntos de instruções reutilizáveis que ensinam ao Claude como fazer um tipo de tarefa, aplicados automaticamente quando fazem sentido. A aula 7 mostra como ativar e criar as suas.</li>
 </ul>`,
         },
@@ -236,31 +245,36 @@ window.CURSO = {
       quiz: [
         {
           p: "Quais são as três partes de um bom prompt, segundo o curso?",
-          o: ["Pergunta, resposta e conclusão", "Cenário, tarefa e regras", "Título, corpo e assinatura", "Modelo, temperatura e tokens"],
+          o: [
+            "Pergunta, resposta e conclusão",
+            "Cenário, tarefa e regras",
+            "Título, corpo e assinatura",
+            "Modelo, esforço e tamanho",
+          ],
           r: 1,
           e: "Cenário (quem você é e o que quer), tarefa (a ação pedida) e regras (tom, formato, exemplos).",
         },
         {
           p: "A primeira resposta do Claude não ficou como você queria. Qual é a melhor atitude?",
           o: [
-            "Desistir e fazer à mão",
-            "Repetir o mesmo prompt até dar certo",
-            "Dar feedback específico ou editar o prompt e continuar a conversa",
-            "Trocar de modelo imediatamente",
+            "Desistir do Claude e fazer a tarefa inteira à mão, do seu jeito",
+            "Mandar o mesmo prompt de novo, várias vezes seguidas",
+            "Dizer o que mudar, ou editar o prompt, e seguir a conversa",
+            "Trocar de modelo na hora, sem mexer em nada do pedido",
           ],
           r: 2,
-          e: "A conversa é iterativa. Feedback específico (\"deixa mais curto e menos formal\") ou editar o prompt pelo lápis costuma resolver.",
+          e: "A conversa é iterativa. Um feedback específico, como \"deixa mais curto e menos formal\", ou editar o prompt pelo lápis costuma resolver.",
         },
         {
           p: "O que a Memória do Claude faz?",
           o: [
-            "Guarda contexto importante das conversas para você não precisar repetir, com controle seu em Configurações",
-            "Salva cópias de todos os seus arquivos na nuvem",
-            "Lembra as senhas dos sites que você usa",
-            "Registra o histórico de navegação do seu computador",
+            "Guarda contexto das conversas para você não repetir tudo de novo",
+            "Salva na nuvem uma cópia de todos os arquivos que estão no seu computador",
+            "Lembra as senhas dos sites em que você entra pelo navegador",
+            "Registra o histórico de páginas que você visitou na internet",
           ],
           r: 0,
-          e: "A memória guarda contexto como seu papel e preferências. Você pode revisar, editar ou apagar tudo em Configurações.",
+          e: "A memória guarda contexto como o que você faz e as suas preferências. Você liga, desliga, revisa e apaga tudo em Configurações.",
         },
       ],
     },
@@ -343,31 +357,36 @@ window.CURSO = {
       quiz: [
         {
           p: "A resposta do Claude ficou genérica demais. Qual é a causa mais provável?",
-          o: ["O modelo está com defeito", "Faltou contexto sobre a sua situação no prompt", "Você usou o modelo errado", "A conversa está longa demais"],
+          o: [
+            "O modelo travou e precisa ser reiniciado",
+            "Faltou contexto sobre a sua situação no pedido",
+            "O modelo escolhido é fraco demais para a tarefa",
+            "A conversa ficou longa e o Claude se perdeu",
+          ],
           r: 1,
-          e: "Resposta genérica quase sempre é sinal de prompt genérico. Diga para quem é, qual o seu papel e quais as restrições.",
+          e: "Resposta genérica quase sempre é sinal de pedido genérico. Diga para quem é, qual o seu papel e quais as restrições.",
         },
         {
           p: "Quais são as quatro competências do Framework 4D de Fluência em IA?",
           o: [
             "Dados, Design, Desenvolvimento e Distribuição",
             "Delegação, Descrição, Discernimento e Diligência",
-            "Definir, Decidir, Delegar e Descansar",
+            "Definição, Decisão, Dedicação e Disciplina",
             "Descrição, Depuração, Documentação e Deploy",
           ],
           r: 1,
           e: "Delegação (o que vai para a IA), Descrição (como comunicar), Discernimento (avaliar o resultado) e Diligência (uso responsável).",
         },
         {
-          p: "O que é uma eval simples, no sentido usado pelo curso?",
+          p: "Você quer saber se dá para confiar no Claude para resumir as suas reuniões. O que seria uma eval simples?",
           o: [
-            "Um teste de velocidade do modelo",
-            "Comparar as respostas do Claude com exemplos que você já fez e conhece, para ver se dá para delegar",
-            "Uma prova que o Claude aplica em você",
-            "Um relatório automático gerado pela Anthropic",
+            "Medir quantos segundos ele leva para responder a cada pedido",
+            "Comparar o que ele produz com resumos que você mesmo já fez",
+            "Pedir que ele mesmo dê uma nota para a própria resposta",
+            "Ler um relatório de desempenho publicado pela Anthropic",
           ],
           r: 1,
-          e: "Você pega tarefas cujo resultado já conhece, pede ao Claude e compara. Assim descobre o que ele faz bem e o que precisa de mais contexto.",
+          e: "Você pega tarefas cujo resultado já conhece, pede ao Claude e compara. Assim descobre o que ele faz bem e onde precisa de mais contexto ou de revisão.",
         },
       ],
     },
@@ -392,7 +411,7 @@ window.CURSO = {
 <dt>Entregar o trabalho ao Claude</dt><dd>Você descreve um resultado (um relatório pronto, um arquivo formatado, uma tarefa que roda toda segunda) e ele planeja, executa e volta com a entrega. Você revisa o plano e o resultado, sem costurar os passos. <b>No app: Cowork.</b></dd>
 <dt>Construir software com o Claude Code</dt><dd>O Claude trabalha direto numa base de código: lê, escreve, testa, roda comandos. Feito para quem programa. <b>No app: a aba Code.</b></dd>
 </dl>
-<p class="nota">Em 2026 a Anthropic começou a unificar o Cowork dentro do próprio Claude. O nome pode mudar na tela, mas a ideia (entregar a tarefa inteira) continua a mesma.</p>`,
+<p class="nota"><b>Como saber qual tela você tem:</b> abra uma conversa nova e olhe a caixa de mensagem. Se aparecerem as opções "Chat" e "Cowork", o turno a turno fica no Chat e a entrega fica no Cowork. Se não aparecerem, você está na versão nova do Claude: os dois tipos de trabalho acontecem em qualquer conversa, e você entrega a tarefa só descrevendo o resultado que quer. Nesse caso, leia "Chat" e "Cowork" neste curso como dois tipos de trabalho, não dois lugares. Entregar trabalho exige um plano pago.</p>`,
         },
         {
           h: "Turno a turno (Chat)",
@@ -403,7 +422,7 @@ window.CURSO = {
 <li><b>Você quer ficar dentro.</b> Redigir, editar, pensar em voz alta: o valor está no seu julgamento a cada turno.</li>
 <li><b>É rápido.</b> Uma dúvida, uma reescrita, um "o que isso significa?".</li>
 </ul>
-<p>Rodando no computador, o Chat ganha alguns extras: <b>entrada rápida</b> (no Mac, toque duas vezes na tecla Option para abrir o Claude por cima de qualquer app), <b>captura de tela e compartilhamento de janela</b> para ele ver o que você vê, <b>ditado</b> por voz e <b>conectores locais</b>.</p>`,
+<p>Rodando no computador, o Chat ganha alguns extras: <b>entrada rápida</b> (no Mac, toque duas vezes na tecla Option, digite ali mesmo e a conversa abre na janela do Claude), <b>captura de tela e compartilhamento de janela</b> para ele ver o que você vê, <b>ditado</b> por voz e <b>conectores locais</b>.</p>`,
         },
         {
           h: "Entregar o trabalho (Cowork)",
@@ -416,8 +435,8 @@ window.CURSO = {
 <li><b>Deve rodar num horário</b> ou enquanto você faz outra coisa: um resumo toda sexta, um briefing na segunda de manhã.</li>
 </ul>
 <p>Entregar não é se afastar: antes de começar, o Claude pode fazer perguntas para fechar o escopo e mostra o plano. Enquanto trabalha, você acompanha e pode redirecionar. E quando está configurado para pedir antes de agir, ele para e aguarda a sua aprovação nas ações que importam, como enviar um e-mail.</p>
-<p>O que o Cowork oferece: <b>acesso a pastas</b> (ele lê e salva de volta no mesmo lugar), <b>tarefas agendadas</b> (rodam mesmo com o computador fechado, exceto as que precisam de arquivos locais), <b>subagentes</b> (divide um trabalho grande em partes paralelas), <b>projetos</b>, <b>uso do navegador</b> com o Claude no Chrome, <b>uso do computador</b> (clicar, digitar, abrir apps, pedindo permissão a cada app) e <b>plugins</b>, pacotes prontos de skills e conectores para um tipo de trabalho.</p>
-<p class="nota">Disponível nos planos Pro, Max, Team e Enterprise.</p>`,
+<p>O que o Cowork oferece: <b>acesso a pastas</b> (ele lê e salva de volta no mesmo lugar), <b>tarefas agendadas</b> (rodam mesmo com o computador fechado; se a tarefa usa arquivos do seu computador, deixe o app aberto), <b>subagentes</b> (divide um trabalho grande em partes paralelas), <b>projetos</b>, <b>uso do navegador</b> com o Claude no Chrome, <b>uso do computador</b> (clicar, digitar, abrir apps, pedindo permissão a cada app; nem todo plano inclui) e <b>plugins</b>, pacotes prontos de skills e conectores para um tipo de trabalho.</p>
+<p class="nota">Disponível nos planos pagos (Pro, Max, Ultra, Team e Enterprise). Pastas locais e uso do computador precisam do app de computador aberto.</p>`,
         },
         {
           h: "Construir software (Code)",
@@ -460,31 +479,36 @@ window.CURSO = {
       quiz: [
         {
           p: "Você quer que o Claude leia uma pasta com 50 documentos e salve um resumo em PDF na mesma pasta. Qual forma de trabalho é essa?",
-          o: ["Turno a turno, no Chat", "Entregar o trabalho, no Cowork", "Construir software, na aba Code", "Nenhuma: o Claude não lê pastas"],
+          o: [
+            "Turno a turno, numa conversa comum",
+            "Entregar o trabalho, como no Cowork",
+            "Construir software, na aba Code",
+            "Nenhuma, o Claude não lê pastas",
+          ],
           r: 1,
-          e: "Vários passos, arquivos prontos salvos onde você precisa: é um trabalho entregue ao Claude, que vive no Cowork.",
+          e: "Vários passos e arquivos prontos salvos onde você precisa: é um trabalho entregue ao Claude.",
         },
         {
           p: "Qual destas é uma característica do trabalho turno a turno?",
           o: [
-            "A tarefa roda num horário agendado",
-            "O resultado são arquivos salvos numa pasta",
+            "A tarefa roda sozinha num horário agendado",
+            "O resultado são arquivos salvos numa pasta do computador",
             "A resposta de agora muda a sua próxima pergunta",
-            "O Claude altera e testa código no repositório",
+            "O Claude altera e testa código num repositório",
           ],
           r: 2,
           e: "No turno a turno o valor está na troca: cada resposta abre a próxima pergunta, e você fica dentro do processo.",
         },
         {
-          p: "O que acontece quando o Claude no Cowork está configurado para pedir antes de agir?",
+          p: "O que acontece quando o Claude está configurado para pedir antes de agir numa tarefa entregue?",
           o: [
-            "Ele não faz nada sem que você digite cada comando",
-            "Ele para e aguarda a sua aprovação nas ações que importam, como enviar um e-mail",
-            "Ele envia um relatório por e-mail ao final",
-            "Ele desliga os conectores",
+            "Ele só anda quando você digita cada comando, um por um",
+            "Ele para e espera a sua aprovação nas ações que importam",
+            "Ele termina tudo e manda um relatório por e-mail no final",
+            "Ele desliga os conectores e trabalha só com o que já tem",
           ],
           r: 1,
-          e: "Entregar o trabalho não é perder o controle: o Claude mostra o plano e para nas ações importantes para você aprovar.",
+          e: "Entregar o trabalho não é perder o controle: o Claude mostra o plano e para nas ações importantes, como enviar um e-mail, até você aprovar.",
         },
       ],
     },
@@ -529,8 +553,8 @@ window.CURSO = {
           html: `
 <ol class="passos">
 <li><b>Crie o projeto.</b> Na barra lateral, clique em <i>Projetos</i> (ou vá a claude.ai/projects) e em <i>+ Novo projeto</i>. Dê um nome descritivo e uma descrição curta. A descrição é para você e para quem mais entrar; o Claude não a lê diretamente.</li>
-<li><b>Escreva as instruções.</b> Clique em <i>Instruções</i>. Boas instruções trazem contexto ("este projeto é para organizar a reforma da cozinha"), processo ("quando eu mandar um orçamento, compare com os anteriores antes de opinar"), tom ("direto, sem jargão") e exigências ("sempre mostre valores em reais"). Salve. Elas valem para toda conversa do projeto e podem automatizar fluxos: "quando eu subir uma ata de reunião, faça um resumo neste modelo".</li>
-<li><b>Monte a base de conhecimento.</b> No menu de arquivos, à direita, clique em <i>+</i>. Aceita PDF, DOCX, CSV, TXT, HTML e mais, ou conecte o Google Drive. Suba referências, materiais de fundo, exemplos do que quer que ele imite, especificações.</li>
+<li><b>Escreva as instruções.</b> Clique em <i>Adicionar</i>, ou no <i>+</i>, ao lado de <i>Instruções</i>. Boas instruções trazem contexto ("este projeto é para organizar a reforma da cozinha"), processo ("quando eu mandar um orçamento, compare com os anteriores antes de opinar"), tom ("direto, sem jargão") e exigências ("sempre mostre valores em reais"). Salve. Elas valem para toda conversa do projeto e podem automatizar fluxos: "quando eu subir uma ata de reunião, faça um resumo neste modelo".</li>
+<li><b>Monte a base de conhecimento.</b> Ela fica à direita na página do projeto, em <i>Contexto</i> ou <i>Arquivos</i>; clique em <i>Adicionar</i> ou no <i>+</i>. Aceita PDF, DOCX, CSV, TXT, HTML e mais. Arquivos do Google Drive entram pelo mesmo menu, depois que o Drive estiver conectado (aula 8) e só em projetos privados. Suba referências, materiais de fundo, exemplos do que quer que ele imite, especificações.</li>
 </ol>
 <p class="nota"><b>Dica:</b> nomeie os arquivos de forma descritiva. "Orcamento-marcenaria-set-2026.pdf" ajuda o Claude a achar a informação certa; "documento1.pdf" não.</p>`,
         },
@@ -543,7 +567,7 @@ window.CURSO = {
         {
           h: "Colaboração (Team e Enterprise)",
           html: `
-<p>Ao compartilhar, há três níveis: <b>pode ver</b> (lê, consulta a base e conversa, mas não altera), <b>pode editar</b> (muda instruções, atualiza a base, gerencia membros) e <b>dono</b> (controla tudo, inclusive quem vê). Para compartilhar, abra o projeto, clique em <i>Compartilhar</i>, adicione pessoas por nome ou e-mail ou libere para toda a organização. Quem recebe encontra o projeto na aba <i>Compartilhados comigo</i>.</p>
+<p>Ao compartilhar, há três níveis: <b>pode ver</b> (lê, consulta a base e conversa, mas não altera), <b>pode editar</b> (muda instruções, atualiza a base, gerencia membros) e <b>dono</b> (controla tudo, inclusive quem vê). Para compartilhar, abra o projeto, clique em <i>Compartilhar</i>, adicione pessoas por nome ou e-mail ou libere para toda a organização. Quem recebe encontra o projeto na aba <i>Compartilhados com você</i>.</p>
 <p class="nota">Em planos pessoais (Free, Pro, Max) o projeto é só seu. A base de conhecimento continua valendo a pena mesmo assim.</p>`,
         },
         {
@@ -576,35 +600,35 @@ window.CURSO = {
         {
           p: "Qual é a diferença entre anexar um arquivo numa conversa e colocá-lo na base de conhecimento do projeto?",
           o: [
-            "Não há diferença",
-            "Na base, o arquivo vale para todas as conversas do projeto; anexado, vale só naquela conversa",
-            "Anexado, o Claude lê melhor",
-            "A base aceita só PDF",
+            "Nenhuma: nos dois casos ele vale para todas as conversas",
+            "Na base vale para o projeto todo; anexado, só naquela conversa",
+            "Anexado o Claude lê com atenção; na base ele só passa o olho rápido",
+            "A base aceita apenas PDF; a conversa aceita qualquer arquivo",
           ],
           r: 1,
-          e: "A base de conhecimento é consultada em toda conversa do projeto. Um anexo na conversa fica separado, útil para um exemplo pontual.",
+          e: "A base de conhecimento é consultada em toda conversa do projeto. Um anexo fica só naquela conversa, o que é útil para um exemplo pontual.",
         },
         {
           p: "O que as instruções do projeto fazem?",
           o: [
             "Explicam o projeto para outras pessoas, sem efeito no Claude",
-            "Orientam o comportamento do Claude em todas as conversas do projeto (tom, formato, regras)",
-            "Definem a senha do projeto",
-            "Escolhem o modelo usado",
+            "Orientam o Claude em todas as conversas daquele projeto",
+            "Definem uma senha para proteger os arquivos do projeto",
+            "Escolhem qual modelo vai responder dentro do projeto",
           ],
           r: 1,
-          e: "As instruções valem para toda conversa ali dentro. A descrição, essa sim, é só para pessoas.",
+          e: "As instruções valem para toda conversa ali dentro: tom, formato, regras. A descrição, essa sim, é só para pessoas.",
         },
         {
           p: "O que acontece quando a base de conhecimento fica grande demais para a janela de contexto?",
           o: [
-            "O projeto para de aceitar arquivos",
-            "O Claude passa a buscar só os trechos relevantes (RAG), ampliando a capacidade em até 10 vezes",
-            "O Claude apaga os arquivos mais antigos",
-            "É preciso criar outro projeto",
+            "O projeto trava e deixa de aceitar arquivos novos",
+            "O Claude busca só os trechos que importam para a pergunta",
+            "O Claude apaga os arquivos mais antigos para abrir espaço aos novos",
+            "Você precisa dividir tudo em dois ou mais projetos",
           ],
           r: 1,
-          e: "É o modo RAG: em vez de carregar tudo, ele recupera o que importa para cada pergunta.",
+          e: "É o modo RAG: em vez de carregar tudo, ele recupera o que importa para cada pergunta, ampliando a capacidade em até 10 vezes.",
         },
       ],
     },
@@ -616,7 +640,7 @@ window.CURSO = {
       resumo: "Artefatos são as coisas que você cria com o Claude: documentos, apresentações, designs, painéis, protótipos. Onde ficam, como editar e como compartilhar.",
       objetivos: [
         "Explicar o que são artefatos e onde as suas criações ficam guardadas",
-        "Criar designs, apresentações e documentos vivos como artefatos (planos pagos)",
+        "Criar designs, apresentações e documentos vivos como artefatos",
         "Editar um artefato direto, por comentário ou pedindo na conversa",
         "Compartilhar um artefato e controlar quem vê e quem edita",
       ],
@@ -626,7 +650,7 @@ window.CURSO = {
           html: `
 <p>Um artefato é uma saída que fica de pé sozinha: um documento, uma apresentação, um design, um painel, um protótipo. Em vez de um bloco de texto ou código perdido no meio da conversa, você vê a coisa real tomando forma numa janela ao lado, pronta para usar e refinar.</p>
 <p>O Claude cria um artefato quando você pede algo que vai ser editado, reaproveitado ou compartilhado, não só lido uma vez. Se quiser garantir, diga: "crie isso como um artefato".</p>
-<p>Nos planos pagos, o artefato não fica preso à conversa que o criou: tudo o que você faz é salvo na aba <b>Artefatos</b>, para voltar, continuar editando e compartilhar. A conversa é onde você cria; a aba Artefatos é onde as criações moram. (No plano Free, o artefato fica junto da conversa.)</p>
+<p>O artefato não fica preso à conversa que o criou: tudo o que você faz é salvo na aba <b>Artefatos</b>, para voltar, continuar editando e compartilhar. A conversa é onde você cria; a aba Artefatos é onde as criações moram.</p>
 <p class="nota">Esta página do curso é, ela mesma, um artefato: uma página interativa feita com o Claude.</p>`,
         },
         {
@@ -635,11 +659,11 @@ window.CURSO = {
 <p>Para os formatos mais comuns, o Claude tem um jeito dedicado de criar cada um:</p>
 <dl class="lista-def">
 <dt>Claude Design</dt><dd>Trabalho visual: páginas, cartazes, telas de aplicativo, protótipos. Você pode trazer o seu sistema de design para os rascunhos saírem na sua identidade, e editar direto na tela (arrastar, redimensionar, alinhar).</dd>
-<dt>Claude Slides</dt><dd>Apresentações. Passe as anotações ou o relatório que já tem e o Claude estrutura, escreve e monta cada slide. Você edita, coloca as suas imagens, apresenta ali mesmo ou exporta para PowerPoint ou PDF.</dd>
+<dt>Claude Slides</dt><dd>Apresentações. Passe as anotações ou o relatório que já tem e o Claude estrutura, escreve e monta cada slide. Você edita, coloca as suas imagens, apresenta ali mesmo ou exporta para PowerPoint, Google Slides ou PDF.</dd>
 <dt>Claude Docs</dt><dd>Documentos vivos: páginas de texto que você e o Claude escrevem juntos. Ele rascunha na sua frente, faz perguntas e explica escolhas em comentários. Várias pessoas editam ao mesmo tempo e tudo salva sozinho. Ele também traz dados das suas ferramentas conectadas em gráficos dentro da página (uma foto do momento, não um feed ao vivo). Exporta para Google Docs ou .docx.</dd>
 </dl>
 <p>Os três conversam entre si: "transforme este doc numa apresentação", "faça uma página única a partir deste deck".</p>
-<p class="nota"><b>Disponibilidade:</b> Design, Slides e Docs estão nos planos pagos (Pro, Max, Team e Enterprise). No Pro e no Max vêm ligados por padrão e podem ser desligados em <i>Configurações › Capacidades</i>. No Team também vêm ligados; no Enterprise um administrador precisa ativar.</p>`,
+<p class="nota"><b>Disponibilidade:</b> Design, Slides e Docs existem em todos os planos, inclusive o gratuito. Em contas de empresa (Team e Enterprise), um administrador pode desligar ou controlar esses recursos.</p>`,
         },
         {
           h: "Artefatos em qualquer plano",
@@ -650,12 +674,12 @@ window.CURSO = {
         {
           h: "Criando o seu primeiro artefato",
           html: `
-<p>Basta descrever o que quer em qualquer conversa (o menu <i>Saída</i> do compositor deixa escolher design, slides ou doc) ou começar pela aba Artefatos. Exemplos:</p>
+<p>Basta descrever o que quer em qualquer conversa, ou começar pela aba Artefatos, onde você escolhe design, apresentação ou doc e descreve o que precisa. Exemplos:</p>
 <ul class="pontos">
 <li>"Transforme estas anotações numa apresentação de cinco slides para a reunião de condomínio." Cria um deck editável.</li>
 <li>"Rascunhe um resumo de uma página do projeto da horta comunitária como um doc que eu possa compartilhar." Cria um doc vivo.</li>
 <li>"Desenhe uma página inicial para um app de receitas, com destaque e lista de recursos." Cria um design editável.</li>
-<li>"Monte um painel interativo onde eu lance os gastos do mês e veja a divisão por categoria." Cria um painel, disponível em qualquer plano.</li>
+<li>"Monte um quiz interativo que me teste nas vinte palavras de vocabulário desta lista." Cria uma ferramenta interativa para usar na hora.</li>
 </ul>
 <p>O Claude usa o contexto que já tem: arquivos enviados, a conversa até ali, a base do projeto, as ferramentas conectadas. Se vocês acabaram de fazer uma análise, a apresentação parte dela.</p>`,
         },
@@ -668,18 +692,17 @@ window.CURSO = {
 <li><b>Comentar para o Claude.</b> Deixe um comentário no elemento, slide ou trecho exato, e o Claude altera ali. Num doc, mencione o Claude no comentário e ele responde explicando o que mudou.</li>
 <li><b>Simplesmente pedir.</b> Continue conversando e o Claude faz a próxima passada, mostrando cada mudança.</li>
 </ul>
-<p class="nota">Editar direto, comentar e mudar o compartilhamento é no computador ou no navegador. No celular você pede um artefato em qualquer conversa e abre em tela cheia na aba Artefatos.</p>`,
+<p class="nota">Dá para editar doc, apresentação ou design também no app de celular. Para mudar com quem está compartilhado, use o computador ou o navegador.</p>`,
         },
         {
           h: "Compartilhando",
           html: `
 <p>Artefatos são privados até você compartilhar. Em designs, decks e docs, você adiciona pessoas por nome ou e-mail e define o que cada uma pode fazer (ver, comentar ou editar). Quem recebe precisa de uma conta Claude.</p>
 <ul class="pontos">
-<li><b>Pro e Max:</b> você escolhe entre manter só seu ou liberar para qualquer pessoa com o link; designs e decks podem ser publicados como artefatos públicos. Só o artefato fica público; a conversa segue privada.</li>
+<li><b>Planos pessoais (Pro e Max):</b> você escolhe entre manter só seu ou liberar para qualquer pessoa com o link. Só o artefato é compartilhado; a conversa segue privada.</li>
 <li><b>Team e Enterprise:</b> os links ficam dentro da organização por padrão; o compartilhamento externo depende de o dono da organização liberar.</li>
-<li><b>Free:</b> copiar, baixar ou publicar para quem tiver o link ver.</li>
 </ul>
-<p>Quando o trabalho precisa sair do Claude, exporte: deck para .pptx ou .pdf; design para .pptx, .pdf ou .html; doc para Google Docs ou .docx.</p>`,
+<p>Quando o trabalho precisa sair do Claude, exporte: deck para .pptx, Google Slides ou .pdf; design para .pptx, .pdf ou .html; doc para Google Docs ou .docx.</p>`,
         },
         {
           h: "Dicas",
@@ -700,7 +723,7 @@ window.CURSO = {
           "Escolha algo que você controla à mão hoje (gastos, tarefas da casa, treino, estudos, uma lista de presentes).",
           "Peça ao Claude um artefato interativo com o prompt abaixo, adaptado.",
           "Peça uma mudança na conversa (\"acrescenta um total no rodapé\") e veja o artefato atualizar.",
-          "Se estiver num plano pago, abra a aba Artefatos e confira que ele ficou salvo lá.",
+          "Abra a aba Artefatos e confira que ele ficou salvo lá.",
         ],
         prompt: "Crie como um artefato um [rastreador / painel / lista] interativo para [finalidade]. Preciso poder [ação principal: lançar itens, marcar como feito, ver um resumo]. Mostre [um gráfico / um total / um destaque do que falta]. Design simples, em português, que funcione bem no celular.",
         reflexao: [
@@ -712,30 +735,35 @@ window.CURSO = {
         {
           p: "Qual é a diferença prática entre um artefato e a criação de arquivos (Word, Excel, PDF)?",
           o: [
-            "Artefatos são pagos; arquivos são gratuitos",
-            "O artefato abre e atualiza dentro do Claude e é compartilhado por link; o arquivo você baixa e abre em outro programa",
-            "Arquivos são melhores para texto; artefatos só servem para código",
-            "Não há diferença",
+            "O artefato é pago; o arquivo para baixar é sempre gratuito",
+            "O artefato vive no Claude; o arquivo você baixa e abre fora",
+            "O arquivo serve para texto; o artefato serve só para código e tabelas",
+            "São a mesma coisa, só muda o nome que aparece na tela",
           ],
           r: 1,
-          e: "Artefato vive no Claude, editável e compartilhável por link. Criação de arquivos entrega algo para baixar.",
+          e: "O artefato abre e atualiza dentro do Claude e é compartilhado por link. A criação de arquivos entrega algo para baixar e abrir em outro programa.",
         },
         {
-          p: "Quais são os três jeitos de alterar um artefato existente?",
+          p: "Quais são os três jeitos de alterar um artefato que já existe?",
           o: [
-            "Apagar, recriar e renomear",
-            "Editar direto, comentar para o Claude e pedir na conversa",
+            "Apagar, criar de novo e renomear",
+            "Editar direto, comentar e pedir na conversa",
             "Exportar, importar e sincronizar",
-            "Copiar, colar e salvar",
+            "Copiar, colar em outro lugar e salvar",
           ],
           r: 1,
           e: "Você pode digitar direto, deixar um comentário no ponto exato ou simplesmente continuar a conversa.",
         },
         {
-          p: "Um painel interativo com os gastos da casa, criado na conversa, está disponível em que planos?",
-          o: ["Só no Enterprise", "Só nos planos pagos", "Em qualquer plano, inclusive o Free", "Só no app de computador"],
-          r: 2,
-          e: "Painéis, rastreadores, fluxogramas, páginas interativas e código funcionam em todos os planos. Design, Slides e Docs é que são dos planos pagos.",
+          p: "Onde ficam guardados os artefatos que você cria?",
+          o: [
+            "Só dentro da conversa em que cada um foi criado",
+            "Na aba Artefatos, para editar e compartilhar depois",
+            "Numa pasta do Google Drive criada automaticamente",
+            "No seu e-mail, como anexo de uma mensagem enviada pelo Claude",
+          ],
+          r: 1,
+          e: "A conversa é onde você cria; a aba Artefatos é onde as criações moram. De lá você volta, continua editando e compartilha.",
         },
       ],
     },
@@ -771,12 +799,12 @@ window.CURSO = {
           html: `
 <p>Skills existem em todos os planos. Elas precisam do ambiente seguro de execução do Claude, então:</p>
 <ol class="passos">
-<li>Vá a <i>Configurações › Capacidades</i>.</li>
-<li>Confira que <i>Execução de código e criação de arquivos</i> está ligado.</li>
-<li>Desça até a seção <i>Skills</i>.</li>
-<li>Ligue ou desligue cada Skill.</li>
+<li>Clique no seu nome, no canto inferior esquerdo, e vá a <i>Configurações › Capacidades</i>.</li>
+<li>Confira que <i>Criar e editar arquivos</i> está ligado (em algumas versões aparece como <i>Execução de código e criação de arquivos</i>).</li>
+<li>Abra a sua lista de skills, ou navegue pelas skills disponíveis para achar uma nova. Em algumas contas elas aparecem junto com os plugins.</li>
+<li>Clique numa skill para abrir. Ali você adiciona, liga, desliga ou remove. Atenção: remover uma skill que você criou pode apagá-la.</li>
 </ol>
-<p class="nota">No Enterprise, o dono da organização precisa liberar execução de código e Skills antes. No Team vem ligado por padrão.</p>`,
+<p class="nota">As Skills da Anthropic para Excel, Word, PowerPoint e PDF funcionam sem precisar adicionar nada. Em contas de empresa, quem controla essa opção é o dono da organização.</p>`,
         },
         {
           h: "Skills na prática",
@@ -788,8 +816,8 @@ window.CURSO = {
 <li>"Gere um PDF resumindo estes dados."</li>
 <li>"Monte uma planilha de simulação de financiamento com três cenários."</li>
 </ul>
-<p>Quando usa uma Skill, o Claude menciona isso enquanto trabalha, e a saída é um arquivo para baixar ou salvar no Google Drive. (Nos planos pagos com Slides e Docs ligados, pedir uma apresentação ou um documento pode criar um artefato em vez de um arquivo; a aula 6 explica a diferença.)</p>
-<p>A mesma capacidade permite que o Claude trabalhe com os <b>seus arquivos</b>: suba uma planilha, uma apresentação ou um contrato (.xlsx, .pptx, .docx, .pdf) e ele cria uma versão nova com análises ou sugestões. Ele não altera o seu original; gera uma cópia. Se aparecer o aviso, ligue <i>Permitir acesso limitado à rede</i>.</p>`,
+<p>Quando usa uma Skill, o Claude menciona isso enquanto trabalha, e a saída é um arquivo para baixar ou salvar no Google Drive. (Se o Claude Slides e o Claude Docs estiverem ligados para você, pedir uma apresentação ou um documento pode criar um artefato em vez de um arquivo; a aula 6 explica a diferença.)</p>
+<p>A mesma capacidade permite que o Claude trabalhe com os <b>seus arquivos</b>: suba uma planilha, uma apresentação ou um contrato (.xlsx, .pptx, .docx, .pdf) e ele cria uma versão nova com análises ou sugestões. Ele não altera o seu original; gera uma cópia. Isso funciona sem acesso à rede, mas para alguns arquivos o Claude precisa dela para baixar ferramentas extras.</p>`,
         },
         {
           h: "Segurança",
@@ -797,7 +825,7 @@ window.CURSO = {
 <ul class="pontos">
 <li>Só instale Skills personalizadas de fontes confiáveis.</li>
 <li>As Skills da Anthropic são testadas e mantidas por ela.</li>
-<li>Skills que você sobe são privadas da sua conta.</li>
+<li>Skills que você sobe não aparecem para outras pessoas até você compartilhar.</li>
 <li>Se pegar uma Skill de fora, leia o conteúdo antes de usar: elas podem conter código executável.</li>
 </ul>`,
         },
@@ -809,10 +837,10 @@ window.CURSO = {
 <li><b>Abra uma conversa nova</b> e diga o que quer: "quero criar uma skill para escrever o relatório mensal do condomínio" ou "preciso de uma skill que revise textos no meu estilo".</li>
 <li><b>Responda às perguntas.</b> O Claude vai entrevistar você: o que a skill faz, o que é um bom resultado, quando você a usaria.</li>
 <li><b>Suba referências</b>, se tiver: modelos, exemplos de que você gosta, guias de estilo.</li>
-<li><b>Salve.</b> O Claude gera o arquivo já estruturado; basta salvar.</li>
-<li><b>Veja as suas skills</b> na aba <i>Personalizar</i>, na barra lateral, onde dá para editar cada uma, à mão ou conversando.</li>
+<li><b>Salve.</b> O Claude gera o arquivo já estruturado; use o botão de salvar desse arquivo para colocá-lo na sua lista de skills.</li>
+<li><b>Veja as suas skills</b> na sua lista (claude.ai/customize/skills), onde dá para editar cada uma, à mão ou conversando.</li>
 </ol>
-<p>A partir daí, o Claude aciona a skill sozinho sempre que o pedido combinar. Para melhorar, peça: "edita a skill X para incluir Y".</p>`,
+<p>A partir daí, o Claude aciona a skill sozinho sempre que o pedido combinar. Para melhorar, peça "edita a skill X para incluir Y" e clique em <i>Atualizar</i> na versão nova. Se a skill não aparecer na lista, baixe o arquivo que o Claude criou e adicione você mesmo, pelo botão <i>Adicionar</i>.</p>`,
         },
         {
           h: "Skills ou Projetos?",
@@ -835,7 +863,7 @@ window.CURSO = {
           "Confira em Configurações › Capacidades que a criação de arquivos está ligada.",
           "Peça uma planilha Excel com fórmulas (adapte o prompt abaixo) e abra o arquivo para conferir as fórmulas.",
           "Numa conversa nova, diga: \"quero criar uma skill para [algo que você faz sempre]\" e responda às perguntas do Claude.",
-          "Salve a skill e confira que ela aparece em Personalizar.",
+          "Salve a skill e confira que ela aparece na sua lista de skills.",
         ],
         prompt: "Crie uma planilha Excel para controlar [gastos da casa / notas da escola / treinos] com uma aba de lançamentos e uma aba de resumo. Na aba de resumo, use fórmulas (não valores fixos) para total por categoria e por mês. Inclua 5 linhas de exemplo marcadas como exemplo.",
         reflexao: [
@@ -847,35 +875,35 @@ window.CURSO = {
         {
           p: "Qual frase resume a diferença entre Projetos e Skills?",
           o: [
-            "Projetos são pagos, Skills são gratuitas",
+            "Projetos são pagos; Skills são gratuitas",
             "Projetos guardam conhecimento; Skills executam tarefas",
-            "Projetos servem para código; Skills para texto",
-            "São a mesma coisa com nomes diferentes",
+            "Projetos servem para quem programa; Skills, para quem escreve",
+            "São o mesmo recurso com dois nomes diferentes",
           ],
           r: 1,
           e: "Projeto é o quê (informação de referência); Skill é o como (processo repetível).",
         },
         {
-          p: "O que é preciso para as Skills funcionarem?",
+          p: "O que precisa estar ligado para as Skills funcionarem?",
           o: [
-            "Um plano Enterprise",
-            "Saber programar em Python",
-            "Ter \"Execução de código e criação de arquivos\" ligado em Configurações › Capacidades",
-            "Instalar o app de computador",
+            "Um plano Enterprise, com um administrador cuidando da conta",
+            "A opção de criar e editar arquivos, em Configurações",
+            "O app de computador aberto o tempo todo",
+            "Um conector do Google Drive já autenticado",
           ],
-          r: 2,
-          e: "Skills rodam no ambiente seguro de execução do Claude, disponível em todos os planos com essa opção ligada.",
+          r: 1,
+          e: "Skills rodam no ambiente seguro de execução do Claude. Elas existem em todos os planos, com a opção de criar e editar arquivos ligada.",
         },
         {
           p: "Qual é o jeito mais fácil de criar uma Skill personalizada?",
           o: [
-            "Escrever um arquivo de configuração à mão",
-            "Conversar com o Claude, responder à entrevista dele e salvar o arquivo que ele gera",
-            "Pedir ao suporte da Anthropic",
-            "Não é possível criar Skills próprias",
+            "Escrever à mão um arquivo de configuração em código",
+            "Conversar com o Claude e salvar o arquivo que ele gera",
+            "Abrir um chamado pedindo a Skill ao suporte da Anthropic",
+            "Não dá para criar: só a Anthropic publica Skills novas",
           ],
           r: 1,
-          e: "O Claude entrevista você, aceita referências e gera a skill estruturada. Depois é só salvar e ela aparece em Personalizar.",
+          e: "O Claude entrevista você, aceita referências e gera a skill já estruturada. Depois é só salvar, e ela aparece na sua lista de skills.",
         },
       ],
     },
@@ -904,17 +932,18 @@ window.CURSO = {
         {
           h: "Encontrando e conectando",
           html: `
-<p>A Anthropic mantém um diretório de conectores recomendados em <b>claude.ai/directory</b>, com duas abas: <b>Web</b> (Gmail, Notion, Slack, Asana, Linear, Stripe e muitos outros) e <b>Extensões de desktop</b> (ferramentas locais, pelo app de computador). O diretório lista conectores, não aplicativos: um conector pode cobrir várias ferramentas relacionadas. Se a ferramenta que você precisa não está lá, dá para adicionar um conector personalizado.</p>
-<p>Você também chega lá pelo botão <b>+</b> no canto inferior esquerdo da conversa, em <i>Conectores</i>.</p>
+<p>A Anthropic mantém um diretório de conectores em <b>claude.ai/directory</b>, com busca e filtro por categoria ou tipo. Ele traz os dois tipos: <b>conectores web</b> (Gmail, Notion, Slack, Asana, Linear, Stripe e muitos outros) e <b>extensões de desktop</b> (ferramentas locais, pelo app de computador). Na dúvida sobre qual usar: para arquivos e programas do seu computador, extensão de desktop; para um serviço na internet, conector web.</p>
+<p>O diretório lista conectores, não aplicativos: um conector pode cobrir várias ferramentas relacionadas. Se a ferramenta que você precisa não está lá, talvez dê para adicionar um conector personalizado.</p>
+<p>Você também pode navegar pelos conectores de dentro do Claude, ou adicionar um pelo menu <b>+</b> de qualquer conversa. Em algumas contas eles aparecem junto com os plugins.</p>
 <p><b>Para conectar um serviço na nuvem:</b></p>
 <ol class="passos">
-<li>Encontre o conector no diretório ou em + › Conectores.</li>
-<li>Clique em <i>Conectar</i>.</li>
+<li>Encontre o conector no diretório.</li>
+<li>Selecione e conecte ao Claude. Em contas de empresa, um dono da organização precisa adicionar o conector antes.</li>
 <li>Faça login no serviço com a sua conta de sempre.</li>
 <li>Revise as permissões que o Claude está pedindo e autorize.</li>
 <li>Volte ao Claude e teste com algo simples: "você consegue acessar meu Google Drive?"</li>
 </ol>
-<p><b>Extensões de desktop</b> precisam do app de computador: em <i>Configurações › Extensões</i>, escolha e instale. Exemplos: acesso a arquivos locais, controle do navegador, integração com programas nativos.</p>`,
+<p><b>Extensões de desktop</b> precisam do app de computador: abra Configurações, procure por <i>Extensões</i>, escolha e instale. Exemplos: acesso a arquivos locais, controle do navegador, integração com programas nativos.</p>`,
         },
         {
           h: "Usando conectores no dia a dia",
@@ -942,7 +971,7 @@ window.CURSO = {
         titulo: "Sua primeira conexão",
         intro: "Conecte uma ferramenta que você usa todo dia e faça um pedido que dependa dela.",
         passos: [
-          "Abra + › Conectores (ou claude.ai/directory) e escolha Google Drive, Gmail ou Google Calendar.",
+          "Abra o diretório de conectores (claude.ai/directory, ou o menu + de uma conversa) e escolha Google Drive, Gmail ou Google Calendar.",
           "Conecte, faça login e leia as permissões antes de autorizar.",
           "Teste: \"você consegue acessar meu [serviço]?\"",
           "Faça um pedido real com o prompt abaixo, adaptado.",
@@ -957,35 +986,35 @@ window.CURSO = {
         {
           p: "O que é o MCP, no contexto dos conectores?",
           o: [
-            "Um plano pago do Claude",
-            "Um padrão aberto, como um USB-C da IA, pelo qual o Claude se conecta a muitos aplicativos",
-            "Um tipo de arquivo de planilha",
-            "O nome do app de computador",
+            "Um plano pago do Claude voltado a empresas",
+            "Um padrão aberto que liga o Claude a outros aplicativos",
+            "Um formato de arquivo usado para guardar planilhas muito grandes",
+            "O nome antigo do app de computador do Claude",
           ],
           r: 1,
-          e: "Model Context Protocol: um padrão único que permite a qualquer desenvolvedor criar conectores que funcionam com o Claude.",
+          e: "Model Context Protocol: um padrão único, como um USB-C da IA, que permite a qualquer desenvolvedor criar conectores que funcionam com o Claude.",
         },
         {
           p: "Você conectou o seu Gmail. O que o Claude passa a ver?",
           o: [
             "Todas as caixas de e-mail da sua empresa",
-            "Só o que a sua própria conta tem acesso",
-            "Só os e-mails marcados com estrela",
-            "Nada, conectores não leem e-mail",
+            "Só o que a sua própria conta consegue acessar",
+            "Só as mensagens marcadas com estrela",
+            "Nada, porque conectores não leem e-mails",
           ],
           r: 1,
-          e: "O Claude vê o que você vê: as permissões são da sua conta e podem ser revogadas quando quiser.",
+          e: "O Claude vê o que você vê: as permissões são as da sua conta, e você pode revogar quando quiser.",
         },
         {
           p: "Qual é a diferença entre conector web e extensão de desktop?",
           o: [
-            "Conector web é gratuito; extensão é paga",
-            "Conector web liga a serviços na nuvem; extensão roda no seu computador pelo app e acessa arquivos e programas locais",
-            "Extensões são só para programadores",
-            "Não há diferença",
+            "O conector web é gratuito; a extensão de desktop é paga",
+            "O web liga a serviços na nuvem; a extensão roda no seu computador",
+            "A extensão é só para quem programa; o conector web é para todo mundo",
+            "Nenhuma: são dois nomes para o mesmo tipo de instalação",
           ],
           r: 1,
-          e: "Web: Google Drive, Notion, Slack. Desktop: arquivos locais, navegador, programas nativos, via app do Claude.",
+          e: "Web: Google Drive, Notion, Slack. Desktop: arquivos locais e programas do seu computador, pelo app do Claude.",
         },
       ],
     },
@@ -1004,12 +1033,12 @@ window.CURSO = {
         {
           h: "Disponibilidade",
           html: `
-<p class="nota"><b>Atenção:</b> a busca corporativa está disponível nos planos Team e Enterprise e precisa ser ativada por um administrador. Se você está no Free, Pro ou Max, pode ler esta aula por conhecimento e fazer a prática adaptada abaixo, que simula a ideia com um projeto.</p>`,
+<p class="nota"><b>Atenção:</b> a busca corporativa está disponível nos planos Team e Enterprise, e um dono da organização precisa configurar antes. Se você está num plano pessoal (Free, Pro, Max ou Ultra), pode ler esta aula por conhecimento e fazer a prática adaptada abaixo, que simula a ideia com um projeto.</p>`,
         },
         {
           h: "O que é",
           html: `
-<p>A busca corporativa acrescenta à barra lateral uma opção <b>"Pergunte à [sua empresa]"</b>. Ela foi feita para encontrar e juntar conhecimento enterrado nas ferramentas e fontes de dados da organização. Pense nela como um projeto pré-montado para a empresa inteira: a base de conhecimento já está carregada, e você só pergunta.</p>
+<p>A busca corporativa acrescenta à barra lateral uma opção <b>"Pergunte à [sua empresa]"</b>. Ela foi feita para encontrar e juntar conhecimento enterrado nas ferramentas e fontes de dados da organização. Pense nela como um projeto pré-montado para a empresa inteira: depois de conectar as ferramentas de trabalho, você só pergunta.</p>
 <p>Diferente de uma conversa comum com conectores, ela é voltada a levantar informação, com instruções personalizadas configuradas pela Anthropic.</p>`,
         },
         {
@@ -1030,7 +1059,7 @@ window.CURSO = {
           html: `
 <p>São dois passos: primeiro um administrador configura para a organização; depois cada pessoa autentica com as próprias contas.</p>
 <p><b>Para administradores (Owners):</b> clique em "Pergunte à sua organização" na barra lateral, depois em "Configurar para a organização". Conecte as ferramentas: é obrigatório escolher um conector de <b>Documentos</b> (Google Drive ou SharePoint) e um de <b>Chat</b> (Slack ou Teams); e-mail é recomendado. Adicione outras, personalize o nome (vira "Pergunte à [Nome]" para todos), escreva uma descrição e finalize.</p>
-<p><b>Para usuários:</b> o projeto aparece com estrela na barra lateral. Clique, siga o passo a passo para conectar os serviços recomendados, autentique em cada um e comece a perguntar. Quanto mais conectores, mais completa a busca; dá para adicionar depois em "Conectar", na seção de instruções do projeto.</p>`,
+<p><b>Para usuários:</b> o projeto aparece fixado na barra lateral. Clique, siga o passo a passo para conectar os serviços recomendados, autentique em cada um e comece a perguntar. Quanto mais conectores, mais completa a busca; dá para adicionar depois em "Conectar", na seção de instruções do projeto.</p>`,
         },
         {
           h: "É muito dado. Isso é seguro?",
@@ -1056,31 +1085,36 @@ window.CURSO = {
       quiz: [
         {
           p: "Em quais planos a busca corporativa está disponível?",
-          o: ["Todos, inclusive o Free", "Pro e Max", "Team e Enterprise, ativada por um administrador", "Só no app de computador"],
+          o: [
+            "Em todos os planos, inclusive o gratuito",
+            "Só nos planos pessoais pagos, como Pro e Max",
+            "Em Team e Enterprise, depois que um dono configura",
+            "Em qualquer plano, desde que no app de computador",
+          ],
           r: 2,
-          e: "É um recurso do Claude para trabalho: planos Team e Enterprise, com configuração inicial feita por um Owner.",
+          e: "É um recurso do Claude para trabalho: planos Team e Enterprise, com a configuração inicial feita por um dono da organização.",
         },
         {
           p: "Qual é a melhor descrição da busca corporativa?",
           o: [
-            "Um buscador da internet dentro do Claude",
-            "Um projeto pré-montado para a organização inteira, que busca e sintetiza conhecimento nas ferramentas conectadas, citando as fontes",
-            "Uma pasta compartilhada de arquivos",
-            "Um plano de assinatura",
+            "Um buscador da internet embutido no Claude",
+            "Um projeto pronto que busca nas ferramentas da empresa",
+            "Uma pasta compartilhada que guarda todos os arquivos do time",
+            "Um plano de assinatura para empresas grandes",
           ],
           r: 1,
-          e: "\"Pergunte à [empresa]\": base já carregada, resposta única cruzando fontes, com citações.",
+          e: "\"Pergunte à [empresa]\": uma resposta única que cruza as ferramentas conectadas, sempre citando as fontes.",
         },
         {
           p: "Um funcionário usa a busca corporativa. O que ele consegue ver?",
           o: [
             "Tudo o que existe nas ferramentas da empresa",
-            "Só o que ele já tem permissão de acessar nas ferramentas originais",
-            "Só documentos públicos",
-            "Só o que o administrador marcar",
+            "Só o que ele já tem permissão de acessar",
+            "Só os documentos marcados como públicos",
+            "Só o que o administrador escolher mostrar",
           ],
           r: 1,
-          e: "As permissões das ferramentas de origem continuam valendo. Os dados também não são indexados à parte.",
+          e: "As permissões das ferramentas de origem continuam valendo. Os dados também não são indexados nem guardados à parte.",
         },
       ],
     },
@@ -1105,14 +1139,15 @@ window.CURSO = {
 <li><b>Demora mais que uma busca comum:</b> alguns minutos ou mais, porque pode disparar dezenas de buscas ao mesmo tempo, às vezes em centenas de fontes, e juntar tudo numa resposta.</li>
 <li><b>Funciona com o Thinking:</b> o Claude planeja a abordagem antes de buscar, quebrando o pedido em partes.</li>
 <li><b>Citações facilitam a conferência.</b> Cada afirmação aponta para a fonte.</li>
-</ul>`,
+</ul>
+<p class="nota"><b>Disponibilidade:</b> o Research está nos planos pagos (Pro, Max, Ultra, Team e Enterprise). No plano gratuito, faça a prática desta aula com a busca na web: o mesmo pedido estruturado, numa conversa comum.</p>`,
         },
         {
           h: "Quando usar o Research",
           html: `
 <p><b>Use Research quando precisar de:</b> relatórios completos que juntem várias fontes; análise profunda na web e nas suas integrações; investigações que levariam horas à mão; comparações (fornecedores, produtos, cidades, escolas); relatórios com citações verificáveis.</p>
 <p><b>Prefira a busca na web quando:</b> quiser um fato rápido e específico (a cotação de hoje, o endereço de um lugar); uma ou duas fontes bastam; velocidade importa mais que abrangência.</p>
-<p><b>Prefira ligar só o Thinking quando:</b> o problema exige raciocínio profundo mas não informação externa: matemática, depuração de código, análise lógica.</p>
+<p><b>Prefira aumentar o esforço de raciocínio (ou ligar o Thinking) quando:</b> o problema exige raciocínio profundo mas não informação externa: matemática, depuração de código, análise lógica.</p>
 <p><b>Prefira a busca corporativa quando:</b> a resposta está no conhecimento interno da sua organização, não na web pública.</p>`,
         },
         {
@@ -1125,7 +1160,7 @@ window.CURSO = {
 <li><b>Cita.</b> Cada afirmação leva à fonte, para você conferir e aprofundar.</li>
 </ol>
 <p><b>Para usar:</b> clique no botão <b>+</b> no canto inferior esquerdo, escolha <i>Research</i> (fica destacado quando ativo), escreva o pedido e envie. O Claude trabalha em segundo plano e mostra o progresso.</p>
-<p class="nota"><b>Importante:</b> a busca na web precisa estar ligada para o Research funcionar. Está no mesmo menu +.</p>`,
+<p class="nota"><b>Importante:</b> o Research depende da busca na web. Se o seu menu + tem um botão de busca na web, ligue antes. Na versão nova do Claude esse botão não existe: ele pesquisa quando isso ajuda.</p>`,
         },
         {
           h: "Dicas para bons prompts de Research",
@@ -1145,7 +1180,7 @@ window.CURSO = {
         intro: "Escolha uma decisão que você vem adiando por dar trabalho pesquisar. Rode um Research com estrutura definida.",
         passos: [
           "Escolha a decisão (um eletrodoméstico, um curso, um destino, um plano de saúde, um celular).",
-          "Ligue a busca na web e o Research no menu +.",
+          "Ative o Research no menu + (e a busca na web, se o seu menu tiver esse botão). No plano gratuito, use só a busca na web.",
           "Envie um prompt com objetivo, estrutura e restrições (adapte o de baixo).",
           "Quando terminar, abra duas citações e confira se dizem o que o relatório diz.",
         ],
@@ -1158,26 +1193,36 @@ window.CURSO = {
       quiz: [
         {
           p: "Você quer saber a cotação do dólar agora. Qual recurso faz mais sentido?",
-          o: ["Research", "Busca na web", "Thinking", "Busca corporativa"],
+          o: [
+            "Research",
+            "Busca na web",
+            "Mais esforço de raciocínio",
+            "Busca corporativa",
+          ],
           r: 1,
-          e: "Fato rápido e específico, uma fonte basta: busca na web. Research é para investigações de várias fontes.",
+          e: "Fato rápido e específico, uma fonte basta: busca na web. Research é para investigações que juntam várias fontes.",
         },
         {
           p: "Qual é o primeiro passo do Research quando você envia o pedido?",
           o: [
-            "Ele responde de memória e depois confere",
-            "Ele planeja a abordagem, quebrando o pedido em partes, antes de buscar",
-            "Ele pede que você escolha os sites",
-            "Ele envia um e-mail com o resultado",
+            "Responde de memória e só depois confere as fontes",
+            "Planeja a abordagem e divide o pedido em partes",
+            "Pede que você escolha os sites antes de começar",
+            "Manda um resumo por e-mail e encerra a conversa",
           ],
           r: 1,
-          e: "Research usa o Thinking para planejar: identifica o que precisa saber e os ângulos, e só então dispara as buscas.",
+          e: "O Research planeja antes de buscar: identifica o que precisa saber e os ângulos da pergunta, e só então dispara as buscas.",
         },
         {
-          p: "O que precisa estar ligado para o Research funcionar?",
-          o: ["Um conector do Slack", "O modo de aprendizado", "A busca na web", "O app de computador"],
-          r: 2,
-          e: "Sem a busca na web ligada, o Research não roda. Os dois ficam no menu +.",
+          p: "O que um bom prompt de Research deve trazer?",
+          o: [
+            "Objetivo específico, estrutura do relatório e restrições",
+            "Apenas o tema, resumido em uma ou duas palavras",
+            "A lista dos sites que ele está proibido de abrir",
+            "O número exato de fontes que ele precisa consultar na pesquisa",
+          ],
+          r: 0,
+          e: "Como uma rodada leva minutos, vale caprichar: diga o objetivo, as seções que quer no relatório e as restrições (orçamento, prazo, região).",
         },
       ],
     },
@@ -1219,13 +1264,13 @@ window.CURSO = {
           html: `
 <p>Como este curso é de uso pessoal, alguns casos que não estão no original mas seguem a mesma lógica:</p>
 <ul class="pontos">
-<li><b>Estudos.</b> Um projeto por matéria, o modo de aprendizado para praticar, e resumos das apostilas antes da prova.</li>
+<li><b>Estudos.</b> Um projeto por matéria, pedir ao Claude que guie o raciocínio com perguntas em vez de dar a resposta, e resumos das apostilas antes da prova.</li>
 <li><b>Casa e finanças.</b> Um artefato de controle de gastos, uma planilha com fórmulas para o orçamento do mês, Research antes de uma compra grande.</li>
 <li><b>Burocracia.</b> Anexar um contrato, um boleto ou uma carta e perguntar "o que isso significa e o que eu preciso fazer?"</li>
 <li><b>Saúde e rotina.</b> Montar um plano de treino ou um cardápio a partir das suas restrições, sempre conferindo com um profissional.</li>
 <li><b>Viagens e eventos.</b> Roteiro com orçamento, lista de compras de uma festa, mensagem para o grupo.</li>
 </ul>
-<p>A <b>galeria de casos de uso</b> da Anthropic, em <b>claude.com/resources/use-cases</b>, tem guias passo a passo com prompts prontos. Vale visitar quando faltar ideia.</p>`,
+<p>A <b>galeria de casos de uso</b> da Anthropic, em <b>academy.claude.com/use-cases</b>, tem guias passo a passo com prompts prontos. Vale visitar quando faltar ideia.</p>`,
         },
       ],
       pratica: {
@@ -1246,26 +1291,36 @@ window.CURSO = {
       quiz: [
         {
           p: "Onde encontrar guias passo a passo com prompts prontos para casos de uso?",
-          o: ["Na aba Personalizar", "Na galeria de casos de uso da Anthropic", "Nas configurações de conta", "No menu de modelos"],
+          o: [
+            "Nas configurações da sua conta",
+            "Na galeria de casos de uso da Anthropic",
+            "No menu de escolha de modelos",
+            "Na base de conhecimento do projeto",
+          ],
           r: 1,
           e: "A galeria reúne guias detalhados por área, com prompts para copiar.",
         },
         {
           p: "Qual destas é uma aplicação típica do Claude em Finanças, segundo o curso?",
           o: [
-            "Executar transferências bancárias",
-            "Entender e estender uma planilha herdada de outra pessoa",
-            "Abrir contas em bancos",
-            "Aprovar empréstimos",
+            "Fazer transferências entre contas bancárias",
+            "Entender e ampliar uma planilha herdada",
+            "Abrir contas e contratar cartões de crédito",
+            "Aprovar empréstimos e financiamentos",
           ],
           r: 1,
-          e: "Modelos, memorandos e planilhas herdadas são os exemplos. O Claude analisa e constrói; decisões financeiras continuam com você.",
+          e: "Modelos, memorandos e planilhas herdadas são os exemplos. O Claude analisa e constrói; as decisões financeiras continuam com você.",
         },
         {
-          p: "Um caso de uso pessoal citado na aula combina um projeto por matéria com qual outro recurso?",
-          o: ["Claude Code", "Busca corporativa", "O modo de aprendizado", "Claude Tag"],
-          r: 2,
-          e: "Projeto para guardar as apostilas, modo de aprendizado para praticar sem receber a resposta pronta.",
+          p: "Chegou uma carta cheia de termos que você não entende. Qual uso do Claude a aula sugere?",
+          o: [
+            "Anexar a carta e perguntar o que significa e o que fazer",
+            "Pedir que ele responda à carta por você, sem você ler nada",
+            "Guardar a carta num projeto e resolver outro dia",
+            "Pedir um Research sobre a empresa que enviou",
+          ],
+          r: 0,
+          e: "Anexar um contrato, um boleto ou uma carta e perguntar \"o que isso significa e o que eu preciso fazer?\" é um dos usos pessoais mais diretos. Conferir os pontos importantes continua sendo com você.",
         },
       ],
     },
@@ -1298,7 +1353,7 @@ window.CURSO = {
           h: "Claude Design",
           html: `
 <p>Transforma ideias em interfaces que funcionam. Descreva em palavras, ou parta de um rabisco ou captura de tela, e o Claude monta um protótipo interativo como artefato, editável na tela, compartilhável e pronto para o Claude Code construir. Funciona em qualquer conversa, na aba Artefatos e num espaço dedicado em claude.ai/design. <b>Use quando</b> quiser sair de um briefing para um protótipo sem código; explorar e comparar variações; ajustar layout, texto ou interações sem mexer em marcação; ou um protótipo que já use o seu sistema de design.</p>
-<p class="nota">Em beta nos planos pagos. No Pro e no Max vem ligado; no Team, um administrador pode desligar; no Enterprise, precisa ativar.</p>`,
+<p class="nota">Dentro das conversas, o Claude Design existe em todos os planos, inclusive o gratuito. Em contas de empresa, um administrador pode desligar ou controlar.</p>`,
         },
         {
           h: "Claude para Microsoft 365",
@@ -1307,14 +1362,14 @@ window.CURSO = {
 <dt>Claude para Excel</dt><dd>Barra lateral no Excel. Entender fórmulas e fluxos de cálculo entre abas; atualizar premissas mantendo as dependências; rastrear erros como #REF! e #VALOR!; criar planilhas ou preencher modelos; montar tabelas dinâmicas e gráficos.</dd>
 <dt>Claude para PowerPoint</dt><dd>Transformar um roteiro em rascunho de apresentação; encurtar textos, adicionar notas do apresentador, ajustar o tom; reorganizar, dividir ou fundir slides; padronizar a formatação; sugerir layouts e tipos de gráfico.</dd>
 <dt>Claude para Word</dt><dd>Transformar anotações num rascunho estruturado no seu modelo; revisar uma seção sem sair do documento; trabalhar com controle de alterações e comentários; ancorar o texto em fontes conectadas.</dd>
-<dt>Claude para Outlook</dt><dd>Triar a caixa de entrada, rascunhar respostas com contexto de threads e da agenda, transformar uma conversa longa em resumo e próximos passos. Em beta, instalado à parte.</dd>
+<dt>Claude para Outlook</dt><dd>Triar a caixa de entrada, rascunhar respostas com contexto de threads e da agenda, transformar uma conversa longa em resumo e próximos passos. É instalado à parte, pela loja de suplementos da Microsoft.</dd>
 </dl>`,
         },
         {
           h: "Claude no Chrome",
           html: `
 <p>Extensão que coloca o Claude como barra lateral no Google Chrome. Ele observa o que você está fazendo e age direto no navegador. <b>Use quando</b> quiser resumir artigos e páginas enquanto navega; ajuda com e-mails; preencher formulários repetitivos; testar um site ou percorrer um fluxo de vários passos sem clicar em tudo; ou um assistente que mantém o contexto entre abas, ótimo para puxar informação de sistemas internos e painéis.</p>
-<p class="nota">Disponível nos planos pagos (não no Free). A Anthropic recomenda usar em tarefas de baixo risco em sites confiáveis. A extensão pede permissão antes de ações de risco, como comprar ou compartilhar dados pessoais, e bloqueia por padrão categorias como serviços financeiros e conteúdo adulto.</p>`,
+<p class="nota">Disponível nos planos pagos (não no gratuito). A Anthropic recomenda usar em tarefas de baixo risco, em sites confiáveis. Com que frequência ele pergunta antes de agir depende do modo de permissão que você escolhe: se você dispensar todas as aprovações, ele não para para perguntar. Alguns tipos de site de alto risco ficam bloqueados.</p>`,
         },
         {
           h: "Resumo",
@@ -1324,9 +1379,9 @@ window.CURSO = {
 <tbody>
 <tr><td>Claude.ai</td><td>Tarefas gerais, pesquisa, escrita, análise, criação de arquivos</td><td>Web, computador e celular</td></tr>
 <tr><td>Claude Code</td><td>Desenvolvimento de software, navegação em código, git</td><td>Terminal, editor ou navegador</td></tr>
-<tr><td>Cowork</td><td>Tarefas de vários passos: briefings, documentos, organização de arquivos, análise</td><td>App de computador (e web e celular, em beta)</td></tr>
+<tr><td>Cowork</td><td>Tarefas de vários passos: briefings, documentos, organização de arquivos, análise</td><td>App de computador (e web e celular), nos planos pagos</td></tr>
 <tr><td>Claude Tag</td><td>Colaboração em time, preparação de reuniões, respostas em contexto</td><td>Slack</td></tr>
-<tr><td>Claude Design</td><td>Protótipos de interface, exploração de design</td><td>Qualquer conversa (planos pagos) e claude.ai/design</td></tr>
+<tr><td>Claude Design</td><td>Protótipos de interface, exploração de design</td><td>Qualquer conversa e claude.ai/design</td></tr>
 <tr><td>Claude para Microsoft 365</td><td>Editar no lugar e levar contexto entre documentos</td><td>Excel, PowerPoint, Word e Outlook</td></tr>
 <tr><td>Claude no Chrome</td><td>Pesquisa na web, e-mail, automação do navegador</td><td>Barra lateral do Chrome</td></tr>
 </tbody></table></div>`,
@@ -1336,9 +1391,9 @@ window.CURSO = {
         titulo: "Experimente uma ferramenta nova",
         intro: "Escolha uma das ferramentas desta aula que você ainda não usou e faça uma tarefa pequena nela.",
         passos: [
-          "Se você tem plano pago: instale o Claude no Chrome e peça o resumo de uma página que esteja lendo; ou abra claude.ai/design e peça um protótipo simples.",
+          "Em qualquer plano: peça um protótipo simples ao Claude Design, numa conversa ou em claude.ai/design, com o prompt abaixo.",
           "Se usa Excel ou Word: instale o complemento e peça para explicar uma planilha ou revisar um parágrafo.",
-          "Se está no plano Free: abra a aba Artefatos e peça um fluxograma de um processo seu.",
+          "Se você tem plano pago: instale o Claude no Chrome e peça o resumo de uma página que esteja lendo.",
           "Anote em que situação essa ferramenta seria melhor que o claude.ai.",
         ],
         prompt: "Desenhe um protótipo de tela de celular para [ideia de app simples: lista de compras da família, controle de remédios, agenda de treinos]. Uma tela inicial e uma tela de detalhe, visual limpo, em português.",
@@ -1349,27 +1404,37 @@ window.CURSO = {
       },
       quiz: [
         {
-          p: "Você está numa thread do Slack com 80 mensagens e precisa do resumo. Qual ferramenta?",
-          o: ["Claude Code", "Claude Tag", "Claude para Outlook", "Claude Design"],
-          r: 1,
-          e: "Claude Tag vive no Slack: marque o Claude na thread e peça o resumo.",
-        },
-        {
-          p: "Qual ferramenta transforma um rabisco ou captura de tela num protótipo de interface editável?",
-          o: ["Claude para PowerPoint", "Claude no Chrome", "Claude Design", "Cowork"],
-          r: 2,
-          e: "Claude Design gera o protótipo como artefato, editável na tela e pronto para o Claude Code construir.",
-        },
-        {
-          p: "Sobre o Claude no Chrome, qual afirmação é verdadeira?",
+          p: "Você está numa conversa do Slack com 80 mensagens e precisa do resumo. Qual ferramenta?",
           o: [
-            "Está disponível no plano Free",
-            "Ele compra e compartilha dados sem perguntar",
-            "Ele pede permissão antes de ações de risco e bloqueia por padrão sites financeiros e de conteúdo adulto",
-            "Só funciona no Safari",
+            "Claude Code",
+            "Claude Tag",
+            "Claude para Outlook",
+            "Claude Design",
+          ],
+          r: 1,
+          e: "O Claude Tag vive no Slack: marque o Claude na conversa e peça o resumo.",
+        },
+        {
+          p: "Qual ferramenta transforma um rabisco ou uma captura de tela num protótipo de interface editável?",
+          o: [
+            "Claude para PowerPoint",
+            "Claude no Chrome",
+            "Claude Design",
+            "Claude para Word",
           ],
           r: 2,
-          e: "É dos planos pagos, recomendado para tarefas de baixo risco em sites confiáveis, com pedido de permissão antes de ações sensíveis.",
+          e: "O Claude Design gera o protótipo como artefato, editável na tela e pronto para o Claude Code construir.",
+        },
+        {
+          p: "Qual é a recomendação de uso do Claude no Chrome?",
+          o: [
+            "Usar em tarefas de baixo risco, em sites confiáveis",
+            "Usar principalmente em sites de banco e de compras",
+            "Dispensar todas as aprovações para ganhar tempo",
+            "Instalar só quando não houver outro navegador",
+          ],
+          r: 0,
+          e: "A Anthropic recomenda tarefas de baixo risco em sites confiáveis. Com que frequência ele pergunta antes de agir depende do modo de permissão que você escolhe.",
         },
       ],
     },
@@ -1391,7 +1456,7 @@ window.CURSO = {
 <dl class="lista-def">
 <dt>Começando com o Claude</dt><dd>O Claude é um assistente construído para ser útil, honesto e seguro: mais que um chatbot, um parceiro de raciocínio. Está na web, no computador e no celular, com tudo sincronizado. Um bom prompt define o cenário, a tarefa e as regras.</dd>
 <dt>Resultados melhores</dt><dd>Iterar é a chave: a primeira resposta é um ponto de partida. Resposta genérica ou tom errado se resolvem com mais contexto. Fluência em IA são quatro competências: Delegação, Descrição, Discernimento e Diligência. E no computador há três formas de trabalho: turno a turno, entregar a tarefa e construir software.</dd>
-<dt>Organizando o trabalho</dt><dd>Projetos são espaços com conhecimento permanente e instruções próprias. Artefatos (designs, decks, docs vivos, código, painéis) são o que você cria, salvos na aba Artefatos nos planos pagos. Skills são pacotes de instruções que ensinam fluxos ao Claude.</dd>
+<dt>Organizando o trabalho</dt><dd>Projetos são espaços com conhecimento permanente e instruções próprias. Artefatos (designs, decks, docs vivos, código, painéis) são o que você cria, salvos na aba Artefatos. Skills são pacotes de instruções que ensinam fluxos ao Claude.</dd>
 <dt>Ampliando o alcance</dt><dd>Conectores ligam o Claude às suas ferramentas. A busca corporativa é um projeto pronto para o conhecimento da organização. Research faz investigações sistemáticas em várias fontes, com citações.</dd>
 <dt>Juntando tudo</dt><dd>O Claude se aplica a vendas, marketing, finanças, RH, jurídico, pesquisa e à vida pessoal. Além do claude.ai, há Claude Code, Claude Tag, Claude Design, Claude para Microsoft 365 e Claude no Chrome.</dd>
 </dl>`,
@@ -1401,7 +1466,7 @@ window.CURSO = {
           html: `
 <ul class="pontos">
 <li><b>Anthropic Academy</b> (academy.claude.com): cursos gratuitos, entre eles o Claude 101 original em inglês, o de Fluência em IA e o de capacidades e limites da IA.</li>
-<li><b>Galeria de casos de uso</b> (claude.com/resources/use-cases): guias passo a passo com prompts.</li>
+<li><b>Galeria de casos de uso</b> (academy.claude.com/use-cases): guias passo a passo com prompts.</li>
 <li><b>Central de ajuda da Anthropic</b> (support.claude.com): documentação detalhada de cada recurso.</li>
 <li><b>Diretório de conectores</b> (claude.ai/directory): para ligar as suas ferramentas.</li>
 <li><b>Cursos de produto:</b> "Claude Code in Action" e "Introduction to Claude Cowork", também na Academy.</li>
@@ -1434,25 +1499,35 @@ window.CURSO = {
         {
           p: "Segundo a aula final, qual é a atitude mais importante depois do curso?",
           o: [
-            "Assinar o plano mais caro",
-            "Começar simples, com uma tarefa recorrente da semana, e ir ajustando",
-            "Ler toda a documentação antes de usar",
-            "Esperar a próxima versão do modelo",
+            "Assinar o plano mais caro antes de começar",
+            "Escolher uma tarefa da semana, fazer e ir ajustando",
+            "Ler toda a documentação antes de abrir a primeira conversa",
+            "Esperar a próxima versão do modelo para usar",
           ],
           r: 1,
           e: "A intuição vem do uso. Escolha uma tarefa real, faça, ajuste.",
         },
         {
           p: "Qual é o papel do Claude na relação com você, segundo o curso?",
-          o: ["Substituto", "Colaborador: você traz experiência, contexto e julgamento", "Supervisor", "Ferramenta que dispensa revisão"],
+          o: [
+            "Um substituto para o seu trabalho",
+            "Um colaborador que soma ao seu julgamento",
+            "Um supervisor que confere o que você faz",
+            "Uma ferramenta que dispensa revisão",
+          ],
           r: 1,
-          e: "Os melhores resultados vêm quando você traz a sua parte para a conversa.",
+          e: "Os melhores resultados vêm quando você traz a sua experiência, o seu contexto e o seu julgamento para a conversa.",
         },
         {
           p: "Onde estão os cursos gratuitos da Anthropic, incluindo o Claude 101 original?",
-          o: ["claude.ai/directory", "academy.claude.com", "claude.ai/design", "Na aba Personalizar"],
+          o: [
+            "No diretório de conectores",
+            "Na Anthropic Academy",
+            "No espaço do Claude Design",
+            "Nas configurações da conta",
+          ],
           r: 1,
-          e: "A Anthropic Academy reúne os cursos; a galeria de casos de uso e a central de ajuda são outros dois lugares para continuar.",
+          e: "A Anthropic Academy (academy.claude.com) reúne os cursos. A galeria de casos de uso e a central de ajuda são outros dois lugares para continuar.",
         },
       ],
     },
@@ -1465,117 +1540,167 @@ window.CURSO = {
       {
         p: "O que diferencia o Claude de um chatbot simples?",
         o: [
-          "Ele só responde perguntas curtas",
-          "Ele atua como parceiro de raciocínio em tarefas variadas: escrita, análise, código, decisões",
-          "Ele não precisa de contexto",
-          "Ele substitui o seu julgamento",
+          "Ele responde só perguntas curtas e diretas",
+          "Ele ajuda a pensar em tarefas variadas e complexas",
+          "Ele funciona muito bem mesmo sem receber nenhum contexto",
+          "Ele decide por você e dispensa revisão",
         ],
         r: 1,
+        e: "Aula 1: o Claude é um parceiro de raciocínio para escrever, analisar, programar e decidir, não uma caixa de respostas curtas.",
       },
       {
         p: "Um prompt tem cenário, tarefa e regras. O que vai em \"regras\"?",
-        o: ["Quem você é e o seu objetivo", "A ação que o Claude deve fazer", "Tom, formato, tamanho e exemplos", "O modelo escolhido"],
+        o: [
+          "Quem você é e qual é o seu objetivo",
+          "A ação que o Claude deve executar",
+          "Tom, formato, tamanho e exemplos",
+          "O modelo e o nível de esforço",
+        ],
         r: 2,
+        e: "Aula 2: cenário é quem você é e o que quer; tarefa é a ação; regras são tom, formato, tamanho e exemplos.",
       },
       {
-        p: "A resposta veio com um dado errado dito com confiança. O que fazer?",
+        p: "A resposta veio com um dado errado, dito com confiança. O que fazer?",
         o: [
-          "Confiar, porque o Claude não erra",
-          "Conferir de forma independente, pedir fontes e ligar a busca na web",
-          "Desligar o Thinking",
-          "Trocar de aba",
+          "Confiar, porque o tom era de certeza",
+          "Conferir por fora e pedir as fontes",
+          "Repetir a pergunta até a resposta mudar",
+          "Abrir outra conversa e seguir em frente",
         ],
         r: 1,
+        e: "Aula 3: modelos às vezes inventam fatos plausíveis. Para o que importa, confira de forma independente, peça fontes e use a busca na web.",
       },
       {
-        p: "No Framework 4D, avaliar criticamente o que a IA produziu é qual competência?",
-        o: ["Delegação", "Descrição", "Discernimento", "Diligência"],
+        p: "No Framework 4D, avaliar com senso crítico o que a IA produziu é qual competência?",
+        o: [
+          "Delegação",
+          "Descrição",
+          "Discernimento",
+          "Diligência",
+        ],
         r: 2,
+        e: "Aula 3: Discernimento é avaliar qualidade, precisão e adequação. Diligência é usar com responsabilidade e responder pelo resultado.",
       },
       {
         p: "Uma tarefa que roda toda segunda de manhã e cruza agenda, e-mail e uma planilha é qual forma de trabalho?",
-        o: ["Turno a turno (Chat)", "Entregar o trabalho (Cowork)", "Construir software (Code)", "Busca corporativa"],
+        o: [
+          "Turno a turno, numa conversa comum",
+          "Entregar o trabalho, com agendamento",
+          "Construir software, na aba Code",
+          "Busca corporativa, no projeto da empresa",
+        ],
         r: 1,
+        e: "Aula 4: vários passos, várias ferramentas e um horário fixo são sinais de trabalho entregue ao Claude.",
       },
       {
         p: "Para que servem as instruções de um projeto?",
         o: [
-          "Descrever o projeto para outras pessoas",
-          "Orientar o Claude em todas as conversas do projeto: tom, formato, regras",
-          "Escolher quem pode ver o projeto",
-          "Limitar o tamanho dos arquivos",
+          "Descrever o projeto para as outras pessoas do time",
+          "Orientar o Claude em todas as conversas dali",
+          "Definir quem pode abrir o projeto",
+          "Limitar o tamanho dos arquivos enviados",
         ],
         r: 1,
+        e: "Aula 5: as instruções valem para toda conversa do projeto. A descrição é que serve só para pessoas.",
       },
       {
-        p: "Nos planos pagos, onde ficam guardadas as coisas que você cria com o Claude?",
-        o: ["Só na conversa em que foram criadas", "Na aba Artefatos, para editar e compartilhar depois", "No Google Drive automaticamente", "No e-mail"],
-        r: 1,
+        p: "Você quer que o Claude entregue um painel como artefato, e não como texto na conversa. O que ajuda?",
+        o: [
+          "Pedir a entrega: \"crie isso como um artefato\"",
+          "Mandar o mesmo pedido duas vezes seguidas",
+          "Anexar um arquivo vazio com o nome do painel",
+          "Escrever o pedido inteiro em letras maiúsculas",
+        ],
+        r: 0,
+        e: "Aula 6: peça a entrega, não só o conteúdo. Dizer \"crie isso como um artefato\" garante o formato.",
       },
       {
         p: "Qual frase está correta sobre Projetos e Skills?",
         o: [
-          "Projetos executam tarefas; Skills guardam conhecimento",
+          "Projetos executam tarefas; Skills guardam arquivos",
           "Projetos guardam conhecimento; Skills executam tarefas",
-          "Os dois são a mesma coisa",
-          "Skills só existem no Enterprise",
+          "Projetos e Skills são dois nomes para exatamente o mesmo recurso",
+          "Skills existem só para quem programa",
         ],
         r: 1,
+        e: "Aula 7: o projeto é o quê (informação); a skill é o como (processo).",
       },
       {
         p: "O que é o MCP?",
         o: [
-          "Um modelo do Claude",
-          "Um padrão aberto pelo qual o Claude se conecta a aplicativos, como um USB-C da IA",
-          "Um tipo de artefato",
+          "Um dos modelos do Claude",
+          "Um padrão para conectar aplicativos",
+          "Um tipo de artefato interativo",
           "Uma configuração de privacidade",
         ],
         r: 1,
+        e: "Aula 8: o Model Context Protocol é o padrão aberto por trás dos conectores, como um USB-C da IA.",
+      },
+      {
+        p: "Ao conectar uma ferramenta, como o Gmail, o que o Claude consegue acessar?",
+        o: [
+          "Tudo o que existe naquele serviço",
+          "Só o que a sua conta já acessa",
+          "Só o que foi criado depois da conexão",
+          "Só arquivos com menos de um mês",
+        ],
+        r: 1,
+        e: "Aula 8: o Claude vê o que você vê, com as permissões da sua conta, e você pode desconectar quando quiser.",
       },
       {
         p: "Quem consegue usar a busca corporativa?",
-        o: ["Qualquer pessoa no plano Free", "Usuários dos planos Team e Enterprise, depois que um administrador ativa", "Só programadores", "Só quem tem Claude no Chrome"],
+        o: [
+          "Qualquer pessoa, em qualquer plano, sem configuração",
+          "Times em Team e Enterprise, após a configuração",
+          "Só quem programa e usa a aba Code",
+          "Só quem instalou o Claude no Chrome",
+        ],
         r: 1,
+        e: "Aula 9: é um recurso dos planos Team e Enterprise, configurado antes por um dono da organização.",
       },
       {
         p: "Quando o Research é a melhor escolha?",
         o: [
-          "Para saber a hora atual",
-          "Para um problema de matemática sem informação externa",
-          "Para uma investigação que junta várias fontes, com citações, como comparar fornecedores",
-          "Para resumir um PDF anexado",
+          "Para saber que horas são agora",
+          "Para fazer uma conta que não depende de nenhuma fonte",
+          "Para comparar opções juntando várias fontes",
+          "Para resumir um PDF que você anexou",
         ],
         r: 2,
+        e: "Aula 10: Research é para investigações de várias fontes, como comparar produtos ou fornecedores. Fato rápido é com a busca na web.",
       },
       {
-        p: "O Research precisa de qual recurso ligado para funcionar?",
-        o: ["Busca na web", "Um conector do Slack", "O modo de aprendizado", "A extensão do Chrome"],
+        p: "Por que o relatório do Research traz citações?",
+        o: [
+          "Para você conferir cada afirmação na fonte",
+          "Para deixar o relatório mais comprido",
+          "Porque todo texto longo precisa ter uma bibliografia",
+          "Para você não precisar ler o relatório",
+        ],
         r: 0,
+        e: "Aula 10: cada afirmação aponta para a fonte, e conferir uma ou duas é parte do bom uso.",
       },
       {
         p: "Você quer entender as fórmulas de uma planilha complexa sem sair do Excel. Qual ferramenta?",
-        o: ["Claude Tag", "Claude para Excel", "Claude Design", "Claude Code"],
-        r: 1,
-      },
-      {
-        p: "Sobre o Claude no Chrome, o que é verdadeiro?",
         o: [
-          "Faz compras sem perguntar",
-          "Está no plano Free",
-          "Pede permissão antes de ações de risco e bloqueia categorias sensíveis por padrão",
-          "Só resume páginas, sem agir",
+          "Claude Tag",
+          "Claude para Excel",
+          "Claude Design",
+          "Claude Code",
         ],
-        r: 2,
+        r: 1,
+        e: "Aula 12: o Claude para Excel funciona como barra lateral dentro da própria planilha.",
       },
       {
         p: "Qual é o melhor primeiro passo depois do curso?",
         o: [
           "Esperar dominar tudo antes de usar",
-          "Escolher uma tarefa recorrente da semana, fazer com o Claude e ajustar",
-          "Criar dez projetos de uma vez",
-          "Conectar todas as ferramentas antes de qualquer conversa",
+          "Fazer uma tarefa real da semana e ajustar",
+          "Criar dez projetos de uma só vez",
+          "Conectar todas as suas ferramentas antes de tudo",
         ],
         r: 1,
+        e: "Aula 13: comece simples, com uma tarefa recorrente, e descubra na prática o que funciona para você.",
       },
     ],
   },

@@ -97,6 +97,7 @@ b{font-weight:700}
 .progresso-topo .barra{flex:1; height:8px; background:var(--superficie-2); border-radius:99px; overflow:hidden; border:1px solid var(--linha)}
 .progresso-topo .barra i{display:block; height:100%; width:0; background:var(--acento); transition:width .4s}
 .progresso-topo span{font-size:.85rem; color:var(--texto-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.progresso-topo .curto{display:none}
 
 /* ---------- layout ---------- */
 .app{display:grid; grid-template-columns:300px 1fr; min-height:calc(100vh - 60px)}
@@ -230,6 +231,8 @@ textarea.notas{
 .opcao.errada{border-color:var(--errado); background:var(--errado-suave)}
 .opcao.certa .letra{color:var(--certo)}
 .opcao.errada .letra{color:var(--errado)}
+.opcao.sel{border-color:var(--texto); background:var(--superficie-2); font-weight:700; box-shadow:inset 0 0 0 1px var(--texto)}
+.opcao.sel .letra{color:var(--texto)}
 .opcao:disabled{cursor:default; opacity:.92}
 .explica{margin-top:8px; font-size:.93rem; padding:8px 12px; border-radius:6px; background:var(--superficie-2)}
 .explica.ok{color:var(--certo); background:var(--certo-suave)}
@@ -256,6 +259,7 @@ textarea.notas{
 /* ---------- início / certificado ---------- */
 .inicio h1{font-size:clamp(2rem,4.5vw,3rem); font-weight:600; margin-bottom:10px}
 .inicio .sub{font-size:1.15rem; color:var(--texto-2); max-width:60ch}
+.inicio .revisao{font-size:.85rem; color:var(--texto-2)}
 .cards-mod{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:12px; margin:22px 0}
 .card-mod{background:var(--superficie); border:1px solid var(--linha); border-radius:var(--raio); padding:16px; display:flex; flex-direction:column; gap:6px}
 .card-mod .n{font-family:var(--fonte-titulo); color:var(--acento); font-weight:700; font-size:1.3rem}
@@ -299,7 +303,9 @@ textarea.notas{
   .lateral.aberta{transform:none}
   .btn-menu{display:inline-flex}
   .topo{gap:8px; padding:8px 12px}
-  .topo .marca{font-size:.95rem; white-space:normal; line-height:1.15}
+  .topo .marca{font-size:.95rem; white-space:normal; line-height:1.15; flex:1 1 0; min-width:0}
+  .topo .espaco{display:none}
+  .progresso-topo, .aluno-sel{flex:none}
   .progresso-topo{min-width:0}
   .progresso-topo .barra{width:60px; flex:none}
   .topo .marca small{display:none}
@@ -310,6 +316,8 @@ textarea.notas{
 }
 @media (max-width: 560px){
   .progresso-topo .barra{display:none}
+  .progresso-topo .longo{display:none}
+  .progresso-topo .curto{display:inline}
 }
 </style>
 </head>
@@ -319,7 +327,7 @@ textarea.notas{
   <button class="btn-menu" id="btnMenu" aria-label="Abrir sumário" aria-expanded="false">☰ Aulas</button>
   <div class="marca">Claude 101 em português<small>Curso pessoal · 13 aulas em 4 módulos</small></div>
   <div class="espaco"></div>
-  <div class="progresso-topo" aria-live="polite"><div class="barra"><i id="barraProg"></i></div><span id="txtProg">0 de 13</span></div>
+  <div class="progresso-topo" aria-live="polite"><div class="barra"><i id="barraProg"></i></div><span id="txtProg"><span class="longo">0 de 13</span><span class="curto">0/13</span></span></div>
   <div class="aluno-sel">
     <label for="selAluno">Aluno</label>
     <select id="selAluno" aria-label="Quem está estudando"></select>
@@ -346,7 +354,8 @@ textarea.notas{
   const TOTAL = 13;
 
   /* ---------- estado ---------- */
-  function vazio(){ return { concluidas:{}, pratica:{}, notas:{}, quiz:{}, classif:{}, final:null }; }
+  const VQ = C.versaoQuiz || 1;
+  function vazio(){ return { concluidas:{}, pratica:{}, notas:{}, quiz:{}, classif:{}, ordem:{}, final:null, vq:VQ }; }
   let estado = { alunoAtual: C.alunos[0].id, alunos: {} };
   C.alunos.forEach(a => estado.alunos[a.id] = vazio());
 
@@ -356,7 +365,14 @@ textarea.notas{
       if(!s) return;
       const o = JSON.parse(s);
       if(o && o.alunos){
-        C.alunos.forEach(a => { estado.alunos[a.id] = Object.assign(vazio(), o.alunos[a.id] || {}); });
+        C.alunos.forEach(a => {
+          const salvo = o.alunos[a.id] || {};
+          const novo = Object.assign(vazio(), salvo);
+          // as perguntas mudaram de versão: mantém a nota e a conclusão, descarta as marcações antigas
+          if((salvo.vq || 1) < VQ){ Object.keys(novo.quiz || {}).forEach(k => { if(novo.quiz[k]) delete novo.quiz[k].respostas; }); novo.ordem = {}; }
+          novo.vq = VQ;
+          estado.alunos[a.id] = novo;
+        });
         if(o.alunoAtual && estado.alunos[o.alunoAtual]) estado.alunoAtual = o.alunoAtual;
       }
     }catch(e){}
@@ -461,7 +477,8 @@ textarea.notas{
     $("#navInicio").classList.toggle("ativa", tela.tipo === "inicio");
     const n = concluidas();
     $("#barraProg").style.width = Math.round(n/TOTAL*100) + "%";
-    $("#txtProg").textContent = n + " de " + TOTAL;
+    $("#txtProg .longo").textContent = n + " de " + TOTAL;
+    $("#txtProg .curto").textContent = n + "/" + TOTAL;
     sel.value = estado.alunoAtual;
   }
 
@@ -493,6 +510,7 @@ textarea.notas{
       el("h1", null, C.titulo),
       el("p", { class:"sub" }, C.subtitulo),
       el("p", null, "Este curso segue a estrutura do Claude 101, o curso oficial da Anthropic Academy, com texto original em português e exemplos do dia a dia. Cada aula tem uma explicação curta, uma prática para fazer no próprio Claude e um quiz com correção na hora. O progresso de cada aluno fica salvo neste navegador."),
+      C.revisao ? el("p", { class:"revisao" }, C.revisao) : null,
       el("div", { class:"cards-mod" }, cards),
       el("div", { class:"bloco" },
         el("h2", null, "Como cada aula funciona"),
@@ -632,9 +650,21 @@ textarea.notas{
     return wrap;
   }
 
+  /* ---------- ordem das alternativas ---------- */
+  // Gerador com semente: a ordem fica estável durante uma tentativa e muda a cada "Refazer".
+  function rng(seed){ let t = seed >>> 0; return function(){ t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+  function novaSemente(){ return Math.floor(Math.random() * 2147483646) + 1; }
+  function ordens(perguntas, seed){
+    const r = rng(seed);
+    return perguntas.map(q => { const idx = q.o.map((_, k) => k); for(let k = idx.length - 1; k > 0; k--){ const m = Math.floor(r() * (k + 1)); const tmp = idx[k]; idx[k] = idx[m]; idx[m] = tmp; } return idx; });
+  }
+
   /* ---------- quiz da aula ---------- */
   function blocoQuiz(n){
     const qs = C.aulas[n].quiz, a = A();
+    a.ordem = a.ordem || {};
+    if(!a.ordem[n]){ a.ordem[n] = novaSemente(); salvar(); }
+    let ord = ordens(qs, a.ordem[n]);
     const b = el("div", { class:"bloco" });
     b.append(el("h2", null, "Quiz da aula"), el("p", { style:"color:var(--texto-2)" }, "Escolha uma alternativa. A correção aparece na hora."));
     const resp = (a.quiz[n] && a.quiz[n].respostas) ? a.quiz[n].respostas.slice() : qs.map(() => null);
@@ -643,11 +673,11 @@ textarea.notas{
       qs.forEach((q, i) => {
         const div = el("div", { class:"quiz-q" }, el("div", { class:"enun" }, el("span", { class:"n" }, (i+1) + "."), q.p));
         const ops = el("div", { class:"opcoes" });
-        q.o.forEach((o, j) => {
+        ord[i].forEach((j, pos) => {
           const marcada = resp[i] !== null;
           const cls = "opcao" + (marcada && j === q.r ? " certa" : "") + (marcada && resp[i] === j && j !== q.r ? " errada" : "");
           const btn = el("button", { type:"button", class:cls, disabled: marcada ? "disabled" : null, onclick: () => { resp[i] = j; verificar(); render(); } },
-            el("span", { class:"letra" }, "ABCD"[j]), el("span", null, o));
+            el("span", { class:"letra" }, "ABCD"[pos]), el("span", null, q.o[j]));
           ops.append(btn);
         });
         div.append(ops);
@@ -662,7 +692,11 @@ textarea.notas{
         b.append(el("div", { class:"placar" },
           el("span", { class:"nota-q" }, acertos + " de " + qs.length),
           el("span", null, acertos === qs.length ? "Tudo certo." : acertos >= 2 ? "Bom. Releia a explicação do que errou." : "Vale reler a aula antes de seguir."),
-          el("button", { class:"btn pequeno refazer", type:"button", onclick: () => { resp.fill(null); delete a.quiz[n]; salvar(); render(); renderSumario(); } }, "Refazer o quiz")
+          el("button", { class:"btn pequeno refazer", type:"button", onclick: () => {
+            resp.fill(null); delete a.quiz[n];
+            a.ordem[n] = novaSemente(); ord = ordens(qs, a.ordem[n]);
+            salvar(); render(); renderSumario();
+          } }, "Refazer o quiz")
         ));
       }
     };
@@ -687,7 +721,7 @@ textarea.notas{
     wrap.append(el("div", { class:"aula-cab" },
       el("div", { class:"eyebrow" }, el("b", null, "Conclusão"), el("span", null, Q.perguntas.length + " perguntas"), el("span", null, "8 min")),
       el("h1", null, "Quiz final e certificado"),
-      el("p", { class:"resumo" }, "Quinze perguntas sobre o curso inteiro. Acerte pelo menos " + Math.round(Q.minimo*100) + "% para ganhar o certificado em nome de " + alunoNome() + ". Pode refazer quantas vezes quiser.")
+      el("p", { class:"resumo" }, "Quinze perguntas sobre o curso inteiro. Acerte pelo menos " + Math.round(Q.minimo*100) + "% para ganhar o certificado em nome de " + alunoNome() + ". A correção aparece quando você entregar. Pode refazer quantas vezes quiser.")
     ));
     const faltam = [1,2,3,4,5,6,7,8,9,10,11,12,13].filter(n => !a.concluidas[n]);
     if(faltam.length) wrap.append(el("p", { class:"nota", style:"margin-bottom:18px" }, "Você ainda não marcou como concluídas as aulas " + faltam.join(", ") + ". O quiz está liberado mesmo assim, mas o certificado só sai com as 13 aulas concluídas."));
@@ -708,21 +742,25 @@ textarea.notas{
     const b = el("div", { class:"bloco" });
     b.append(el("h2", null, "Quiz final"));
     const resp = Q.perguntas.map(() => null);
+    let ord = ordens(Q.perguntas, novaSemente());
     let entregue = false;
     const render = () => {
       b.querySelectorAll(".quiz-q, .placar, .acao-final").forEach(x => x.remove());
       Q.perguntas.forEach((q, i) => {
         const div = el("div", { class:"quiz-q" }, el("div", { class:"enun" }, el("span", { class:"n" }, (i+1) + "."), q.p));
         const ops = el("div", { class:"opcoes" });
-        q.o.forEach((o, j) => {
+        ord[i].forEach((j, pos) => {
           let cls = "opcao";
           if(entregue){ if(j === q.r) cls += " certa"; else if(resp[i] === j) cls += " errada"; }
-          else if(resp[i] === j) cls += " certa";
-          ops.append(el("button", { type:"button", class:cls, disabled: entregue ? "disabled" : null, onclick: () => { resp[i] = j; render(); } },
-            el("span", { class:"letra" }, "ABCD"[j]), el("span", null, o)));
+          else if(resp[i] === j) cls += " sel";   // escolhida, ainda sem correção: cor neutra
+          ops.append(el("button", { type:"button", class:cls, "aria-pressed": (!entregue && resp[i] === j) ? "true" : "false", disabled: entregue ? "disabled" : null, onclick: () => { resp[i] = j; render(); } },
+            el("span", { class:"letra" }, "ABCD"[pos]), el("span", null, q.o[j])));
         });
         div.append(ops);
-        if(entregue) div.append(el("div", { class:"explica " + (resp[i] === q.r ? "ok" : "nok") }, resp[i] === q.r ? "Certo." : "A resposta certa está marcada em verde."));
+        if(entregue){
+          const ok = resp[i] === q.r;
+          div.append(el("div", { class:"explica " + (ok ? "ok" : "nok") }, el("b", null, ok ? "Certo." : "Não é essa."), q.e || "A resposta certa está marcada em verde."));
+        }
         b.append(div);
       });
       if(!entregue){
@@ -734,17 +772,19 @@ textarea.notas{
             a.final = { acertos, total:Q.perguntas.length, aprovado, data:new Date().toISOString() };
             salvar(); entregue = true; renderSumario(); render();
             toast(aprovado ? "Aprovado: " + acertos + " de " + Q.perguntas.length : "Não foi desta vez: " + acertos + " de " + Q.perguntas.length);
-            if(aprovado && !faltam.length) { ir({ tipo:"final" }); }
           } }, "Entregar respostas"),
           el("span", null, faltamR ? "Faltam " + faltamR + " respostas" : "Tudo respondido")
         ));
       } else {
         const acertos = resp.filter((r, i) => r === Q.perguntas[i].r).length;
-        b.append(el("div", { class:"placar" },
+        const aprovado = !!(a.final && a.final.aprovado);
+        const linha = el("div", { class:"placar" },
           el("span", { class:"nota-q" }, acertos + " de " + Q.perguntas.length),
-          el("span", null, a.final && a.final.aprovado ? "Aprovado." : "Abaixo do mínimo de " + Math.round(Q.minimo*100) + "%."),
-          el("button", { class:"btn pequeno", type:"button", onclick: () => { resp.fill(null); entregue = false; render(); window.scrollTo({ top:b.offsetTop - 80 }); } }, "Refazer")
-        ));
+          el("span", null, aprovado ? "Aprovado." : "Abaixo do mínimo de " + Math.round(Q.minimo*100) + "%."),
+          el("button", { class:"btn pequeno", type:"button", onclick: () => { resp.fill(null); entregue = false; ord = ordens(Q.perguntas, novaSemente()); render(); window.scrollTo({ top:b.offsetTop - 80 }); } }, "Refazer")
+        );
+        if(aprovado && !faltam.length) linha.append(el("button", { class:"btn primario", type:"button", onclick: () => ir({ tipo:"final" }) }, "Ver o certificado"));
+        b.append(linha);
       }
     };
     render();
