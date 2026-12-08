@@ -6,11 +6,38 @@ window.CURSO = {
   titulo: "Claude 101 em português",
   subtitulo: "Do primeiro prompt ao uso diário: projetos, artefatos, skills, conectores e Research.",
   revisao: "Conteúdo conferido com o curso oficial em dezembro de 2026.",
-  versaoQuiz: 2,
+  versaoQuiz: 3,
   alunos: [
     { id: "felipe", nome: "Felipe" },
-    { id: "arthur", nome: "Arthur" },
+    { id: "arthur", nome: "Arthur", recado: "Arthur, você faz este curso junto com o seu pai, na conta dele. As práticas têm uma versão com exemplos seus: escola, computador, jogos e jiu-jitsu. Duas regras valem ouro: não coloque dados pessoais seus ou de outras pessoas nas conversas, e confira por fora tudo o que for importante." },
     { id: "dayane", nome: "Dayane" },
+  ],
+  glossario: [
+    { t: "Prompt", d: "A mensagem que você manda para o Claude. Um bom prompt tem cenário, tarefa e regras.", aula: 2 },
+    { t: "Contexto", d: "Tudo o que o Claude tem para trabalhar numa conversa: o que você escreveu, os arquivos anexados, as instruções do projeto, a memória.", aula: 2 },
+    { t: "Janela de contexto", d: "A quantidade de texto que o Claude consegue considerar de uma vez. Passa de 200 mil tokens, algo como 500 páginas.", aula: 1 },
+    { t: "Token", d: "A unidade em que o modelo mede texto. Uma palavra costuma virar um ou mais tokens.", aula: 1 },
+    { t: "Modelo", d: "A versão do Claude que responde. A lista muda com o tempo, e nem todo modelo está em todo plano.", aula: 2 },
+    { t: "Esforço e Thinking", d: "Quanto o Claude raciocina antes de responder. Mais esforço dá respostas mais cuidadosas e mais lentas.", aula: 2 },
+    { t: "Iterar", d: "Ir e voltar na conversa: ler a resposta, dizer o que mudar e pedir de novo. É assim que se chega no resultado bom.", aula: 3 },
+    { t: "Informação inventada", d: "Quando o modelo afirma algo errado com confiança. Por isso o que importa deve ser conferido por fora.", aula: 3 },
+    { t: "Eval", d: "Um teste simples: comparar o que o Claude produz com algo que você já fez e conhece, para saber se dá para confiar nele naquela tarefa.", aula: 3 },
+    { t: "Fluência em IA (4D)", d: "Quatro competências para usar bem a IA: Delegação, Descrição, Discernimento e Diligência.", aula: 3 },
+    { t: "Turno a turno", d: "Trabalhar conversando: você pergunta, o Claude responde, você ajusta.", aula: 4 },
+    { t: "Tarefa entregue", d: "Você descreve o resultado e o Claude planeja, executa e volta com a entrega. No app, isso aparece como Cowork.", aula: 4 },
+    { t: "Projeto", d: "Um espaço de trabalho com conversas, instruções e base de conhecimento próprias, para um assunto que dura.", aula: 5 },
+    { t: "Base de conhecimento", d: "Os arquivos de um projeto, que o Claude consulta em todas as conversas daquele projeto.", aula: 5 },
+    { t: "Instruções do projeto", d: "As regras que valem para toda conversa do projeto: tom, formato, o que sempre fazer.", aula: 5 },
+    { t: "RAG", d: "O modo em que o Claude busca só os trechos relevantes de uma base grande, em vez de carregar tudo de uma vez.", aula: 5 },
+    { t: "Artefato", d: "Algo que você cria com o Claude e que fica de pé sozinho: documento, apresentação, design, painel, página interativa.", aula: 6 },
+    { t: "Skill", d: "Um pacote de instruções que ensina ao Claude como fazer um tipo de tarefa do mesmo jeito toda vez.", aula: 7 },
+    { t: "Conector", d: "A ligação entre o Claude e uma ferramenta que você usa, como e-mail, agenda ou arquivos.", aula: 8 },
+    { t: "MCP", d: "Model Context Protocol. O padrão aberto por trás dos conectores, como um USB-C da IA.", aula: 8 },
+    { t: "Extensão de desktop", d: "Um conector que roda no seu computador, pelo app do Claude, para arquivos e programas locais.", aula: 8 },
+    { t: "Busca na web", d: "O Claude pesquisa na internet para responder com informação atual. Serve para fatos rápidos.", aula: 10 },
+    { t: "Research", d: "Uma investigação em várias etapas e várias fontes, que termina num relatório com citações. Leva minutos.", aula: 10 },
+    { t: "Citação", d: "O link para a fonte de cada afirmação de um relatório. Serve para você conferir.", aula: 10 },
+    { t: "Memória", d: "O que o Claude guarda das suas conversas para não precisar ouvir tudo de novo. Você controla em Configurações.", aula: 2 },
   ],
   modulos: [
     {
@@ -51,6 +78,8 @@ window.CURSO = {
     1: {
       titulo: "O que é o Claude?",
       duracao: "5 min",
+      oficial: "what-is-claude",
+      plano: "Qualquer plano",
       resumo: "O Claude é mais que um chatbot: é um parceiro de raciocínio. Nesta aula você entende o que ele é, o que faz bem e por onde acessá-lo.",
       objetivos: [
         "Explicar o que é o Claude e os princípios que orientam seu comportamento",
@@ -95,6 +124,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 5,
+        criterios: ["Fiz a pergunta com as minhas palavras, não só copiei o modelo", "Li a resposta inteira antes de responder", "Fiz pelo menos uma pergunta de continuação"],
+        arthur: {"intro": "Abra o Claude no computador, junto com o seu pai, e faça uma conversa curta só para se ambientar.", "prompt": "Tenho 15 anos, gosto de jogos de tiro em primeira pessoa e de computação, e treino jiu-jitsu. Estou começando a usar o Claude. Me explique em poucas linhas o que você é e me dê 5 ideias de como pode me ajudar na escola, nos treinos e no computador. Depois me faça 2 perguntas para entender melhor o que eu quero."},
         titulo: "Sua primeira olhada",
         intro: "Abra o Claude (claude.ai ou o app) e faça uma conversa curta só para se ambientar.",
         passos: [
@@ -149,6 +181,8 @@ window.CURSO = {
     2: {
       titulo: "Sua primeira conversa com o Claude",
       duracao: "15 min",
+      oficial: "your-first-conversation-with-claude",
+      plano: "Qualquer plano",
       resumo: "Como escrever um bom prompt, anexar arquivos, iterar sobre as respostas e personalizar o Claude para você.",
       objetivos: [
         "Iniciar uma conversa nova e se orientar pela interface",
@@ -172,6 +206,11 @@ window.CURSO = {
           h: "A interface",
           html: `
 <p>Ao abrir o Claude você vê uma caixa de texto na parte de baixo. Na barra lateral ficam o botão de nova conversa, o histórico, os <b>Projetos</b> (conversas organizadas com contexto permanente) e os <b>Artefatos</b> (as coisas que você cria com o Claude). Os dois têm aulas próprias mais à frente.</p>
+<div class="tela-esquema" role="img" aria-label="Esquema da tela do Claude no computador: barra lateral à esquerda e conversa à direita">
+<div class="te-lateral"><span><i>1</i>Nova conversa</span><span><i>2</i>Conversas anteriores</span><span><i>3</i>Projetos</span><span><i>4</i>Artefatos</span><span class="te-pe"><i>5</i>Seu nome e Configurações</span></div>
+<div class="te-principal"><div class="te-conversa">A conversa aparece aqui</div><div class="te-caixa"><span class="te-mais"><i>6</i>+</span><span class="te-campo">Escreva a sua mensagem</span><span class="te-modelo"><i>7</i>Modelo</span></div></div>
+</div>
+<p class="legenda">Esquema da tela no computador. <b>6</b> é o botão + (anexos, conectores, Research) e <b>7</b> é o seletor de modelo e de esforço. A posição exata de cada item pode mudar entre versões.</p>
 <p>Na caixa de mensagem aparece o <b>modelo</b> em uso. A lista de modelos muda com o tempo, nem todo modelo está em todo plano, e dá para trocar no meio da conversa. Clicando no nome do modelo você encontra o <b>Esforço</b>, que regula quanto o Claude raciocina antes de responder: nos modelos mais novos o raciocínio fica sempre ligado, e um esforço menor dá respostas mais rápidas. Alguns modelos mais antigos têm um botão de Thinking no lugar.</p>
 <p>O botão <b>+</b> da caixa de mensagem reúne anexos, conectores e o Research. Na versão mais nova do Claude não existe um botão separado de busca na web: ele pesquisa quando isso ajuda.</p>
 <p class="nota"><b>Sobre os nomes de menu:</b> este curso traduz os nomes que aparecem no curso oficial em inglês. No seu aparelho eles podem estar em inglês ou com outra tradução, e a Anthropic muda a tela com frequência. Se não achar um item, use a busca dentro de Configurações.</p>`,
@@ -227,7 +266,11 @@ window.CURSO = {
 </ul>`,
         },
       ],
+      treino: {"titulo": "Monte o prompt", "intro": "Cada frase abaixo é um pedaço de um prompt. Diga se ela é cenário, tarefa ou regra.", "opcoes": ["Cenário", "Tarefa", "Regras"], "dica": "Cenário é quem você é e o que quer. Tarefa é a ação pedida. Regras são tom, formato, tamanho e exemplos.", "itens": [{"t": "Estou no 1º ano do ensino médio e tenho prova de biologia na sexta.", "r": 0}, {"t": "Monte 10 perguntas de revisão sobre o conteúdo que eu colei abaixo.", "r": 1}, {"t": "Use linguagem simples e não me mostre as respostas antes de eu tentar.", "r": 2}, {"t": "Vou montar o meu primeiro computador e tenho 4 mil reais para gastar.", "r": 0}, {"t": "Responda em uma tabela, com no máximo 5 linhas.", "r": 2}, {"t": "Compare estas duas placas de vídeo para o meu uso.", "r": 1}]},
       pratica: {
+        min: 15,
+        criterios: ["Meu prompt tinha cenário, tarefa e regras", "Pedi pelo menos um ajuste depois da primeira resposta", "Anexei um arquivo ou imagem e usei na conversa"],
+        arthur: {"intro": "Escolha algo real seu desta semana e escreva um prompt com cenário, tarefa e regras. Depois refine duas vezes. O exemplo abaixo usa o jiu-jitsu; troque pelo que fizer sentido.", "prompt": "Tenho 15 anos, treino jiu-jitsu [quantas] vezes por semana e estou na faixa [cor]. Quero melhorar a minha [posição ou fundamento]. Monte um roteiro de estudo de 4 semanas com o que observar nos treinos e o que revisar em casa. Use uma tabela por semana, linguagem simples, e lembre que quem decide o meu treino é o meu professor."},
         titulo: "Um prompt com as três partes",
         intro: "Escolha algo real da sua vida esta semana e escreva um prompt com cenário, tarefa e regras. Depois refine duas vezes.",
         passos: [
@@ -276,6 +319,17 @@ window.CURSO = {
           r: 0,
           e: "A memória guarda contexto como o que você faz e as suas preferências. Você liga, desliga, revisa e apaga tudo em Configurações.",
         },
+        {
+          p: "Você pediu um texto para um trabalho de história e ele veio formal demais. Qual pedido de continuação ajuda mais?",
+          o: [
+            "Reescreva em linguagem simples, como quem explica a um colega",
+            "Não gostei do resultado, faz outro texto bem diferente desse aí",
+            "Tenta de novo, mas dessa vez capricha mais na resposta, por favor",
+            "Esse texto está errado, você não entendeu nada do meu pedido",
+          ],
+          r: 0,
+          e: "Feedback útil diz o que mudar e como. \"Não gostei\" ou \"tenta de novo\" deixam o Claude adivinhando.",
+        },
       ],
     },
 
@@ -283,6 +337,8 @@ window.CURSO = {
     3: {
       titulo: "Como conseguir resultados melhores",
       duracao: "10 min",
+      oficial: "getting-better-results",
+      plano: "Qualquer plano",
       resumo: "Os problemas mais comuns de quem começa, a mentalidade de iteração, o Framework 4D de Fluência em IA e um jeito simples de testar o Claude nas suas tarefas.",
       objetivos: [
         "Reconhecer os problemas mais comuns ao começar com IA e saber corrigi-los",
@@ -339,7 +395,11 @@ window.CURSO = {
 <p class="nota">Validar dá confiança, mas não tira a responsabilidade: quem assina o resultado é você.</p>`,
         },
       ],
+      treino: {"titulo": "Qual é o problema deste prompt?", "intro": "Cada prompt abaixo vai dar uma resposta ruim. Escolha o que está faltando.", "opcoes": ["Falta contexto", "Falta dizer o formato ou o tamanho", "Falta dizer o tom"], "dica": "Pergunte-se: o Claude sabe para quem é e qual a situação? Sabe como você quer receber? Sabe como o texto deve soar?", "itens": [{"t": "\"Escreva sobre a Revolução Francesa.\"", "r": 0}, {"t": "\"Sou do 1º ano e preciso entender a Revolução Francesa para a prova. Explique.\" (veio um texto de 3 páginas)", "r": 1}, {"t": "\"Escreva uma mensagem para o meu professor de jiu-jitsu avisando que vou faltar, em até 3 linhas.\" (veio seca e fria)", "r": 2}, {"t": "\"Me ajuda com o meu PC.\"", "r": 0}, {"t": "\"Tenho um PC com 8 GB de memória e quero jogar melhor. O que trocar primeiro?\" (veio uma lista enorme, sem ordem)", "r": 1}]},
       pratica: {
+        min: 15,
+        criterios: ["Comparei a resposta com algo que eu já tinha feito", "Anotei o que o Claude acertou e o que faltou", "Ajustei o prompt uma vez e conferi a diferença"],
+        arthur: {"intro": "Pegue um trabalho de escola ou um resumo que você já fez e sabe que ficou bom. Peça ao Claude para fazer de novo e compare.", "prompt": "Vou te passar um tema e quero que você escreva [um resumo / uma resposta dissertativa] como para o [ano] do ensino médio. Depois vou comparar com o que eu mesmo fiz. Tema: [...]. No final, liste o que você precisou supor por não ter recebido."},
         titulo: "Sua primeira eval",
         intro: "Pegue algo que você já fez e sabe como deveria ficar. Peça ao Claude para fazer de novo e compare.",
         passos: [
@@ -395,6 +455,8 @@ window.CURSO = {
     4: {
       titulo: "Como você vai trabalhar com o Claude no computador",
       duracao: "10 min",
+      oficial: "claude-desktop-app-chat-cowork-code",
+      plano: "Leitura em qualquer plano; entregar tarefas exige plano pago",
       resumo: "O app de computador tem três formas de trabalho: conversar turno a turno (Chat), entregar uma tarefa inteira (Cowork) e construir software (Code). Saber qual é qual é a habilidade desta aula.",
       objetivos: [
         "Distinguir as três formas de trabalhar com o Claude no computador",
@@ -411,6 +473,11 @@ window.CURSO = {
 <dt>Entregar o trabalho ao Claude</dt><dd>Você descreve um resultado (um relatório pronto, um arquivo formatado, uma tarefa que roda toda segunda) e ele planeja, executa e volta com a entrega. Você revisa o plano e o resultado, sem costurar os passos. <b>No app: Cowork.</b></dd>
 <dt>Construir software com o Claude Code</dt><dd>O Claude trabalha direto numa base de código: lê, escreve, testa, roda comandos. Feito para quem programa. <b>No app: a aba Code.</b></dd>
 </dl>
+<div class="formas">
+<div class="forma"><b>Turno a turno</b><div class="fluxo"><span>Você pergunta</span><span>Claude responde</span><span>Você ajusta</span></div><small>Repete até ficar bom.</small></div>
+<div class="forma"><b>Entregar o trabalho</b><div class="fluxo"><span>Você descreve o resultado</span><span>Claude planeja</span><span>Executa</span><span>Entrega pronto</span></div><small>Você aprova o plano e revisa a entrega.</small></div>
+<div class="forma"><b>Construir software</b><div class="fluxo"><span>Claude lê o código</span><span>Escreve</span><span>Testa</span></div><small>Você revisa cada mudança.</small></div>
+</div>
 <p class="nota"><b>Como saber qual tela você tem:</b> abra uma conversa nova e olhe a caixa de mensagem. Se aparecerem as opções "Chat" e "Cowork", o turno a turno fica no Chat e a entrega fica no Cowork. Se não aparecerem, você está na versão nova do Claude: os dois tipos de trabalho acontecem em qualquer conversa, e você entrega a tarefa só descrevendo o resultado que quer. Nesse caso, leia "Chat" e "Cowork" neste curso como dois tipos de trabalho, não dois lugares. Entregar trabalho exige um plano pago.</p>`,
         },
         {
@@ -458,6 +525,8 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 5,
+        arthur: {"intro": "Para cada tarefa abaixo, escolha a forma de trabalho que ela pede. A correção é imediata.", "classificar": {"opcoes": ["Turno a turno (Chat)", "Entregar o trabalho (Cowork)", "Construir software (Code)"], "itens": [{"t": "Tirar uma captura de tela das configurações de vídeo de um jogo e perguntar o que cada opção faz", "r": 0}, {"t": "Organizar numa pasta 200 capturas de tela e clipes de partidas, renomeando por jogo e data", "r": 1}, {"t": "Corrigir um erro num programa em Python que você está escrevendo, com os arquivos no computador", "r": 2}, {"t": "Todo domingo à noite, montar a agenda da semana com provas, treinos e entregas, a partir de arquivos salvos numa pasta", "r": 1}, {"t": "Melhorar, frase por frase, uma redação que você já escreveu", "r": 0}, {"t": "Ler 20 PDFs de matéria e produzir um resumo único num documento", "r": 1}]}},
         titulo: "Classifique as tarefas",
         intro: "Para cada tarefa abaixo, escolha a forma de trabalho que ela pede. A correção é imediata.",
         classificar: {
@@ -517,6 +586,8 @@ window.CURSO = {
     5: {
       titulo: "Introdução aos Projetos",
       duracao: "15 min",
+      oficial: "introduction-to-projects",
+      plano: "Qualquer plano",
       resumo: "Projetos são espaços de trabalho com histórico, base de conhecimento e instruções próprias. Você para de reenviar os mesmos arquivos e de reexplicar o mesmo contexto.",
       objetivos: [
         "Explicar o que são projetos e quando usá-los",
@@ -551,6 +622,7 @@ window.CURSO = {
         {
           h: "Criando o seu primeiro projeto",
           html: `
+<div class="anatomia"><div class="an-titulo">Um projeto por dentro</div><div class="an-grade"><div><b>Instruções</b>Como o Claude deve responder ali dentro.</div><div><b>Base de conhecimento</b>Os arquivos que ele consulta em toda conversa.</div><div><b>Conversas</b>Onde você trabalha, todas com o mesmo contexto.</div></div></div>
 <ol class="passos">
 <li><b>Crie o projeto.</b> Na barra lateral, clique em <i>Projetos</i> (ou vá a claude.ai/projects) e em <i>+ Novo projeto</i>. Dê um nome descritivo e uma descrição curta. A descrição é para você e para quem mais entrar; o Claude não a lê diretamente.</li>
 <li><b>Escreva as instruções.</b> Clique em <i>Adicionar</i>, ou no <i>+</i>, ao lado de <i>Instruções</i>. Boas instruções trazem contexto ("este projeto é para organizar a reforma da cozinha"), processo ("quando eu mandar um orçamento, compare com os anteriores antes de opinar"), tom ("direto, sem jargão") e exigências ("sempre mostre valores em reais"). Salve. Elas valem para toda conversa do projeto e podem automatizar fluxos: "quando eu subir uma ata de reunião, faça um resumo neste modelo".</li>
@@ -582,6 +654,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 15,
+        criterios: ["O projeto tem nome e instruções escritas por mim", "Subi pelo menos um arquivo com nome descritivo", "Fiz uma pergunta que dependia do arquivo"],
+        arthur: {"intro": "Crie um projeto para uma matéria da escola ou para um assunto seu que dure semanas, como montar ou melhorar o seu PC.", "prompt": "Instruções do projeto: Este projeto é para estudar [matéria] do [ano] do ensino médio. Tenho 15 anos. Explique com exemplos simples. Quando eu pedir ajuda com um exercício, me guie com perguntas em vez de dar a resposta pronta. Sempre que eu enviar um material novo, resuma os pontos principais em até 5 tópicos."},
         titulo: "Crie o seu projeto",
         intro: "Crie um projeto para algo que está acontecendo na sua vida agora e que gera várias conversas.",
         passos: [
@@ -630,6 +705,17 @@ window.CURSO = {
           r: 1,
           e: "É o modo RAG: em vez de carregar tudo, ele recupera o que importa para cada pergunta, ampliando a capacidade em até 10 vezes.",
         },
+        {
+          p: "Você vai estudar para o vestibular durante um ano, com apostilas e um cronograma. Onde isso se encaixa melhor?",
+          o: [
+            "Num projeto, com as apostilas na base de conhecimento",
+            "Numa conversa nova a cada dia, reenviando todas as apostilas",
+            "Numa skill, que guarda os arquivos de estudo do ano inteiro",
+            "Num artefato público, que lê as apostilas por conta própria",
+          ],
+          r: 0,
+          e: "Trabalho contínuo, com material de referência usado muitas vezes, é o caso típico de projeto.",
+        },
       ],
     },
 
@@ -637,6 +723,8 @@ window.CURSO = {
     6: {
       titulo: "Criando com Artefatos",
       duracao: "10 min",
+      oficial: "creating-with-artifacts",
+      plano: "Qualquer plano",
       resumo: "Artefatos são as coisas que você cria com o Claude: documentos, apresentações, designs, painéis, protótipos. Onde ficam, como editar e como compartilhar.",
       objetivos: [
         "Explicar o que são artefatos e onde as suas criações ficam guardadas",
@@ -717,6 +805,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 10,
+        criterios: ["Pedi a entrega como artefato, descrevendo quem vai usar", "Pedi uma mudança e vi o artefato atualizar", "Achei o artefato salvo na aba Artefatos"],
+        arthur: {"intro": "Peça um artefato interativo que você usaria mais de uma vez. Duas ideias: um registro dos treinos de jiu-jitsu ou um quiz da matéria da próxima prova.", "prompt": "Crie como um artefato um registro interativo dos meus treinos de jiu-jitsu. Preciso anotar a data, o que treinei e como me senti, e ver um resumo da semana. Design simples, em português, para usar no computador."},
         titulo: "Um artefato para usar de verdade",
         intro: "Peça um artefato interativo que você usaria mais de uma vez. Funciona em qualquer plano.",
         passos: [
@@ -765,6 +856,17 @@ window.CURSO = {
           r: 1,
           e: "A conversa é onde você cria; a aba Artefatos é onde as criações moram. De lá você volta, continua editando e compartilha.",
         },
+        {
+          p: "Você acabou de analisar com o Claude os gastos de uma viagem e quer mostrar o resultado à família. Qual pedido gera um artefato?",
+          o: [
+            "Transforme essa análise numa página de uma tela para a família",
+            "Resuma em três linhas tudo o que a gente acabou de ver aqui",
+            "Me diga só se essa viagem saiu cara ou barata no fim das contas",
+            "Explique de novo, com calma, a parte das passagens aéreas",
+          ],
+          r: 0,
+          e: "Peça a entrega, não só o conteúdo. Uma página para mostrar a alguém é algo que fica de pé sozinho, então vira artefato.",
+        },
       ],
     },
 
@@ -772,6 +874,8 @@ window.CURSO = {
     7: {
       titulo: "Trabalhando com Skills",
       duracao: "15 min",
+      oficial: "working-with-skills",
+      plano: "Qualquer plano",
       resumo: "Skills são pacotes de instruções que ensinam ao Claude como executar um tipo de tarefa do mesmo jeito toda vez. Você já usou sem saber ao pedir uma planilha ou um PDF.",
       objetivos: [
         "Explicar o que são Skills e como o Claude as usa",
@@ -857,6 +961,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 20,
+        criterios: ["Abri o arquivo gerado e conferi que as fórmulas funcionam", "Comecei uma skill e respondi às perguntas do Claude", "Achei a skill na minha lista de skills"],
+        arthur: {"intro": "Primeiro veja uma Skill da Anthropic em ação com uma planilha de peças de computador; depois comece a sua skill de estudo.", "prompt": "Crie uma planilha Excel para comparar peças de um computador para jogos: uma aba com as opções (peça, modelo, preço, loja) e uma aba de resumo com o total de cada configuração, usando fórmulas e não valores fixos. Inclua 5 linhas de exemplo marcadas como exemplo.", "passos": ["Confira em Configurações › Capacidades que a criação de arquivos está ligada.", "Peça a planilha com o prompt abaixo e abra o arquivo para conferir as fórmulas.", "Numa conversa nova, diga: \"quero criar uma skill que transforma as minhas anotações de aula em um resumo com 5 perguntas de revisão\" e responda às perguntas do Claude.", "Salve a skill e confira que ela aparece na sua lista de skills."]},
         titulo: "Uma planilha e o começo de uma skill",
         intro: "Primeiro veja uma Skill da Anthropic em ação; depois comece a sua.",
         passos: [
@@ -905,6 +1012,17 @@ window.CURSO = {
           r: 1,
           e: "O Claude entrevista você, aceita referências e gera a skill já estruturada. Depois é só salvar, e ela aparece na sua lista de skills.",
         },
+        {
+          p: "Toda semana você transforma anotações de aula em resumo com perguntas de revisão, sempre do mesmo jeito. O que vale criar?",
+          o: [
+            "Uma skill, que guarda o passo a passo desse processo",
+            "Um projeto novo para cada semana de aula do semestre",
+            "Um conector ligado direto ao seu caderno de anotações",
+            "Um artefato público com todas as anotações do ano",
+          ],
+          r: 0,
+          e: "Processo repetido do mesmo jeito é trabalho para uma skill. O projeto guardaria o material; a skill guarda o método.",
+        },
       ],
     },
 
@@ -912,6 +1030,8 @@ window.CURSO = {
     8: {
       titulo: "Conectando suas ferramentas",
       duracao: "15 min",
+      oficial: "connecting-your-tools",
+      plano: "Qualquer plano",
       resumo: "Conectores dão ao Claude acesso às ferramentas que você já usa: Gmail, Google Drive, Agenda, Notion, Slack e muitas outras. Ele passa a trabalhar com a sua informação real.",
       objetivos: [
         "Explicar o que são conectores e por que eles importam",
@@ -927,7 +1047,8 @@ window.CURSO = {
 <li><b>Conectores permitem ler e agir.</b> Dependendo do conector e das permissões, o Claude busca arquivos, lê documentos, analisa dados, cria conteúdo, atualiza registros e executa tarefas nos apps conectados, tudo de dentro da conversa.</li>
 <li><b>Por trás está o MCP</b> (Model Context Protocol). Pense nele como o USB-C da IA: um padrão único pelo qual o Claude se conecta a muitos aplicativos diferentes. Por ser aberto, qualquer desenvolvedor pode criar um conector.</li>
 <li><b>Há dois tipos:</b> conectores web, que ligam o Claude a serviços na nuvem (Google Drive, Notion, Slack, Asana), e extensões de desktop, que rodam no seu computador pelo app do Claude e dão acesso a arquivos locais e programas nativos.</li>
-</ul>`,
+</ul>
+<div class="fluxo solto"><span>Você pede na conversa</span><span>O Claude aciona o conector</span><span>A ferramenta responde com as permissões da sua conta</span><span>O Claude traz a resposta</span></div>`,
         },
         {
           h: "Encontrando e conectando",
@@ -968,6 +1089,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 10,
+        criterios: ["Li as permissões antes de autorizar", "Fiz um pedido que dependia da ferramenta conectada", "Sei onde desconectar a ferramenta"],
+        arthur: {"intro": "Esta prática usa a conta do seu pai, então decidam juntos o que conectar. Uma opção simples é a agenda.", "prompt": "Olhe a agenda dos próximos 7 dias e me diga em quais dias dá para encaixar 3 sessões de estudo de 40 minutos sem bater com os treinos e os compromissos que já existem."},
         titulo: "Sua primeira conexão",
         intro: "Conecte uma ferramenta que você usa todo dia e faça um pedido que dependa dela.",
         passos: [
@@ -1016,6 +1140,17 @@ window.CURSO = {
           r: 1,
           e: "Web: Google Drive, Notion, Slack. Desktop: arquivos locais e programas do seu computador, pelo app do Claude.",
         },
+        {
+          p: "Você quer que o Claude organize os arquivos de uma pasta do seu computador. Que tipo de conexão procurar?",
+          o: [
+            "Uma extensão de desktop, usada pelo app de computador",
+            "Um conector web, como o do Google Drive ou do Notion",
+            "A busca corporativa da organização em que você trabalha",
+            "Nenhuma: basta descrever os arquivos na conversa",
+          ],
+          r: 0,
+          e: "Arquivos e programas do seu computador pedem extensão de desktop. Serviços na internet pedem conector web.",
+        },
       ],
     },
 
@@ -1023,6 +1158,9 @@ window.CURSO = {
     9: {
       titulo: "Busca corporativa (Enterprise Search)",
       duracao: "15 min",
+      oficial: "enterprise-search",
+      plano: "Recurso só de Team e Enterprise; prática adaptada",
+      trilha: "Opcional para quem está começando",
       resumo: "Um projeto pré-montado para toda a organização, que busca e sintetiza o conhecimento espalhado pelas ferramentas da empresa. Só nos planos Team e Enterprise.",
       objetivos: [
         "Explicar o que é a busca corporativa e que perguntas ela responde",
@@ -1068,6 +1206,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 10,
+        criterios: ["Subi documentos de assuntos diferentes", "Fiz uma pergunta que cruzava mais de um documento", "Conferi se a fonte citada dizia mesmo aquilo"],
+        arthur: {"intro": "Simule a ideia com um projeto: várias fontes, uma pergunta que atravessa todas. Use documentos seus, como o calendário de provas, o regulamento de um campeonato e o manual de um equipamento.", "prompt": "Usando só os documentos deste projeto, responda: o que eu tenho de prova, entrega e competição nos próximos 60 dias? Para cada item, diga em qual documento você encontrou. Se algo não estiver nos documentos, diga que não encontrou em vez de supor."},
         titulo: "Uma busca corporativa de brinquedo",
         intro: "Se você não tem plano Team ou Enterprise, simule a ideia com um projeto: várias fontes, uma pergunta que atravessa todas.",
         passos: [
@@ -1116,6 +1257,17 @@ window.CURSO = {
           r: 1,
           e: "As permissões das ferramentas de origem continuam valendo. Os dados também não são indexados nem guardados à parte.",
         },
+        {
+          p: "Na primeira semana num emprego novo, você quer saber como pedir reembolso. Com a busca corporativa ligada, o que fazer?",
+          o: [
+            "Perguntar no projeto da empresa e conferir a fonte citada",
+            "Procurar o documento certo, pasta por pasta, no Drive do time",
+            "Pedir um Research na web sobre regras gerais de reembolso",
+            "Esperar a próxima reunião do time para tirar a dúvida",
+          ],
+          r: 0,
+          e: "É o tipo de pergunta de política interna que a busca corporativa responde, sempre apontando o documento de origem.",
+        },
       ],
     },
 
@@ -1123,6 +1275,8 @@ window.CURSO = {
     10: {
       titulo: "Research para investigações profundas",
       duracao: "10 min",
+      oficial: "research-mode-for-deep-dives",
+      plano: "Research exige plano pago; há alternativa no gratuito",
       resumo: "Research transforma o Claude em um investigador sistemático: várias buscas encadeadas, planejamento antes de começar e um relatório com citações que você pode conferir.",
       objetivos: [
         "Explicar o que o Research faz: investigação sistemática em várias fontes",
@@ -1153,6 +1307,7 @@ window.CURSO = {
         {
           h: "Como o Research funciona",
           html: `
+<div class="fluxo solto"><span>1. Planeja</span><span>2. Busca várias vezes</span><span>3. Junta tudo</span><span>4. Cita as fontes</span></div>
 <ol class="passos">
 <li><b>O Claude planeja.</b> Quebra o pedido, identifica o que precisa saber e traça os ângulos.</li>
 <li><b>Faz várias buscas.</b> Uma leva à outra; ele persegue pistas e preenche lacunas sem que você dirija cada passo.</li>
@@ -1176,6 +1331,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 15,
+        criterios: ["Meu pedido tinha objetivo, estrutura e restrições", "Abri pelo menos duas fontes citadas e conferi", "Sei dizer o que ficou faltando no relatório"],
+        arthur: {"intro": "Escolha uma compra de computador que você vem pesquisando e rode um Research com estrutura definida. Sem plano pago, use a busca na web com o mesmo pedido.", "prompt": "Compare [mouses / monitores / headsets] para jogos de tiro em primeira pessoa disponíveis no Brasil, com orçamento de até [valor]. Organize em: 1) resumo com a recomendação, 2) tabela comparativa (preço, especificações que importam para esse tipo de jogo, pontos fracos), 3) o que as avaliações de usuários mais elogiam e reclamam, 4) perguntas que eu deveria fazer antes de decidir. Cite as fontes."},
         titulo: "Uma decisão real com Research",
         intro: "Escolha uma decisão que você vem adiando por dar trabalho pesquisar. Rode um Research com estrutura definida.",
         passos: [
@@ -1224,6 +1382,17 @@ window.CURSO = {
           r: 0,
           e: "Como uma rodada leva minutos, vale caprichar: diga o objetivo, as seções que quer no relatório e as restrições (orçamento, prazo, região).",
         },
+        {
+          p: "Você vai comprar um monitor e quer comparar cinco modelos com base em análises de vários sites. O que usar?",
+          o: [
+            "Research, com a estrutura da comparação já no pedido",
+            "Uma pergunta rápida numa conversa, sem busca na web",
+            "A busca corporativa da organização em que você trabalha",
+            "Uma skill de criação de planilhas, sem nenhuma fonte",
+          ],
+          r: 0,
+          e: "Comparar opções juntando várias fontes é o caso de uso clássico do Research. No plano gratuito, a busca na web com um pedido bem estruturado quebra o galho.",
+        },
       ],
     },
 
@@ -1231,6 +1400,8 @@ window.CURSO = {
     11: {
       titulo: "Claude em ação: casos de uso por papel",
       duracao: "5 min",
+      oficial: "claude-in-action-use-cases-by-role",
+      plano: "Qualquer plano",
       resumo: "Exemplos práticos organizados por área, e alguns para a vida pessoal, para você ver o Claude aplicado ao seu contexto.",
       objetivos: [
         "Descrever 2 ou 3 casos de uso do claude.ai para experimentar já",
@@ -1274,6 +1445,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 15,
+        criterios: ["Escolhi um caso de uso que eu faria de verdade", "Fiz a tarefa do começo ao fim", "Guardei o resultado num projeto, artefato ou arquivo"],
+        arthur: {"intro": "Escolha dois usos que fariam diferença na sua semana (escola, treino, computador). Faça um agora, do começo ao fim.", "prompt": "Tenho prova de [matéria] no dia [data] e este é o conteúdo: [...]. Monte um plano de estudo até lá, em sessões de 40 minutos. Em cada sessão, em vez de me dar as respostas, me faça perguntas para eu descobrir o que ainda não sei."},
         titulo: "Escolha dois, faça um",
         intro: "Escolha dois casos de uso desta aula que combinem com você. Faça um agora, do começo ao fim.",
         passos: [
@@ -1329,6 +1503,8 @@ window.CURSO = {
     12: {
       titulo: "Outras formas de trabalhar com o Claude",
       duracao: "15 min",
+      oficial: "other-ways-to-work-with-claude",
+      plano: "Parte das ferramentas exige plano pago",
       resumo: "Claude Code, Claude Tag, Claude Design, Claude para Microsoft 365 e Claude no Chrome: o mesmo Claude, onde o trabalho acontece.",
       objetivos: [
         "Saber quando usar Claude Code, Claude Tag, Claude Design, Claude para Microsoft 365 e Claude no Chrome",
@@ -1388,6 +1564,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 10,
+        criterios: ["Usei uma ferramenta que eu ainda não conhecia", "Fiz uma tarefa pequena até o fim nela", "Sei dizer quando ela é melhor que o claude.ai"],
+        arthur: {"intro": "Experimente o Claude Design com uma ideia de aplicativo sua. Se você pensa em aprender a programar, anote também o Claude Code como próximo passo.", "prompt": "Desenhe um protótipo de tela de computador para um app que registra os meus treinos de jiu-jitsu: uma tela inicial com a semana e uma tela de detalhe de um treino. Visual limpo, em português."},
         titulo: "Experimente uma ferramenta nova",
         intro: "Escolha uma das ferramentas desta aula que você ainda não usou e faça uma tarefa pequena nela.",
         passos: [
@@ -1443,6 +1622,8 @@ window.CURSO = {
     13: {
       titulo: "E agora?",
       duracao: "2 min",
+      oficial: "what-s-next",
+      plano: "Qualquer plano",
       resumo: "Parabéns por chegar até aqui. Uma recapitulação do que você aprendeu, recursos para continuar e um empurrão para começar.",
       objetivos: [
         "Recapitular os pontos principais do curso",
@@ -1481,6 +1662,9 @@ window.CURSO = {
         },
       ],
       pratica: {
+        min: 5,
+        criterios: ["Escolhi uma tarefa real desta semana", "Decidi qual recurso do curso ela pede", "Anotei quando vou fazer"],
+        arthur: {"intro": "Escolha uma tarefa que se repete toda semana, da escola ou dos treinos, e combine com o seu pai quando vão fazê-la com o Claude.", "prompt": "Toda semana eu preciso [tarefa: revisar a matéria da semana, organizar os treinos, planejar os estudos]. Me diga qual seria o melhor jeito de organizar isso (uma conversa simples, um projeto ou um artefato) e me proponha o primeiro prompt."},
         titulo: "A tarefa desta semana",
         intro: "Escolha uma tarefa recorrente e comprometa-se a fazê-la com o Claude nesta semana. Anote aqui qual é.",
         passos: [
@@ -1528,6 +1712,17 @@ window.CURSO = {
           ],
           r: 1,
           e: "A Anthropic Academy (academy.claude.com) reúne os cursos. A galeria de casos de uso e a central de ajuda são outros dois lugares para continuar.",
+        },
+        {
+          p: "Qual destas é uma boa primeira tarefa para fazer com o Claude nesta semana?",
+          o: [
+            "Um resumo de matéria que você já faz toda semana",
+            "Um plano completo para os seus próximos dez anos",
+            "Dez projetos novos, um para cada assunto da sua vida",
+            "Nenhuma, até terminar de ler toda a documentação",
+          ],
+          r: 0,
+          e: "Comece por uma tarefa pequena, real e recorrente. É nela que você percebe o ganho e aprende a ajustar.",
         },
       ],
     },

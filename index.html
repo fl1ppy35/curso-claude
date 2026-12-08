@@ -185,7 +185,7 @@ dl.lista-def dd{margin:2px 0 0 0; color:var(--texto)}
 
 /* ---------- prática ---------- */
 .pratica-bloco{border-color:var(--acento); border-width:1.5px}
-.pratica-bloco .tag{display:inline-block; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--acento); font-weight:700; margin-bottom:4px}
+.bloco .tag{display:inline-block; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--acento); font-weight:700; margin-bottom:4px}
 .prompt-caixa{
   position:relative; background:var(--superficie-2); border:1px dashed var(--linha); border-radius:8px;
   padding:14px 16px; font-family:var(--fonte-mono); font-size:.9rem; line-height:1.6; white-space:pre-wrap; margin:10px 0 14px;
@@ -206,6 +206,51 @@ textarea.notas{
 .reflexao{margin-top:16px}
 .reflexao ul{padding-left:1.15em; margin:4px 0 0}
 .salvo{font-size:.8rem; color:var(--texto-2); margin-top:4px; min-height:1.2em}
+
+/* selos, evidência da prática, aquecimento */
+.selos{display:flex; gap:8px 10px; flex-wrap:wrap; margin-top:12px; align-items:center}
+.selo{font-size:.8rem; border:1px solid var(--linha); border-radius:99px; padding:3px 10px; color:var(--texto-2); background:var(--superficie)}
+.selo.trilha{border-color:var(--feito); color:var(--feito); background:var(--feito-suave); font-weight:700}
+.link-oficial{font-size:.85rem}
+.aquecimento{border-style:dashed}
+.rotulo-campo{font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-2); margin:18px 0 0}
+.criterios{display:flex; flex-direction:column; gap:6px; margin-top:6px}
+.criterios label{display:flex; gap:10px; align-items:flex-start; padding:8px 12px; border:1px solid var(--linha); border-radius:8px; background:var(--superficie-2); cursor:pointer; line-height:1.4}
+.criterios input{width:18px; height:18px; margin-top:2px; accent-color:var(--feito); flex:none}
+.status-pratica{margin-top:14px; padding:10px 12px; border-radius:8px; font-size:.93rem; background:var(--superficie-2); border:1px solid var(--linha)}
+.status-pratica.on{background:var(--feito-suave); border-color:var(--feito); color:var(--feito); font-weight:700}
+.recado{border-left:3px solid var(--feito); background:var(--feito-suave); padding:10px 14px; border-radius:6px; margin:0 0 16px}
+.glossario dl{margin:0}
+.glossario dt{font-weight:700; margin-top:16px}
+.glossario dt:first-child{margin-top:0}
+.glossario dd{margin:2px 0 0}
+.glossario .ref{font:inherit; font-size:.8rem; color:var(--acento); background:none; border:0; padding:0 0 0 6px; cursor:pointer; text-decoration:underline}
+
+/* esquemas */
+.tela-esquema{display:grid; grid-template-columns:minmax(170px, 32%) 1fr; border:1px solid var(--linha); border-radius:10px; overflow:hidden; margin:12px 0 6px; font-size:.88rem; background:var(--superficie)}
+.te-lateral{display:flex; flex-direction:column; gap:8px; padding:12px; background:var(--superficie-2); border-right:1px solid var(--linha); min-height:220px}
+.te-lateral span, .te-caixa span{display:flex; align-items:center; gap:8px}
+.te-pe{margin-top:auto}
+.tela-esquema i{font-style:normal; font-weight:700; font-size:.72rem; width:18px; height:18px; border-radius:50%; background:var(--acento); color:var(--acento-texto); display:inline-grid; place-items:center; flex:none}
+.te-principal{display:flex; flex-direction:column; padding:12px; gap:10px}
+.te-conversa{flex:1; display:grid; place-items:center; color:var(--texto-2); border:1px dashed var(--linha); border-radius:8px; min-height:110px}
+.te-caixa{display:flex; gap:12px; align-items:center; border:1px solid var(--linha); border-radius:10px; padding:8px 12px}
+.te-campo{flex:1; color:var(--texto-2)}
+.fluxo{display:flex; flex-wrap:wrap; gap:8px 26px; align-items:center; margin:8px 0}
+.fluxo span{position:relative; background:var(--acento-suave); color:var(--acento-forte); border-radius:8px; padding:5px 10px; font-size:.88rem; font-weight:700}
+.fluxo span:not(:last-child)::after{content:"→"; position:absolute; right:-20px; top:50%; transform:translateY(-50%); color:var(--texto-2); font-weight:400}
+.fluxo.solto{margin:12px 0 16px}
+.formas{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:14px 0}
+.forma{border:1px solid var(--linha); border-radius:10px; padding:12px; background:var(--superficie); display:flex; flex-direction:column; gap:6px}
+.forma .fluxo{flex-direction:column; align-items:flex-start; gap:22px 0; margin:6px 0 4px}
+.forma .fluxo span:not(:last-child)::after{content:"↓"; right:auto; left:12px; top:auto; bottom:-21px; transform:none}
+.forma small{color:var(--texto-2); font-size:.82rem; margin-top:auto}
+.anatomia{border:1.5px solid var(--acento); border-radius:10px; padding:12px; margin:4px 0 14px}
+.an-titulo{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--acento); font-weight:700; margin-bottom:8px}
+.an-grade{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px}
+.an-grade div{background:var(--superficie-2); border-radius:8px; padding:10px 12px; font-size:.9rem}
+.an-grade b{display:block; margin-bottom:2px}
+@media (max-width:700px){ .formas, .an-grade{grid-template-columns:1fr} .tela-esquema{grid-template-columns:1fr} .te-lateral{border-right:0; border-bottom:1px solid var(--linha); min-height:0} }
 
 /* classificar */
 .classificar{display:flex; flex-direction:column; gap:10px; margin-top:10px}
@@ -337,7 +382,7 @@ textarea.notas{
 <div class="app">
   <nav class="lateral" id="lateral" aria-label="Sumário do curso">
     <div class="modulo">
-      <ul class="lista-aulas"><li><button type="button" data-tela="inicio" id="navInicio"><span class="marca-ok" aria-hidden="true">✓</span><span class="rot">Início do curso<small>Como funciona</small></span></button></li></ul>
+      <ul class="lista-aulas"><li><button type="button" data-tela="inicio" id="navInicio"><span class="marca-ok" aria-hidden="true">✓</span><span class="rot">Início do curso<small>Como funciona</small></span></button></li><li><button type="button" id="navGlossario"><span class="marca-ok" aria-hidden="true">✓</span><span class="rot">Glossário<small>Os termos do curso</small></span></button></li></ul>
     </div>
     <div id="sumario"></div>
   </nav>
@@ -355,7 +400,7 @@ textarea.notas{
 
   /* ---------- estado ---------- */
   const VQ = C.versaoQuiz || 1;
-  function vazio(){ return { concluidas:{}, pratica:{}, notas:{}, quiz:{}, classif:{}, ordem:{}, final:null, vq:VQ }; }
+  function vazio(){ return { concluidas:{}, pratica:{}, notas:{}, quiz:{}, classif:{}, ordem:{}, evid:{}, rev:{}, final:null, vq:VQ }; }
   let estado = { alunoAtual: C.alunos[0].id, alunos: {} };
   C.alunos.forEach(a => estado.alunos[a.id] = vazio());
 
@@ -369,7 +414,7 @@ textarea.notas{
           const salvo = o.alunos[a.id] || {};
           const novo = Object.assign(vazio(), salvo);
           // as perguntas mudaram de versão: mantém a nota e a conclusão, descarta as marcações antigas
-          if((salvo.vq || 1) < VQ){ Object.keys(novo.quiz || {}).forEach(k => { if(novo.quiz[k]) delete novo.quiz[k].respostas; }); novo.ordem = {}; }
+          if((salvo.vq || 1) < VQ){ Object.keys(novo.quiz || {}).forEach(k => { if(novo.quiz[k]) delete novo.quiz[k].respostas; }); novo.ordem = {}; novo.rev = {}; }
           novo.vq = VQ;
           estado.alunos[a.id] = novo;
         });
@@ -430,6 +475,7 @@ textarea.notas{
     const h = (location.hash || "").replace("#","");
     if(/^aula\d+$/.test(h)){ const n = +h.slice(4); if(C.aulas[n]) return { tipo:"aula", n }; }
     if(h === "final") return { tipo:"final" };
+    if(h === "glossario") return { tipo:"glossario" };
     return { tipo:"inicio" };
   }
 
@@ -438,6 +484,7 @@ textarea.notas{
   $("#btnMenu").addEventListener("click", () => $("#lateral").classList.contains("aberta") ? fecharMenu() : abrirMenu());
   $("#fundoMenu").addEventListener("click", fecharMenu);
   $("#navInicio").addEventListener("click", () => ir({ tipo:"inicio" }));
+  $("#navGlossario").addEventListener("click", () => ir({ tipo:"glossario" }));
 
   /* ---------- seletor de aluno ---------- */
   const sel = $("#selAluno");
@@ -457,7 +504,7 @@ textarea.notas{
         const b = el("button", { type:"button", class:(tela.tipo==="aula" && tela.n===n ? "ativa " : "") + (feita ? "feita" : parcial ? "parcial" : ""),
           onclick: () => ir({ tipo:"aula", n }) },
           el("span", { class:"marca-ok", "aria-hidden":"true" }, "✓"),
-          el("span", { class:"rot" }, aula.titulo, el("small", null, "Aula " + n + " · " + aula.duracao))
+          el("span", { class:"rot" }, aula.titulo, el("small", null, "Aula " + n + " · " + (minutosLeitura(aula) + (praticaDe(n).min || 10)) + " min" + (aula.trilha ? " · opcional" : "")))
         );
         ul.append(el("li", null, b));
       });
@@ -475,6 +522,7 @@ textarea.notas{
       ));
     });
     $("#navInicio").classList.toggle("ativa", tela.tipo === "inicio");
+    $("#navGlossario").classList.toggle("ativa", tela.tipo === "glossario");
     const n = concluidas();
     $("#barraProg").style.width = Math.round(n/TOTAL*100) + "%";
     $("#txtProg .longo").textContent = n + " de " + TOTAL;
@@ -488,6 +536,7 @@ textarea.notas{
     const c = $("#conteudo"); c.innerHTML = "";
     if(tela.tipo === "aula") c.append(telaAula(tela.n));
     else if(tela.tipo === "final") c.append(telaFinal());
+    else if(tela.tipo === "glossario") c.append(telaGlossario());
     else c.append(telaInicio());
   }
 
@@ -509,15 +558,16 @@ textarea.notas{
       el("div", { class:"eyebrow" }, el("b", null, "Olá, " + alunoNome()), el("span", null, concluidas() + " de 13 aulas concluídas")),
       el("h1", null, C.titulo),
       el("p", { class:"sub" }, C.subtitulo),
+      (C.alunos.find(x => x.id === estado.alunoAtual).recado ? el("p", { class:"recado" }, C.alunos.find(x => x.id === estado.alunoAtual).recado) : null),
       el("p", null, "Este curso segue a estrutura do Claude 101, o curso oficial da Anthropic Academy, com texto original em português e exemplos do dia a dia. Cada aula tem uma explicação curta, uma prática para fazer no próprio Claude e um quiz com correção na hora. O progresso de cada aluno fica salvo neste navegador."),
       C.revisao ? el("p", { class:"revisao" }, C.revisao) : null,
       el("div", { class:"cards-mod" }, cards),
       el("div", { class:"bloco" },
         el("h2", null, "Como cada aula funciona"),
         el("div", { class:"metodo" },
-          el("div", null, el("b", null, "1. Explicação"), "Leitura de 5 a 15 minutos, com os pontos principais e exemplos."),
-          el("div", null, el("b", null, "2. Prática"), "Um exercício para fazer no Claude, com prompt sugerido para copiar."),
-          el("div", null, el("b", null, "3. Quiz"), "Três perguntas com correção imediata e explicação de cada resposta."),
+          el("div", null, el("b", null, "1. Explicação"), "Leitura de 3 a 6 minutos, com esquemas e exemplos. Da aula 2 em diante, começa com uma pergunta de aquecimento sobre uma aula anterior."),
+          el("div", null, el("b", null, "2. Prática"), "Um exercício para fazer no Claude, no computador. Você cola o prompt que usou e confere três itens."),
+          el("div", null, el("b", null, "3. Quiz"), "Três ou quatro perguntas com correção na hora. As alternativas mudam de ordem a cada tentativa."),
           el("div", null, el("b", null, "4. Concluir"), "Marque a aula como concluída. Ao final, um quiz de 15 perguntas dá o certificado.")
         )
       ),
@@ -526,7 +576,9 @@ textarea.notas{
           prox ? el("button", { class:"btn primario", type:"button", onclick: () => ir({ tipo:"aula", n:prox }) }, (concluidas() ? "Continuar na aula " : "Começar pela aula ") + prox + " →")
                : el("button", { class:"btn primario", type:"button", onclick: () => ir({ tipo:"final" }) }, f && f.aprovado ? "Ver o certificado" : "Fazer o quiz final →")
         ),
-        el("a", { href:"https://academy.claude.com/courses/claude-101", target:"_blank", rel:"noopener", class:"btn pequeno" }, "Curso original (inglês)")
+        el("div", { class:"nav" },
+          el("button", { class:"btn pequeno", type:"button", onclick: () => ir({ tipo:"glossario" }) }, "Glossário"),
+          el("a", { href:"https://academy.claude.com/courses/claude-101", target:"_blank", rel:"noopener", class:"btn pequeno" }, "Curso original (inglês)"))
       ),
       blocoFerramentas()
     );
@@ -562,14 +614,29 @@ textarea.notas{
   }
 
   /* ---------- aula ---------- */
+  function minutosLeitura(aula){
+    const t = aula.secoes.map(x => x.html.replace(/<[^>]+>/g, " ")).join(" ");
+    return Math.max(2, Math.round(t.split(/\s+/).filter(Boolean).length / 170));
+  }
+  // a prática pode ter uma versão própria do aluno (mesmo título, outros exemplos)
+  function praticaDe(n){
+    const p = C.aulas[n].pratica, v = p[estado.alunoAtual];
+    return v ? Object.assign({}, p, v, { doAluno:true }) : p;
+  }
+
   function telaAula(n){
-    const aula = C.aulas[n], a = A(), m = moduloDaAula(n);
+    const aula = C.aulas[n], a = A(), m = moduloDaAula(n), p = praticaDe(n);
     const wrap = el("div");
     const cab = el("div", { class:"aula-cab" },
-      el("div", { class:"eyebrow" }, el("b", null, "Aula " + n + " de 13"), el("span", null, m.nome), el("span", null, aula.duracao)),
+      el("div", { class:"eyebrow" }, el("b", null, "Aula " + n + " de 13"), el("span", null, m.nome), el("span", null, "Leitura " + minutosLeitura(aula) + " min · Prática " + (p.min || 10) + " min")),
       el("h1", null, aula.titulo),
       el("p", { class:"resumo" }, aula.resumo)
     );
+    const selos = el("div", { class:"selos" });
+    if(aula.trilha) selos.append(el("span", { class:"selo trilha" }, aula.trilha));
+    if(aula.plano) selos.append(el("span", { class:"selo" }, aula.plano));
+    if(aula.oficial) selos.append(el("a", { class:"link-oficial", href:"https://academy.claude.com/courses/claude-101/" + aula.oficial, target:"_blank", rel:"noopener" }, "Aula original em inglês, com vídeo"));
+    cab.append(selos);
     if(a.concluidas[n]) cab.append(el("span", { class:"selo-feita" }, "✓ Aula concluída"));
     wrap.append(cab);
 
@@ -579,8 +646,9 @@ textarea.notas{
       el("ul", { class:"objetivos" }, aula.objetivos.map(o => el("li", null, o)))
     ));
 
-    aula.secoes.forEach(s => wrap.append(el("section", { class:"secao" }, el("h2", null, s.h), el("div", { html:s.html }))));
-
+    const aq = blocoAquecimento(n); if(aq) wrap.append(aq);
+    aula.secoes.forEach(x => wrap.append(el("section", { class:"secao" }, el("h2", null, x.h), el("div", { html:x.html }))));
+    const tr = blocoTreino(n); if(tr) wrap.append(tr);
     wrap.append(blocoPratica(n));
     wrap.append(blocoQuiz(n));
 
@@ -599,23 +667,113 @@ textarea.notas{
     return wrap;
   }
 
+  /* ---------- aquecimento: uma pergunta de aula anterior ---------- */
+  function blocoAquecimento(n){
+    if(n < 2) return null;
+    const a = A(); a.ordem = a.ordem || {}; a.rev = a.rev || {};
+    const chave = "rev" + n;
+    if(!a.ordem[chave]){ a.ordem[chave] = novaSemente(); salvar(); }
+    const r = rng(a.ordem[chave]);
+    const origem = 1 + Math.floor(r() * (n - 1));
+    const qs = C.aulas[origem].quiz, q = qs[Math.floor(r() * qs.length)];
+    const ord = ordens([q], a.ordem[chave] + 7)[0];
+    const b = el("div", { class:"bloco aquecimento" });
+    b.append(el("span", { class:"tag" }, "Para aquecer"), el("h2", null, "Uma pergunta da aula " + origem),
+      el("p", { style:"color:var(--texto-2)" }, "Tente responder de memória, antes de ler a aula de hoje. Não conta para a nota."));
+    const pintar = () => {
+      b.querySelectorAll(".quiz-q").forEach(x => x.remove());
+      const resp = (a.rev[n] === undefined || a.rev[n] === null) ? null : a.rev[n];
+      const div = el("div", { class:"quiz-q" }, el("div", { class:"enun" }, q.p));
+      const ops = el("div", { class:"opcoes" });
+      ord.forEach((j, pos) => {
+        const marcada = resp !== null;
+        const cls = "opcao" + (marcada && j === q.r ? " certa" : "") + (marcada && resp === j && j !== q.r ? " errada" : "");
+        ops.append(el("button", { type:"button", class:cls, disabled: marcada ? "disabled" : null, onclick: () => { a.rev[n] = j; salvar(); pintar(); } },
+          el("span", { class:"letra" }, "ABCD"[pos]), el("span", null, q.o[j])));
+      });
+      div.append(ops);
+      if(resp !== null){
+        const ok = resp === q.r;
+        div.append(el("div", { class:"explica " + (ok ? "ok" : "nok") }, el("b", null, ok ? "Certo." : "Não é essa."), q.e + (ok ? "" : " Vale reler a aula " + origem + ".")));
+      }
+      b.append(div);
+    };
+    pintar();
+    return b;
+  }
+
+  /* ---------- treino rápido: classificar com correção na hora ---------- */
+  function blocoTreino(n){
+    const t = C.aulas[n].treino; if(!t) return null;
+    const b = el("div", { class:"bloco" });
+    const placar = el("p", { class:"salvo" });
+    const atualiza = () => { const x = c.situacao(); placar.textContent = x.respondidas ? x.certas + " de " + x.total + " certas" : ""; };
+    const c = blocoClassificar(t, "t" + n, atualiza);
+    b.append(el("span", { class:"tag" }, "Treino rápido"), el("h2", null, t.titulo), el("p", null, t.intro), c.el, placar);
+    atualiza();
+    return b;
+  }
+
+  /* ---------- prática, com evidência ---------- */
   function blocoPratica(n){
-    const p = C.aulas[n].pratica, a = A();
+    const p = praticaDe(n), a = A();
+    a.evid = a.evid || {};
+    const ev = a.evid[n] || { prompt:"", crit:[] };
     const b = el("div", { class:"bloco pratica-bloco" });
-    b.append(el("span", { class:"tag" }, "Na prática"), el("h2", null, p.titulo), el("p", null, p.intro));
-    if(p.passos) b.append(el("ol", { class:"passos" }, p.passos.map(s => el("li", null, s))));
+    b.append(el("span", { class:"tag" }, p.doAluno ? "Na prática · versão de " + alunoNome() : "Na prática"), el("h2", null, p.titulo), el("p", null, p.intro));
+    if(p.passos) b.append(el("ol", { class:"passos" }, p.passos.map(x => el("li", null, x))));
     if(p.prompt){
       b.append(el("p", { class:"prompt-titulo" }, "Prompt sugerido (adapte os colchetes)"));
       const caixa = el("div", { class:"prompt-caixa" });
       const btn = el("button", { class:"copiar", type:"button", onclick: () => copiar(p.prompt, btn) }, "Copiar");
       caixa.append(p.prompt, btn); b.append(caixa);
     }
-    if(p.classificar) b.append(blocoClassificar(n, p.classificar));
-    const chk = el("input", { type:"checkbox", id:"chkPratica" + n });
-    chk.checked = !!a.pratica[n];
-    const linha = el("label", { class:"check-linha" + (chk.checked ? " on" : ""), for:"chkPratica" + n }, chk, el("span", null, "Fiz a prática desta aula"));
-    chk.addEventListener("change", () => { a.pratica[n] = chk.checked; salvar(); linha.classList.toggle("on", chk.checked); renderSumario(); });
-    b.append(linha);
+    const status = el("div", { class:"status-pratica" });
+    let cls = null;
+    const avaliar = () => {
+      const okPrompt = !p.prompt || (ev.prompt || "").trim().length >= 15;
+      const okCrit = !p.criterios || p.criterios.every((_, i) => ev.crit[i]);
+      const sit = cls ? cls.situacao() : null;
+      const okCls = !sit || sit.certas === sit.total;
+      const mexeu = !!((ev.prompt || "").trim() || ev.crit.some(Boolean) || (sit && sit.respondidas));
+      const falta = [];
+      if(!okCls) falta.push("acertar todas as classificações");
+      if(!okPrompt) falta.push("colar o prompt que você usou");
+      if(!okCrit) falta.push("conferir os " + p.criterios.length + " itens");
+      return { feita: okPrompt && okCrit && okCls, mexeu, falta };
+    };
+    const pintar = () => {
+      const r = avaliar();
+      const feita = r.mexeu ? r.feita : !!a.pratica[n];   // marcação de versão anterior vale enquanto não for refeita
+      status.classList.toggle("on", feita);
+      status.textContent = feita ? "✓ Prática feita" : "Para dar a prática por feita, falta " + r.falta.join(" e ") + ".";
+    };
+    const mudou = () => {
+      const r = avaliar();
+      a.evid[n] = ev;
+      if(r.mexeu || !a.pratica[n]) a.pratica[n] = r.feita;
+      salvar(); pintar(); renderSumario();
+    };
+    if(p.classificar){ cls = blocoClassificar(p.classificar, String(n), mudou); b.append(cls.el); }
+    if(p.prompt){
+      b.append(el("p", { class:"rotulo-campo" }, "Cole aqui o prompt que você usou"));
+      const ta = el("textarea", { class:"notas", id:"evid" + n, placeholder:"O prompt principal da sua prática, do jeito que você mandou." });
+      ta.value = ev.prompt || "";
+      let t; ta.addEventListener("input", () => { ev.prompt = ta.value; clearTimeout(t); t = setTimeout(mudou, 400); });
+      b.append(ta);
+    }
+    if(p.criterios){
+      b.append(el("p", { class:"rotulo-campo" }, "Confira antes de dar a prática por feita"));
+      const lista = el("div", { class:"criterios" });
+      p.criterios.forEach((c, i) => {
+        const chk = el("input", { type:"checkbox", id:"crit" + n + "_" + i });
+        chk.checked = !!ev.crit[i];
+        chk.addEventListener("change", () => { ev.crit[i] = chk.checked; mudou(); });
+        lista.append(el("label", { for:"crit" + n + "_" + i }, chk, el("span", null, c)));
+      });
+      b.append(lista);
+    }
+    b.append(status); pintar();
     if(p.reflexao){
       const r = el("div", { class:"reflexao" });
       r.append(el("h3", null, "Para refletir"), el("ul", null, p.reflexao.map(q => el("li", null, q))));
@@ -628,25 +786,49 @@ textarea.notas{
     return b;
   }
 
-  function blocoClassificar(n, cfg){
-    const a = A(); a.classif[n] = a.classif[n] || {};
+  // lista de itens para classificar; devolve o elemento e a situação (certas, respondidas, total)
+  function blocoClassificar(cfg, chave, aoMudar){
+    const a = A(); a.classif[chave] = a.classif[chave] || {};
+    const guard = a.classif[chave];
+    const dica = cfg.dica || "Pense: tem vários passos e termina num arquivo? É entrega. É uma troca rápida? É turno a turno. Mexe em código? É Code.";
     const wrap = el("div", { class:"classificar" });
     cfg.itens.forEach((it, i) => {
-      const s = el("select", { "aria-label":"Forma de trabalho para: " + it.t, id:"cls" + n + "_" + i });
-      s.append(el("option", { value:"" }, "Escolha..."));
-      cfg.opcoes.forEach((o, j) => s.append(el("option", { value:String(j) }, o)));
-      const item = el("div", { class:"item" }, el("span", null, it.t), s);
+      const sel = el("select", { "aria-label":"Classificação de: " + it.t, id:"cls" + chave + "_" + i });
+      sel.append(el("option", { value:"" }, "Escolha..."));
+      cfg.opcoes.forEach((o, j) => sel.append(el("option", { value:String(j) }, o)));
+      const item = el("div", { class:"item" }, el("span", null, it.t), sel);
       const v = el("div", { class:"veredito" }); item.append(v);
-      const aplicar = (val, silencioso) => {
-        if(val === "") { item.classList.remove("certo","errado"); v.textContent = ""; return; }
+      const aplicar = val => {
+        if(val === ""){ item.classList.remove("certo", "errado"); v.textContent = ""; return; }
         const ok = +val === it.r;
         item.classList.toggle("certo", ok); item.classList.toggle("errado", !ok);
-        v.textContent = ok ? "Certo." : "Não é essa. Pense: tem vários passos e termina num arquivo? É entrega. É uma troca rápida? É turno a turno. Mexe em código? É Code.";
+        v.textContent = ok ? "Certo." : "Não é essa. " + dica;
       };
-      if(a.classif[n][i] !== undefined){ s.value = String(a.classif[n][i]); aplicar(s.value, true); }
-      s.addEventListener("change", () => { a.classif[n][i] = s.value === "" ? undefined : +s.value; salvar(); aplicar(s.value); });
+      if(guard[i] !== undefined && guard[i] !== null){ sel.value = String(guard[i]); aplicar(sel.value); }
+      sel.addEventListener("change", () => { guard[i] = sel.value === "" ? null : +sel.value; salvar(); aplicar(sel.value); if(aoMudar) aoMudar(); });
       wrap.append(item);
     });
+    const situacao = () => {
+      let certas = 0, respondidas = 0;
+      cfg.itens.forEach((it, i) => { if(guard[i] !== undefined && guard[i] !== null){ respondidas++; if(guard[i] === it.r) certas++; } });
+      return { certas, respondidas, total: cfg.itens.length };
+    };
+    return { el: wrap, situacao };
+  }
+
+  /* ---------- glossário ---------- */
+  function telaGlossario(){
+    const wrap = el("div", { class:"glossario" });
+    wrap.append(el("div", { class:"aula-cab" },
+      el("div", { class:"eyebrow" }, el("b", null, "Consulta"), el("span", null, (C.glossario || []).length + " termos")),
+      el("h1", null, "Glossário"),
+      el("p", { class:"resumo" }, "Os termos que aparecem no curso, em ordem alfabética, com a aula em que cada um é explicado.")
+    ));
+    const dl = el("dl");
+    (C.glossario || []).slice().sort((x, y) => x.t.localeCompare(y.t, "pt")).forEach(g => {
+      dl.append(el("dt", null, g.t), el("dd", null, g.d, el("button", { class:"ref", type:"button", onclick: () => ir({ tipo:"aula", n:g.aula }) }, "Aula " + g.aula)));
+    });
+    wrap.append(el("div", { class:"bloco" }, dl));
     return wrap;
   }
 
