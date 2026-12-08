@@ -6,379 +6,386 @@
 <title>Claude 101 em português</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
+/* Visual sóbrio e neutro: uma família tipográfica, tons neutros e uma única cor de destaque,
+   usada só para ação principal, seleção atual, links e estado. */
 :root{
   color-scheme: light;
-  --fundo:#F5F6F2;
-  --superficie:#FFFFFF;
-  --superficie-2:#ECEFE9;
-  --linha:#D5DAD2;
-  --texto:#1D2726;
-  --texto-2:#5A6663;
-  --acento:#0E6B66;
-  --acento-forte:#0A514D;
-  --acento-suave:#D9ECE9;
-  --acento-texto:#FFFFFF;
-  --feito:#B8861B;
-  --feito-suave:#F6EBD1;
-  --certo:#2D7A4F;
-  --certo-suave:#DDF0E4;
-  --errado:#B2392E;
-  --errado-suave:#F7DFDB;
-  --p1:#0E6B66; --p2:#8A4B0B; --p3:#5B3E96;
-  --p1-suave:#D9ECE9; --p2-suave:#F6E5D2; --p3-suave:#E6DFF5;
-  --sombra:0 1px 2px rgba(20,30,28,.06), 0 8px 24px rgba(20,30,28,.06);
-  --raio:10px;
-  --fonte-titulo:"Fraunces", Georgia, "Times New Roman", serif;
-  --fonte-corpo:"Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --fundo:#FFFFFF; --painel:#F6F7F8; --realce:#ECEEF0; --linha:#E1E4E8; --linha-forte:#C6CBD1;
+  --texto:#15181C; --texto-2:#57606A; --texto-3:#6B737C;
+  --acento:#0B6660; --acento-forte:#084E49; --acento-suave:#E3F1EF; --acento-texto:#FFFFFF;
+  --certo:#1F7A4D; --certo-suave:#E4F3EA; --errado:#B23A30; --errado-suave:#FAE7E4;
+  --p1:#0B6660; --p1-suave:#DDEFEC; --p2:#8A4B0B; --p2-suave:#F6E8D6; --p3:#5B3E96; --p3-suave:#EAE4F6;
+  --sombra:0 1px 2px rgba(16,24,32,.06), 0 10px 28px rgba(16,24,32,.10);
+  --fonte:"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --fonte-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --topo:56px; --raio:8px;
+  /* nomes antigos, ainda usados em trechos da página */
+  --superficie:var(--fundo); --superficie-2:var(--painel); --feito:var(--acento); --feito-suave:var(--acento-suave);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --fundo:#141A1A; --superficie:#1C2424; --superficie-2:#233030; --linha:#334141;
-    --texto:#E6ECE9; --texto-2:#9DAAA6;
-    --acento:#5CC1B8; --acento-forte:#8ADBD3; --acento-suave:#1E3C3A; --acento-texto:#0F1A19;
-    --feito:#E2B45A; --feito-suave:#3B3120;
-    --certo:#6CC48E; --certo-suave:#1F3A2A;
-    --errado:#EF8A7E; --errado-suave:#432523;
-    --p1:#5CC1B8; --p2:#E7A35B; --p3:#B9A2EE;
-    --p1-suave:#1E3C3A; --p2-suave:#3D2E1B; --p3-suave:#2E2644;
-    --sombra:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    --fundo:#111315; --painel:#171A1D; --realce:#20252A; --linha:#2A3036; --linha-forte:#3C444C;
+    --texto:#E9EBED; --texto-2:#A7AEB6; --texto-3:#8D959D;
+    --acento:#5FC4BA; --acento-forte:#8ADDD4; --acento-suave:#17302E; --acento-texto:#0D1716;
+    --certo:#6CC792; --certo-suave:#16301F; --errado:#F08C80; --errado-suave:#3A1F1C;
+    --p1:#5FC4BA; --p1-suave:#17302E; --p2:#E7A35B; --p2-suave:#3A2B18; --p3:#B9A2EE; --p3-suave:#2B2441;
+    --sombra:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45);
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --fundo:#141A1A; --superficie:#1C2424; --superficie-2:#233030; --linha:#334141;
-  --texto:#E6ECE9; --texto-2:#9DAAA6;
-  --acento:#5CC1B8; --acento-forte:#8ADBD3; --acento-suave:#1E3C3A; --acento-texto:#0F1A19;
-  --feito:#E2B45A; --feito-suave:#3B3120;
-  --certo:#6CC48E; --certo-suave:#1F3A2A;
-  --errado:#EF8A7E; --errado-suave:#432523;
-  --p1:#5CC1B8; --p2:#E7A35B; --p3:#B9A2EE;
-  --p1-suave:#1E3C3A; --p2-suave:#3D2E1B; --p3-suave:#2E2644;
-  --sombra:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  --fundo:#111315; --painel:#171A1D; --realce:#20252A; --linha:#2A3036; --linha-forte:#3C444C;
+  --texto:#E9EBED; --texto-2:#A7AEB6; --texto-3:#8D959D;
+  --acento:#5FC4BA; --acento-forte:#8ADDD4; --acento-suave:#17302E; --acento-texto:#0D1716;
+  --certo:#6CC792; --certo-suave:#16301F; --errado:#F08C80; --errado-suave:#3A1F1C;
+  --p1:#5FC4BA; --p1-suave:#17302E; --p2:#E7A35B; --p2-suave:#3A2B18; --p3:#B9A2EE; --p3-suave:#2B2441;
+  --sombra:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45);
 }
 
 *{box-sizing:border-box}
+html{scrollbar-color:var(--linha-forte) transparent; accent-color:var(--acento)}
 html,body{margin:0}
 body{
-  background:var(--fundo); color:var(--texto);
-  font-family:var(--fonte-corpo); font-size:17px; line-height:1.55;
-  -webkit-font-smoothing:antialiased;
+  background:var(--fundo); color:var(--texto); caret-color:var(--acento);
+  font-family:var(--fonte); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
-a{color:var(--acento)}
-button{font:inherit; color:inherit}
-h1,h2,h3{font-family:var(--fonte-titulo); text-wrap:balance; line-height:1.15; margin:0}
+::selection{background:var(--acento-suave); color:var(--texto)}
+a{color:var(--acento); text-underline-offset:.18em; text-decoration-thickness:1px}
+a:hover{color:var(--acento-forte)}
+button, input, select, textarea{font:inherit; color:inherit}
+h1,h2,h3{font-family:var(--fonte); text-wrap:balance; margin:0; color:var(--texto)}
+h1{font-size:2rem; line-height:1.15; font-weight:700; letter-spacing:-.02em}
+h2{font-size:1.375rem; line-height:1.25; font-weight:700; letter-spacing:-.012em}
+h3{font-size:1.0625rem; line-height:1.3; font-weight:700}
 p{margin:0 0 1em}
-b{font-weight:700}
-.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
-:focus-visible{outline:3px solid var(--acento); outline-offset:2px}
-@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+b,strong{font-weight:700}
+:focus-visible{outline:2px solid var(--acento); outline-offset:2px; border-radius:4px}
+.ico{width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; vertical-align:-.14em}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important; scroll-behavior:auto !important} }
 
 /* ---------- barra superior ---------- */
 .topo{
-  position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
-  background:var(--superficie); border-bottom:1px solid var(--linha);
-  display:flex; align-items:center; gap:12px; padding:10px 16px;
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:20; height:var(--topo);
+  background:var(--fundo); border-bottom:1px solid var(--linha);
+  display:flex; align-items:center; gap:16px; padding:0 20px;
 }
-.topo .marca{font-family:var(--fonte-titulo); font-weight:600; font-size:1.05rem; white-space:nowrap}
-.topo .marca small{display:block; font-family:var(--fonte-corpo); font-weight:400; font-size:.72rem; color:var(--texto-2); letter-spacing:.04em; text-transform:uppercase}
+.topo .marca{font-weight:700; font-size:1rem; letter-spacing:-.01em; white-space:nowrap}
 .topo .espaco{flex:1}
-.aluno-sel{display:flex; align-items:center; gap:8px}
-.aluno-sel label{font-size:.8rem; color:var(--texto-2); text-transform:uppercase; letter-spacing:.06em}
-#nomeAluno{font-weight:700; white-space:nowrap}
-/* trava por código de acesso: com o perfil fechado, nada de progresso aparece */
-body.trancado .lateral, body.trancado .progresso-topo, body.trancado .aluno-sel, body.trancado .btn-menu{display:none !important}
-body.trancado .app{grid-template-columns:1fr}
-.porta{max-width:540px; margin:5vh auto 0}
-.porta h1{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:600; margin-bottom:10px}
-.porta .lista-alunos{display:flex; flex-direction:column; gap:10px; margin:20px 0}
-.cartao-aluno{display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; text-align:left; padding:14px 16px; border:1px solid var(--linha); border-radius:10px; background:var(--superficie); cursor:pointer; font-size:1.1rem; font-weight:700}
-.cartao-aluno:hover{background:var(--superficie-2); border-color:var(--acento)}
-.cartao-aluno small{font-weight:400; font-size:.85rem; color:var(--texto-2)}
-.porta form{display:flex; flex-direction:column; gap:12px; align-items:flex-start; margin-top:16px}
-.porta label{font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-2); display:flex; flex-direction:column; gap:6px}
-.codigo{font:inherit; font-size:1.7rem; letter-spacing:.45em; width:8.2ch; box-sizing:content-box; text-align:center; padding:8px 4px 8px 14px; border:1px solid var(--linha); border-radius:10px; background:var(--superficie); color:var(--texto); -webkit-text-security:disc; font-variant-numeric:tabular-nums}
-.campo-texto{font:inherit; padding:8px 12px; border:1px solid var(--linha); border-radius:8px; background:var(--superficie); color:var(--texto)}
-.erro-porta{color:var(--errado); background:var(--errado-suave); border-radius:8px; padding:8px 12px; margin:0}
-.porta .acoes{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
-.link-botao{font:inherit; font-size:.9rem; color:var(--acento); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline}
-.aluno-sel select{
-  font:inherit; font-size:.95rem; padding:6px 10px; border-radius:8px;
-  border:1px solid var(--linha); background:var(--superficie-2); color:var(--texto);
-}
-.btn-menu{display:none; border:1px solid var(--linha); background:var(--superficie-2); border-radius:8px; padding:6px 10px; cursor:pointer; white-space:nowrap}
-.progresso-topo{display:flex; align-items:center; gap:10px; min-width:180px}
-.progresso-topo .barra{flex:1; height:8px; background:var(--superficie-2); border-radius:99px; overflow:hidden; border:1px solid var(--linha)}
-.progresso-topo .barra i{display:block; height:100%; width:0; background:var(--acento); transition:width .4s}
-.progresso-topo span{font-size:.85rem; color:var(--texto-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.btn-menu{display:none; align-items:center; gap:8px; border:1px solid var(--linha); background:var(--fundo); border-radius:var(--raio); padding:6px 10px; cursor:pointer; white-space:nowrap}
+.progresso-topo{display:flex; align-items:center; gap:10px}
+.progresso-topo .barra{width:140px; height:6px; background:var(--realce); border-radius:99px; overflow:hidden}
+.progresso-topo .barra i{display:block; height:100%; width:0; background:var(--acento); border-radius:99px; transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.progresso-topo span{font-size:.875rem; color:var(--texto-2); font-variant-numeric:tabular-nums; white-space:nowrap}
 .progresso-topo .curto{display:none}
+.aluno-sel{display:flex; align-items:center; gap:12px; padding-left:16px; border-left:1px solid var(--linha)}
+#nomeAluno{font-weight:600; font-size:.9375rem; white-space:nowrap}
 
-/* ---------- layout ---------- */
-.app{display:grid; grid-template-columns:300px 1fr; min-height:calc(100vh - 60px)}
+/* ---------- estrutura: menu, leitura, índice da aula ---------- */
+.app{display:grid; grid-template-columns:288px minmax(0,1fr); min-height:calc(100vh - var(--topo))}
 .lateral{
-  border-right:1px solid var(--linha); background:var(--superficie);
-  padding-block:18px; padding-inline:14px; position:sticky; top:calc(60px + env(safe-area-inset-top,0px));
-  height:calc(100vh - 60px - env(safe-area-inset-top,0px)); overflow-y:auto;
+  background:var(--painel); border-right:1px solid var(--linha);
+  padding:16px 12px 32px; position:sticky; top:calc(var(--topo) + env(safe-area-inset-top,0px));
+  height:calc(100vh - var(--topo) - env(safe-area-inset-top,0px)); overflow-y:auto;
 }
-.principal{padding-block:28px 80px; padding-inline:clamp(16px, 4vw, 48px); min-width:0}
-.conteudo{max-width:760px; margin:0 auto}
+.principal{
+  display:grid; grid-template-columns:minmax(0, 720px) 208px; gap:64px; justify-content:center; align-items:start;
+  padding-block:40px 96px; padding-inline:clamp(20px, 4vw, 56px); min-width:0;
+}
+.principal.sem-trilho{grid-template-columns:minmax(0, 760px)}
+.conteudo{min-width:0; font-size:1.0625rem; line-height:1.6}
+.trilho{position:sticky; top:calc(var(--topo) + 40px); font-size:.875rem; max-height:calc(100vh - var(--topo) - 80px); overflow-y:auto}
+.trilho h2{font-size:.8125rem; font-weight:600; color:var(--texto-2); letter-spacing:0; margin-bottom:8px}
+.trilho ul{list-style:none; margin:0; padding:0; border-left:1px solid var(--linha)}
+.trilho button{display:block; width:100%; text-align:left; background:none; border:0; margin-left:-1px; border-left:1px solid transparent; padding:5px 0 5px 12px; color:var(--texto-2); cursor:pointer; line-height:1.35}
+.trilho button:hover{color:var(--texto)}
+.trilho button.aqui{color:var(--acento); border-left-color:var(--acento); font-weight:600}
+.trilho .grupo{margin-top:10px}
 
-/* ---------- sumário ---------- */
-.modulo{margin-bottom:18px}
-.modulo > .cab{
-  display:flex; align-items:baseline; gap:8px; padding:4px 8px; margin-bottom:4px;
-}
-.modulo > .cab .num{font-family:var(--fonte-titulo); color:var(--acento); font-weight:700; font-size:.95rem}
-.modulo > .cab .nome{font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-2); font-weight:700}
-.lista-aulas{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+/* ---------- menu lateral ---------- */
+.modulo{margin-bottom:20px}
+.modulo > .cab{padding:0 10px; margin-bottom:6px}
+.modulo > .cab .nome{font-size:.8125rem; font-weight:600; color:var(--texto-2)}
+.lista-aulas{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px}
 .lista-aulas button{
-  width:100%; text-align:left; background:none; border:0; border-radius:8px; padding:8px 8px;
-  display:grid; grid-template-columns:22px 1fr; gap:10px; align-items:start; cursor:pointer; line-height:1.3; font-size:.95rem;
+  width:100%; text-align:left; background:none; border:0; border-radius:6px; padding:7px 10px;
+  display:grid; grid-template-columns:22px 1fr; gap:10px; align-items:start; cursor:pointer;
+  line-height:1.3; font-size:.9375rem; color:var(--texto); transition:background-color .15s;
 }
-.lista-aulas button:hover{background:var(--superficie-2)}
-.lista-aulas button.ativa{background:var(--acento-suave); color:var(--acento-forte); font-weight:700}
+.lista-aulas button:hover{background:var(--realce)}
+.lista-aulas button.ativa{background:var(--realce); font-weight:600}
 .marca-ok{
-  width:20px; height:20px; border-radius:50%; border:1.5px solid var(--linha); margin-top:2px;
-  display:grid; place-items:center; font-size:.7rem; color:transparent; background:var(--superficie);
+  width:22px; height:22px; border-radius:50%; border:1px solid var(--linha-forte); background:var(--fundo);
+  display:grid; place-items:center; font-size:.75rem; font-weight:600; color:var(--texto-2); font-variant-numeric:tabular-nums; line-height:1;
 }
-.lista-aulas button.feita .marca-ok{background:var(--feito); border-color:var(--feito); color:#fff}
-.lista-aulas button.parcial .marca-ok{border-color:var(--feito); background:linear-gradient(90deg,var(--feito) 50%, transparent 50%)}
-.lista-aulas .rot{display:block}
-.lista-aulas .rot small{display:block; font-weight:400; color:var(--texto-2); font-size:.75rem}
+.marca-ok .ico{width:13px; height:13px; stroke-width:2.4}
+.marca-ok.solto{border:0; background:none; color:var(--texto-2)}
+.marca-ok.solto .ico{width:16px; height:16px; stroke-width:1.8}
+.lista-aulas button.ativa .marca-ok{border-color:var(--texto); color:var(--texto)}
+.lista-aulas button.feita .marca-ok{background:var(--acento); border-color:var(--acento); color:var(--acento-texto)}
+.lista-aulas button.parcial .marca-ok{border-color:var(--acento); color:var(--acento)}
+.lista-aulas .rot{display:block; padding-top:1px}
+.lista-aulas .rot small{display:block; font-weight:400; color:var(--texto-3); font-size:.8125rem; margin-top:1px}
 
 /* ---------- cabeçalho da aula ---------- */
-.aula-cab{margin-bottom:28px}
-.eyebrow{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-2); margin-bottom:8px; display:flex; gap:10px; flex-wrap:wrap}
-.eyebrow b{color:var(--acento)}
-.aula-cab h1{font-size:clamp(1.7rem, 3.4vw, 2.4rem); font-weight:600; margin-bottom:10px}
-.aula-cab .resumo{font-size:1.08rem; color:var(--texto-2); max-width:62ch}
-.selo-feita{
-  display:inline-flex; align-items:center; gap:6px; background:var(--feito-suave); color:var(--feito);
-  border-radius:99px; padding:3px 10px; font-size:.8rem; font-weight:700; margin-top:10px;
-}
+.aula-cab{margin-bottom:40px}
+.aula-cab h1{margin-bottom:8px}
+.meta{font-size:.9375rem; color:var(--texto-2); margin:0 0 16px; font-variant-numeric:tabular-nums}
+.meta .sep{margin:0 .5em; color:var(--linha-forte)}
+.aula-cab .resumo, .inicio .resumo{font-size:1.1875rem; line-height:1.5; color:var(--texto-2); max-width:62ch; margin:0}
+.selos{display:flex; gap:8px 12px; flex-wrap:wrap; margin-top:16px; align-items:center; font-size:.875rem}
+.selo{border:1px solid var(--linha); border-radius:99px; padding:2px 10px; color:var(--texto-2); background:var(--fundo)}
+.selo.trilha{border-color:var(--linha-forte); color:var(--texto); font-weight:600}
+.selo-feita{display:inline-flex; align-items:center; gap:6px; background:var(--acento-suave); color:var(--acento-forte); border-radius:99px; padding:2px 10px; font-weight:600}
 
-.bloco{
-  background:var(--superficie); border:1px solid var(--linha); border-radius:var(--raio);
-  padding-block:18px 20px; padding-inline:clamp(16px,3vw,26px); margin-bottom:18px;
-}
-.bloco h2{font-size:1.32rem; font-weight:600; margin-bottom:10px}
-.bloco h3{font-size:1.05rem; font-weight:600; font-family:var(--fonte-corpo); margin:14px 0 6px}
+/* ---------- seções e blocos ---------- */
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.objetivos-bloco + .secao{margin-top:40px}
+.objetivos-bloco p{color:var(--texto-2); margin-bottom:8px}
 .objetivos{margin:0; padding-left:1.2em}
 .objetivos li{margin-bottom:4px}
-.secao{margin-bottom:26px}
-.secao h2{font-size:1.32rem; font-weight:600; margin-bottom:8px; padding-top:6px}
+.secao{margin-bottom:40px; scroll-margin-top:calc(var(--topo) + 24px)}
+.secao h2{margin-bottom:12px}
 .secao p:last-child{margin-bottom:0}
+.bloco + .secao{border-top:1px solid var(--linha); margin-top:48px; padding-top:32px}
+.bloco{border-top:1px solid var(--linha); padding-top:32px; margin:48px 0 0; scroll-margin-top:calc(var(--topo) + 24px)}
+.bloco h2{margin-bottom:8px}
+.bloco h3{margin:20px 0 8px}
+.bloco > p{max-width:68ch}
+.pratica-bloco{border:0; background:var(--painel); border-radius:12px; padding:28px clamp(20px, 3vw, 32px) 32px}
+.pratica-bloco + .bloco{border-top:0; padding-top:0}
+.pratica-bloco textarea, .pratica-bloco .prompt-caixa, .pratica-bloco .criterios label, .pratica-bloco .classificar .item{background:var(--fundo)}
 ul.pontos{padding-left:1.15em; margin:0 0 1em}
 ul.pontos li{margin-bottom:8px}
 ol.passos{padding-left:1.3em; margin:0 0 1em}
 ol.passos li{margin-bottom:8px}
 dl.lista-def{margin:0 0 1em}
-dl.lista-def dt{font-weight:700; margin-top:10px}
-dl.lista-def dd{margin:2px 0 0 0; color:var(--texto)}
-.nota{
-  background:var(--superficie-2); border-left:3px solid var(--acento); padding:10px 14px; border-radius:6px;
-  font-size:.95rem; margin:12px 0 0;
-}
-.tabela-wrap{overflow-x:auto; margin:8px 0 14px; border:1px solid var(--linha); border-radius:8px}
-.tabela{border-collapse:collapse; width:100%; font-size:.93rem; min-width:520px}
-.tabela th,.tabela td{padding:9px 12px; border-bottom:1px solid var(--linha); vertical-align:top; text-align:left}
-.tabela th{background:var(--superficie-2); font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em}
+dl.lista-def dt{font-weight:700; margin-top:12px}
+dl.lista-def dd{margin:2px 0 0 0}
+.nota, .recado{background:var(--painel); border:1px solid var(--linha); padding:12px 16px; border-radius:var(--raio); font-size:1rem; line-height:1.55; margin:16px 0 0}
+.recado{margin:24px 0 0}
+.tabela-wrap{overflow-x:auto; margin:12px 0 16px; border:1px solid var(--linha); border-radius:var(--raio)}
+.tabela{border-collapse:collapse; width:100%; font-size:.9375rem; line-height:1.5; min-width:520px}
+.tabela th,.tabela td{padding:10px 14px; border-bottom:1px solid var(--linha); vertical-align:top; text-align:left}
+.tabela th{background:var(--painel); font-weight:600; color:var(--texto-2); font-size:.875rem}
+.tabela td:first-child{font-weight:600}
 .tabela tr:last-child td{border-bottom:0}
-
-.exemplo-prompt{
-  background:var(--superficie-2); border-radius:8px; padding:14px 16px; font-size:1rem; line-height:1.7; margin:8px 0 6px;
-}
+.exemplo-prompt{background:var(--painel); border:1px solid var(--linha); border-radius:var(--raio); padding:16px 18px; line-height:1.75; margin:12px 0 8px}
 .parte{padding:2px 4px; border-radius:4px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
 .parte.p1{background:var(--p1-suave); color:var(--p1)}
 .parte.p2{background:var(--p2-suave); color:var(--p2)}
 .parte.p3{background:var(--p3-suave); color:var(--p3)}
-.legenda{font-size:.85rem; color:var(--texto-2); margin-bottom:12px}
-.legenda .p1{color:var(--p1); font-weight:700}
-.legenda .p2{color:var(--p2); font-weight:700}
-.legenda .p3{color:var(--p3); font-weight:700}
+.legenda{font-size:.875rem; color:var(--texto-2); margin-bottom:12px}
+.legenda .p1{color:var(--p1); font-weight:600}
+.legenda .p2{color:var(--p2); font-weight:600}
+.legenda .p3{color:var(--p3); font-weight:600}
 
 /* ---------- prática ---------- */
-.pratica-bloco{border-color:var(--acento); border-width:1.5px}
-.bloco .tag{display:inline-block; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--acento); font-weight:700; margin-bottom:4px}
 .prompt-caixa{
-  position:relative; background:var(--superficie-2); border:1px dashed var(--linha); border-radius:8px;
-  padding:14px 16px; font-family:var(--fonte-mono); font-size:.9rem; line-height:1.6; white-space:pre-wrap; margin:10px 0 14px;
+  position:relative; background:var(--painel); border:1px solid var(--linha); border-radius:var(--raio);
+  padding:16px 88px 16px 16px; font-family:var(--fonte-mono); font-size:.875rem; line-height:1.65; white-space:pre-wrap; margin:8px 0 0;
 }
-.prompt-caixa .copiar{
-  position:absolute; top:8px; right:8px; font-family:var(--fonte-corpo); font-size:.78rem;
-  background:var(--superficie); border:1px solid var(--linha); border-radius:6px; padding:4px 8px; cursor:pointer;
+.prompt-caixa .copiar{position:absolute; top:10px; right:10px; font-family:var(--fonte); font-size:.8125rem; background:var(--fundo); border:1px solid var(--linha); border-radius:6px; padding:4px 10px; cursor:pointer; transition:background-color .15s}
+.prompt-caixa .copiar:hover{background:var(--realce)}
+.prompt-titulo, .rotulo-campo{font-size:.9375rem; font-weight:600; color:var(--texto); margin:24px 0 0}
+.criterios{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.criterios label{display:flex; gap:10px; align-items:flex-start; padding:9px 12px; border:1px solid var(--linha); border-radius:var(--raio); background:var(--painel); cursor:pointer; line-height:1.4; font-size:1rem}
+.criterios input{width:18px; height:18px; margin-top:2px; flex:none}
+.status-pratica{margin-top:16px; font-size:.9375rem; color:var(--texto-2); display:flex; align-items:center; gap:8px}
+.status-pratica.on{color:var(--acento-forte); font-weight:600}
+textarea.notas, #txtExport{
+  width:100%; min-height:96px; font-size:1rem; line-height:1.5; padding:10px 12px; border:1px solid var(--linha-forte);
+  border-radius:var(--raio); background:var(--fundo); color:var(--texto); resize:vertical; margin-top:8px;
 }
-.prompt-caixa .copiar:hover{background:var(--acento-suave)}
-.prompt-titulo{font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-2); margin:14px 0 0}
-.check-linha{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--linha); border-radius:8px; background:var(--superficie-2); cursor:pointer; margin-top:6px}
-.check-linha input{width:20px; height:20px; accent-color:var(--feito)}
-.check-linha.on{background:var(--feito-suave); border-color:var(--feito)}
-textarea.notas{
-  width:100%; min-height:90px; font:inherit; font-size:.95rem; padding:10px 12px; border:1px solid var(--linha);
-  border-radius:8px; background:var(--superficie); color:var(--texto); resize:vertical; margin-top:6px;
-}
-.reflexao{margin-top:16px}
+textarea.notas::placeholder, #txtExport::placeholder{color:var(--texto-3)}
+#txtExport{font-family:var(--fonte-mono); font-size:.8125rem; min-height:72px}
+.reflexao{margin-top:28px; padding-top:20px; border-top:1px solid var(--linha)}
+.reflexao h3{margin-top:0}
 .reflexao ul{padding-left:1.15em; margin:4px 0 0}
-.salvo{font-size:.8rem; color:var(--texto-2); margin-top:4px; min-height:1.2em}
-
-/* selos, evidência da prática, aquecimento */
-.selos{display:flex; gap:8px 10px; flex-wrap:wrap; margin-top:12px; align-items:center}
-.selo{font-size:.8rem; border:1px solid var(--linha); border-radius:99px; padding:3px 10px; color:var(--texto-2); background:var(--superficie)}
-.selo.trilha{border-color:var(--feito); color:var(--feito); background:var(--feito-suave); font-weight:700}
-.link-oficial{font-size:.85rem}
-.aquecimento{border-style:dashed}
-.rotulo-campo{font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-2); margin:18px 0 0}
-.criterios{display:flex; flex-direction:column; gap:6px; margin-top:6px}
-.criterios label{display:flex; gap:10px; align-items:flex-start; padding:8px 12px; border:1px solid var(--linha); border-radius:8px; background:var(--superficie-2); cursor:pointer; line-height:1.4}
-.criterios input{width:18px; height:18px; margin-top:2px; accent-color:var(--feito); flex:none}
-.status-pratica{margin-top:14px; padding:10px 12px; border-radius:8px; font-size:.93rem; background:var(--superficie-2); border:1px solid var(--linha)}
-.status-pratica.on{background:var(--feito-suave); border-color:var(--feito); color:var(--feito); font-weight:700}
-.recado{border-left:3px solid var(--feito); background:var(--feito-suave); padding:10px 14px; border-radius:6px; margin:0 0 16px}
-.glossario dl{margin:0}
-.glossario dt{font-weight:700; margin-top:16px}
-.glossario dt:first-child{margin-top:0}
-.glossario dd{margin:2px 0 0}
-.glossario .ref{font:inherit; font-size:.8rem; color:var(--acento); background:none; border:0; padding:0 0 0 6px; cursor:pointer; text-decoration:underline}
-
-/* esquemas */
-.tela-esquema{display:grid; grid-template-columns:minmax(170px, 32%) 1fr; border:1px solid var(--linha); border-radius:10px; overflow:hidden; margin:12px 0 6px; font-size:.88rem; background:var(--superficie)}
-.te-lateral{display:flex; flex-direction:column; gap:8px; padding:12px; background:var(--superficie-2); border-right:1px solid var(--linha); min-height:220px}
-.te-lateral span, .te-caixa span{display:flex; align-items:center; gap:8px}
-.te-pe{margin-top:auto}
-.tela-esquema i{font-style:normal; font-weight:700; font-size:.72rem; width:18px; height:18px; border-radius:50%; background:var(--acento); color:var(--acento-texto); display:inline-grid; place-items:center; flex:none}
-.te-principal{display:flex; flex-direction:column; padding:12px; gap:10px}
-.te-conversa{flex:1; display:grid; place-items:center; color:var(--texto-2); border:1px dashed var(--linha); border-radius:8px; min-height:110px}
-.te-caixa{display:flex; gap:12px; align-items:center; border:1px solid var(--linha); border-radius:10px; padding:8px 12px}
-.te-campo{flex:1; color:var(--texto-2)}
-.fluxo{display:flex; flex-wrap:wrap; gap:8px 26px; align-items:center; margin:8px 0}
-.fluxo span{position:relative; background:var(--acento-suave); color:var(--acento-forte); border-radius:8px; padding:5px 10px; font-size:.88rem; font-weight:700}
-.fluxo span:not(:last-child)::after{content:"→"; position:absolute; right:-20px; top:50%; transform:translateY(-50%); color:var(--texto-2); font-weight:400}
-.fluxo.solto{margin:12px 0 16px}
-.formas{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:14px 0}
-.forma{border:1px solid var(--linha); border-radius:10px; padding:12px; background:var(--superficie); display:flex; flex-direction:column; gap:6px}
-.forma .fluxo{flex-direction:column; align-items:flex-start; gap:22px 0; margin:6px 0 4px}
-.forma .fluxo span:not(:last-child)::after{content:"↓"; right:auto; left:12px; top:auto; bottom:-21px; transform:none}
-.forma small{color:var(--texto-2); font-size:.82rem; margin-top:auto}
-.anatomia{border:1.5px solid var(--acento); border-radius:10px; padding:12px; margin:4px 0 14px}
-.an-titulo{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--acento); font-weight:700; margin-bottom:8px}
-.an-grade{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px}
-.an-grade div{background:var(--superficie-2); border-radius:8px; padding:10px 12px; font-size:.9rem}
-.an-grade b{display:block; margin-bottom:2px}
-@media (max-width:700px){ .formas, .an-grade{grid-template-columns:1fr} .tela-esquema{grid-template-columns:1fr} .te-lateral{border-right:0; border-bottom:1px solid var(--linha); min-height:0} }
+.salvo{font-size:.875rem; color:var(--texto-2); margin:6px 0 0; min-height:1.3em}
 
 /* classificar */
-.classificar{display:flex; flex-direction:column; gap:10px; margin-top:10px}
-.classificar .item{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--linha); border-radius:8px; background:var(--superficie-2)}
-.classificar select{font:inherit; font-size:.9rem; padding:6px 8px; border-radius:6px; border:1px solid var(--linha); background:var(--superficie); color:var(--texto); max-width:100%}
+.classificar{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+.classificar .item{display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center; padding:10px 12px; border:1px solid var(--linha); border-radius:var(--raio); background:var(--painel); font-size:1rem; line-height:1.4}
+.classificar select{font-size:.9375rem; padding:6px 8px; border-radius:6px; border:1px solid var(--linha-forte); background:var(--fundo); color:var(--texto); max-width:100%}
 .classificar .item.certo{border-color:var(--certo); background:var(--certo-suave)}
 .classificar .item.errado{border-color:var(--errado); background:var(--errado-suave)}
-.classificar .veredito{grid-column:1 / -1; font-size:.88rem}
+.classificar .veredito{grid-column:1 / -1; font-size:.9375rem}
+.classificar .veredito:empty{display:none}
 
 /* ---------- quiz ---------- */
-.quiz-q{margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--linha)}
-.quiz-q:last-of-type{border-bottom:0}
-.quiz-q .enun{font-weight:700; margin-bottom:8px}
-.quiz-q .enun .n{color:var(--acento); font-family:var(--fonte-titulo); margin-right:6px}
+.quiz-q{margin-top:24px}
+.quiz-q .enun{font-weight:600; margin-bottom:10px; line-height:1.4}
+.quiz-q .enun .n{color:var(--texto-2); margin-right:6px; font-variant-numeric:tabular-nums}
 .opcoes{display:flex; flex-direction:column; gap:6px}
 .opcao{
-  display:flex; gap:10px; align-items:flex-start; padding:9px 12px; border:1px solid var(--linha); border-radius:8px;
-  background:var(--superficie); cursor:pointer; text-align:left; width:100%; line-height:1.4;
+  display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border:1px solid var(--linha); border-radius:var(--raio);
+  background:var(--fundo); cursor:pointer; text-align:left; width:100%; line-height:1.4; font-size:1rem; transition:background-color .15s, border-color .15s;
 }
-.opcao:hover:not(:disabled){background:var(--superficie-2)}
-.opcao .letra{font-family:var(--fonte-titulo); font-weight:700; color:var(--texto-2); min-width:1.2em}
+.opcao:hover:not(:disabled){background:var(--painel); border-color:var(--linha-forte)}
+.opcao .letra{font-weight:600; font-size:.8125rem; color:var(--texto-2); width:22px; height:22px; border:1px solid var(--linha-forte); border-radius:5px; display:grid; place-items:center; flex:none; margin-top:1px; background:var(--fundo)}
 .opcao.certa{border-color:var(--certo); background:var(--certo-suave)}
 .opcao.errada{border-color:var(--errado); background:var(--errado-suave)}
-.opcao.certa .letra{color:var(--certo)}
-.opcao.errada .letra{color:var(--errado)}
-.opcao.sel{border-color:var(--texto); background:var(--superficie-2); font-weight:700; box-shadow:inset 0 0 0 1px var(--texto)}
-.opcao.sel .letra{color:var(--texto)}
-.opcao:disabled{cursor:default; opacity:.92}
-.explica{margin-top:8px; font-size:.93rem; padding:8px 12px; border-radius:6px; background:var(--superficie-2)}
+.opcao.certa .letra{color:var(--certo); border-color:var(--certo)}
+.opcao.errada .letra{color:var(--errado); border-color:var(--errado)}
+.opcao.sel{border-color:var(--texto); box-shadow:inset 0 0 0 1px var(--texto)}
+.opcao.sel .letra{color:var(--fundo); background:var(--texto); border-color:var(--texto)}
+.opcao:disabled{cursor:default}
+.explica{margin-top:8px; font-size:.9375rem; line-height:1.5; padding:10px 12px; border-radius:var(--raio); background:var(--painel)}
 .explica.ok{color:var(--certo); background:var(--certo-suave)}
 .explica.nok{color:var(--errado); background:var(--errado-suave)}
 .explica b{margin-right:4px}
-.placar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:6px}
-.placar .nota-q{font-family:var(--fonte-titulo); font-size:1.4rem; font-weight:600; font-variant-numeric:tabular-nums}
+.placar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:24px}
+.placar .nota-q{font-size:1.375rem; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
 
 /* ---------- botões ---------- */
 .btn{
-  display:inline-flex; align-items:center; gap:8px; border-radius:8px; padding:10px 16px; cursor:pointer;
-  border:1px solid var(--linha); background:var(--superficie); font-weight:700; font-size:.95rem;
+  display:inline-flex; align-items:center; gap:8px; border-radius:var(--raio); padding:9px 16px; cursor:pointer; text-decoration:none;
+  border:1px solid var(--linha-forte); background:var(--fundo); color:var(--texto); font-weight:600; font-size:.9375rem; line-height:1.3;
+  transition:background-color .15s, border-color .15s;
 }
-.btn:hover{background:var(--superficie-2)}
+.btn:hover{background:var(--painel); color:var(--texto)}
+.btn:active{background:var(--realce)}
 .btn.primario{background:var(--acento); border-color:var(--acento); color:var(--acento-texto)}
-.btn.primario:hover{background:var(--acento-forte); border-color:var(--acento-forte)}
-.btn.feito{background:var(--feito-suave); border-color:var(--feito); color:var(--feito)}
-.btn:disabled{opacity:.5; cursor:not-allowed}
-.btn.pequeno{padding:6px 10px; font-size:.85rem; font-weight:400}
-.rodape-aula{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:26px; padding-top:18px; border-top:1px solid var(--linha)}
-.rodape-aula .nav{display:flex; gap:8px; flex-wrap:wrap}
-.aviso-concluir{font-size:.88rem; color:var(--texto-2); width:100%}
+.btn.primario:hover{background:var(--acento-forte); border-color:var(--acento-forte); color:var(--acento-texto)}
+.btn.feito{background:var(--acento-suave); border-color:var(--acento-suave); color:var(--acento-forte)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn.pequeno{padding:5px 10px; font-size:.875rem; font-weight:400}
+.rodape-aula{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-top:56px; padding-top:24px; border-top:1px solid var(--linha)}
+.rodape-aula .nav, .nav{display:flex; gap:8px; flex-wrap:wrap}
+.aviso-concluir{font-size:.9375rem; color:var(--texto-2); width:100%}
+.link-botao{font-size:.9375rem; color:var(--acento); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:.18em}
 
-/* ---------- início / certificado ---------- */
-.inicio h1{font-size:clamp(2rem,4.5vw,3rem); font-weight:600; margin-bottom:10px}
-.inicio .sub{font-size:1.15rem; color:var(--texto-2); max-width:60ch}
-.inicio .revisao{font-size:.85rem; color:var(--texto-2)}
-.cards-mod{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:12px; margin:22px 0}
-.card-mod{background:var(--superficie); border:1px solid var(--linha); border-radius:var(--raio); padding:16px; display:flex; flex-direction:column; gap:6px}
-.card-mod .n{font-family:var(--fonte-titulo); color:var(--acento); font-weight:700; font-size:1.3rem}
-.card-mod .t{font-weight:700}
-.card-mod .q{font-size:.9rem; color:var(--texto-2); flex:1}
-.card-mod .pr{font-size:.8rem; color:var(--texto-2); font-variant-numeric:tabular-nums}
-.card-mod .mini{height:6px; background:var(--superficie-2); border-radius:99px; overflow:hidden; border:1px solid var(--linha)}
-.card-mod .mini i{display:block; height:100%; background:var(--feito); width:0}
-.metodo{display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin-top:12px}
-@media (max-width:520px){ .metodo{grid-template-columns:1fr} }
-.metodo div{background:var(--superficie-2); border-radius:8px; padding:12px 14px; font-size:.95rem}
-.metodo b{display:block; margin-bottom:2px}
+/* ---------- início ---------- */
+.inicio h1{margin-bottom:8px}
+.proxima{display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; border:1px solid var(--linha); border-radius:12px; padding:20px 24px; margin-top:16px; background:var(--fundo)}
+.proxima strong{display:block; font-size:1.1875rem; line-height:1.3; letter-spacing:-.01em}
+.proxima .meta{margin:4px 0 0}
+.lista-mod{list-style:none; margin:16px 0 0; padding:0; border:1px solid var(--linha); border-radius:12px; overflow:hidden}
+.lista-mod li + li{border-top:1px solid var(--linha)}
+.linha-mod{display:grid; grid-template-columns:28px minmax(0,1fr) 132px; gap:16px; align-items:center; width:100%; text-align:left; background:var(--fundo); border:0; padding:16px 20px; cursor:pointer; transition:background-color .15s}
+.linha-mod:hover{background:var(--painel)}
+.linha-mod .n{font-weight:600; color:var(--texto-2); font-variant-numeric:tabular-nums}
+.linha-mod .t{display:block; font-weight:600; line-height:1.3}
+.linha-mod .q{display:block; font-size:.9375rem; color:var(--texto-2); line-height:1.4; margin-top:2px}
+.linha-mod .pr{font-size:.875rem; color:var(--texto-2); font-variant-numeric:tabular-nums; display:flex; flex-direction:column; gap:6px}
+.mini{height:4px; background:var(--realce); border-radius:99px; overflow:hidden}
+.mini i{display:block; height:100%; background:var(--acento); border-radius:99px}
+.metodo{list-style:none; counter-reset:m; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px 40px}
+.metodo li{counter-increment:m; font-size:1rem; line-height:1.5; color:var(--texto-2)}
+.metodo li b{display:block; color:var(--texto); margin-bottom:2px}
+.metodo li b::before{content:counter(m) ". "; font-variant-numeric:tabular-nums}
+.revisao{font-size:.9375rem; color:var(--texto-2)}
+details.mais{border-top:1px solid var(--linha); margin-top:48px; padding-top:20px}
+details.mais > summary{cursor:pointer; font-weight:600; font-size:1rem; color:var(--texto)}
+details.mais > summary:hover{color:var(--acento)}
+details.mais .bloco{border-top:0; padding-top:0; margin-top:20px}
+details.mais h2{font-size:1.0625rem}
+.ferramentas{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center}
+.dialogo{border:1px solid var(--linha); background:var(--painel); border-radius:var(--raio); padding:12px 14px; margin-top:10px; font-size:1rem}
 
-.certificado{
-  background:var(--superficie); border:2px solid var(--feito); border-radius:14px; padding:clamp(20px,5vw,44px);
-  text-align:center; margin:18px 0; box-shadow:var(--sombra);
-}
-.certificado .rotulo{font-size:.8rem; text-transform:uppercase; letter-spacing:.14em; color:var(--feito); font-weight:700}
-.certificado h2{font-size:clamp(1.6rem,4vw,2.4rem); margin:8px 0 6px; font-weight:600}
-.certificado .nome{font-family:var(--fonte-titulo); font-size:clamp(1.8rem,5vw,3rem); font-weight:700; color:var(--acento); margin:14px 0}
+/* ---------- certificado ---------- */
+.certificado{background:var(--fundo); border:1px solid var(--linha-forte); border-radius:12px; padding:clamp(24px,5vw,48px); text-align:center; margin:24px 0}
+.certificado .rotulo{font-size:.875rem; font-weight:600; color:var(--texto-2)}
+.certificado h2{font-size:1.75rem; margin:8px 0 6px}
+.certificado .nome{font-size:2.5rem; line-height:1.1; font-weight:700; letter-spacing:-.02em; color:var(--acento); margin:20px 0}
 .certificado p{color:var(--texto-2); margin:0 0 6px}
-.certificado .dados{font-size:.9rem; font-variant-numeric:tabular-nums}
+.certificado .dados{font-size:.9375rem; font-variant-numeric:tabular-nums}
 
-.ferramentas{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; align-items:center}
-#txtExport{width:100%; margin-top:10px; font-family:var(--fonte-mono); font-size:.8rem; min-height:70px; border:1px solid var(--linha); border-radius:8px; background:var(--superficie-2); color:var(--texto); padding:8px}
-.dialogo{border:1px solid var(--linha); background:var(--superficie-2); border-radius:8px; padding:12px 14px; margin-top:10px}
-.toast{
-  position:fixed; bottom:calc(20px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%);
-  background:var(--texto); color:var(--fundo); padding:10px 16px; border-radius:99px; font-size:.9rem; z-index:50;
-  opacity:0; transition:opacity .25s; pointer-events:none;
+/* ---------- glossário ---------- */
+.glossario dl{margin:0}
+.glossario dt{font-weight:700; margin-top:20px}
+.glossario dt:first-child{margin-top:0}
+.glossario dd{margin:2px 0 0; color:var(--texto)}
+.glossario .ref{font-size:.875rem; color:var(--acento); background:none; border:0; padding:0 0 0 8px; cursor:pointer; text-decoration:underline; text-underline-offset:.18em}
+
+/* ---------- esquemas ---------- */
+.tela-esquema{display:grid; grid-template-columns:minmax(180px, 32%) 1fr; border:1px solid var(--linha-forte); border-radius:10px; overflow:hidden; margin:16px 0 8px; font-size:.9375rem; background:var(--fundo)}
+.te-lateral{display:flex; flex-direction:column; gap:10px; padding:14px; background:var(--painel); border-right:1px solid var(--linha); min-height:230px}
+.te-lateral span, .te-caixa span{display:flex; align-items:center; gap:8px}
+.te-pe{margin-top:auto}
+.tela-esquema i{font-style:normal; font-weight:600; font-size:.75rem; width:20px; height:20px; border-radius:50%; background:var(--texto); color:var(--fundo); display:inline-grid; place-items:center; flex:none; font-variant-numeric:tabular-nums}
+.te-principal{display:flex; flex-direction:column; padding:14px; gap:12px}
+.te-conversa{flex:1; display:grid; place-items:center; color:var(--texto-3); border:1px dashed var(--linha-forte); border-radius:var(--raio); min-height:110px}
+.te-caixa{display:flex; gap:12px; align-items:center; border:1px solid var(--linha-forte); border-radius:10px; padding:8px 12px}
+.te-campo{flex:1; color:var(--texto-3)}
+.fluxo{display:flex; flex-wrap:wrap; gap:8px 30px; align-items:center; margin:8px 0}
+.fluxo span{position:relative; background:var(--painel); border:1px solid var(--linha); color:var(--texto); border-radius:6px; padding:5px 10px; font-size:.9375rem; font-weight:600; line-height:1.3}
+.fluxo span:not(:last-child)::after{
+  content:""; position:absolute; right:-23px; top:50%; width:16px; height:16px; transform:translateY(-50%); background:var(--texto-3);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.toast.on{opacity:1}
+.fluxo.solto{margin:16px 0 20px}
+.formas{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin:16px 0}
+.forma{border:1px solid var(--linha); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:6px; font-size:1rem}
+.forma .fluxo{flex-direction:column; align-items:flex-start; gap:26px 0; margin:8px 0 6px}
+.forma .fluxo span:not(:last-child)::after{right:auto; left:12px; top:auto; bottom:-21px; transform:rotate(90deg)}
+.forma small{color:var(--texto-2); font-size:.875rem; margin-top:auto}
+.anatomia{margin:4px 0 20px}
+.an-titulo{font-size:.9375rem; font-weight:600; color:var(--texto-2); margin-bottom:8px}
+.an-grade{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border:1px solid var(--linha-forte); border-radius:10px; overflow:hidden}
+.an-grade div{padding:12px 14px; font-size:.9375rem; line-height:1.45; color:var(--texto-2)}
+.an-grade div + div{border-left:1px solid var(--linha)}
+.an-grade b{display:block; margin-bottom:2px; color:var(--texto)}
 
-/* ---------- responsivo ---------- */
+/* ---------- entrada por código ---------- */
+body.trancado .lateral, body.trancado .progresso-topo, body.trancado .aluno-sel, body.trancado .btn-menu, body.trancado .trilho{display:none !important}
+body.trancado .app{grid-template-columns:1fr}
+body.trancado .principal{grid-template-columns:minmax(0, 440px)}
+.porta{margin-top:6vh; font-size:1rem}
+.porta h1{font-size:1.75rem; margin-bottom:8px}
+.porta > p{color:var(--texto-2)}
+.porta .lista-alunos{display:flex; flex-direction:column; margin:24px 0 0; border:1px solid var(--linha); border-radius:12px; overflow:hidden}
+.cartao-aluno{display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; text-align:left; padding:16px 18px; border:0; background:var(--fundo); cursor:pointer; font-size:1.0625rem; font-weight:600; transition:background-color .15s}
+.cartao-aluno + .cartao-aluno{border-top:1px solid var(--linha)}
+.cartao-aluno:hover{background:var(--painel)}
+.cartao-aluno small{font-weight:400; font-size:.875rem; color:var(--texto-2); display:inline-flex; align-items:center; gap:8px}
+.porta form{display:flex; flex-direction:column; gap:16px; align-items:flex-start; margin-top:20px}
+.porta label{font-size:.9375rem; font-weight:600; color:var(--texto); display:flex; flex-direction:column; gap:6px}
+.codigo{font-size:1.625rem; letter-spacing:.45em; width:8.2ch; box-sizing:content-box; text-align:center; padding:8px 4px 8px 14px; border:1px solid var(--linha-forte); border-radius:var(--raio); background:var(--fundo); color:var(--texto); -webkit-text-security:disc; font-variant-numeric:tabular-nums}
+.campo-texto{padding:8px 12px; border:1px solid var(--linha-forte); border-radius:var(--raio); background:var(--fundo); color:var(--texto)}
+.erro-porta{color:var(--errado); background:var(--errado-suave); border-radius:var(--raio); padding:8px 12px; margin:0}
+.porta .acoes{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+
+.toast{
+  position:fixed; bottom:calc(24px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%) translateY(6px);
+  background:var(--texto); color:var(--fundo); padding:9px 16px; border-radius:var(--raio); font-size:.9375rem; z-index:50; box-shadow:var(--sombra);
+  opacity:0; transition:opacity .2s, transform .2s cubic-bezier(.2,.8,.2,1); pointer-events:none;
+}
+.toast.on{opacity:1; transform:translateX(-50%)}
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1359px){
+  .principal{grid-template-columns:minmax(0, 720px)}
+  .trilho{display:none}
+}
 @media (max-width: 900px){
   .app{grid-template-columns:1fr}
-  .lateral{
-    position:fixed; inset:0; top:0; height:100%; z-index:30; width:min(320px, 88vw); transform:translateX(-105%);
-    transition:transform .25s; box-shadow:var(--sombra); padding-top:calc(18px + env(safe-area-inset-top,0px));
-  }
+  .lateral{position:fixed; inset:0; top:0; height:100%; z-index:30; width:min(320px, 88vw); transform:translateX(-105%); transition:transform .22s cubic-bezier(.2,.8,.2,1); box-shadow:var(--sombra); padding-top:calc(16px + env(safe-area-inset-top,0px))}
   .lateral.aberta{transform:none}
   .btn-menu{display:inline-flex}
-  .topo{gap:8px; padding:8px 12px}
-  .topo .marca{font-size:.95rem; white-space:normal; line-height:1.15; flex:1 1 0; min-width:0}
+  .topo{gap:10px; padding:0 12px}
+  .topo .marca{font-size:.9375rem; white-space:normal; line-height:1.15; flex:1 1 0; min-width:0}
   .topo .espaco{display:none}
   .progresso-topo, .aluno-sel{flex:none}
-  .progresso-topo{min-width:0}
-  .progresso-topo .barra{width:60px; flex:none}
-  .topo .marca small{display:none}
-  .aluno-sel label{display:none}
-  .aluno-sel select{max-width:96px; padding:6px 8px}
-  .fundo-menu{position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:25}
-  .principal{padding-block:20px 60px}
+  .progresso-topo .barra{width:56px}
+  .aluno-sel{padding-left:0; border-left:0; gap:8px}
+  .fundo-menu{position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:25}
+  .principal{padding-block:24px 64px}
+  .formas, .an-grade, .metodo{grid-template-columns:1fr}
+  .an-grade div + div{border-left:0; border-top:1px solid var(--linha)}
+  .tela-esquema{grid-template-columns:1fr}
+  .te-lateral{border-right:0; border-bottom:1px solid var(--linha); min-height:0}
+  .linha-mod{grid-template-columns:24px minmax(0,1fr)}
+  .linha-mod .pr{grid-column:2}
 }
 @media (max-width: 560px){
-  .progresso-topo .barra{display:none}
-  .progresso-topo .longo{display:none}
+  h1{font-size:1.625rem}
+  .progresso-topo .barra, .progresso-topo .longo, #nomeAluno{display:none}
   .progresso-topo .curto{display:inline}
 }
 </style>
@@ -386,8 +393,8 @@ textarea.notas{
 <body>
 
 <header class="topo">
-  <button class="btn-menu" id="btnMenu" aria-label="Abrir sumário" aria-expanded="false">☰ Aulas</button>
-  <div class="marca">Claude 101 em português<small>Curso pessoal · 13 aulas em 4 módulos</small></div>
+  <button class="btn-menu" id="btnMenu" aria-label="Abrir sumário" aria-expanded="false"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Aulas</button>
+  <div class="marca">Claude 101 em português</div>
   <div class="espaco"></div>
   <div class="progresso-topo" aria-live="polite"><div class="barra"><i id="barraProg"></i></div><span id="txtProg"><span class="longo">0 de 13</span><span class="curto">0/13</span></span></div>
   <div class="aluno-sel">
@@ -399,11 +406,11 @@ textarea.notas{
 <div class="app">
   <nav class="lateral" id="lateral" aria-label="Sumário do curso">
     <div class="modulo">
-      <ul class="lista-aulas"><li><button type="button" data-tela="inicio" id="navInicio"><span class="marca-ok" aria-hidden="true">✓</span><span class="rot">Início do curso<small>Como funciona</small></span></button></li><li><button type="button" id="navGlossario"><span class="marca-ok" aria-hidden="true">✓</span><span class="rot">Glossário<small>Os termos do curso</small></span></button></li></ul>
+      <ul class="lista-aulas"><li><button type="button" id="navInicio"><span class="marca-ok solto" aria-hidden="true"><svg class="ico" viewBox="0 0 20 20"><path d="M3 9.5 10 4l7 5.5V16H3z"/></svg></span><span class="rot">Início</span></button></li><li><button type="button" id="navGlossario"><span class="marca-ok solto" aria-hidden="true"><svg class="ico" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3.5 5h.01M3.5 10h.01M3.5 15h.01"/></svg></span><span class="rot">Glossário</span></button></li></ul>
     </div>
     <div id="sumario"></div>
   </nav>
-  <main class="principal"><div class="conteudo" id="conteudo"></div></main>
+  <main class="principal" id="principal"><div class="conteudo" id="conteudo"></div><aside class="trilho" id="trilho" aria-label="Nesta aula"></aside></main>
 </div>
 <div class="fundo-menu" id="fundoMenu" hidden></div>
 <div class="toast" id="toast" role="status"></div>
@@ -459,6 +466,19 @@ textarea.notas{
     }
     kids.flat().forEach(k => { if(k === null || k === undefined) return; e.append(k.nodeType ? k : document.createTextNode(String(k))); });
     return e;
+  }
+  // ícones desenhados (traço único), no lugar de símbolos de texto
+  const ICONES = {
+    check: '<path d="M4 10.5l4 4 8-9"/>',
+    seta: '<path d="M4 10h12M11 5l5 5-5 5"/>',
+    voltar: '<path d="M16 10H4M9 5l-5 5 5 5"/>',
+    fim: '<path d="M5 17V4M5 4.5h10l-2.5 3.25L15 11H5"/>',
+  };
+  function icone(nome){
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 20 20"); svg.setAttribute("class", "ico"); svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = ICONES[nome] || "";
+    return svg;
   }
   let toastTimer;
   function toast(msg){
@@ -550,15 +570,15 @@ textarea.notas{
     const nomeDe = id => C.alunos.find(a => a.id === id).nome;
     const irPara = (etapa, id) => { porta = { etapa, id, msg:"" }; render(); };
     const erro = m => { porta.msg = m; render(); };
-    const voltar = () => el("button", { class:"link-botao", type:"button", onclick: () => irPara("escolher", null) }, "← Escolher outro aluno");
+    const voltar = () => el("button", { class:"link-botao", type:"button", onclick: () => irPara("escolher", null) }, "Escolher outro aluno");
     const aviso = () => porta.msg ? el("p", { class:"erro-porta", role:"alert" }, porta.msg) : "";   // "" e não null: append nativo escreveria "null"
     if(porta.etapa === "criar"){
-      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Primeiro acesso")), el("h1", null, "Crie o seu código, " + nomeDe(porta.id)),
+      wrap.append(el("h1", null, "Crie o seu código, " + nomeDe(porta.id)),
         el("p", null, "Quatro números que só você sabe. Você vai digitar esse código toda vez que abrir o curso neste navegador."), aviso(),
         formCriar(porta.id, "Criar código e entrar", () => abrirPerfil(porta.id), erro), el("p", { style:"margin-top:18px" }, voltar()));
     } else if(porta.etapa === "entrar"){
       const c = campoCodigo("codEntrar", "Código de acesso de " + nomeDe(porta.id));
-      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Perfil fechado")), el("h1", null, "Olá, " + nomeDe(porta.id)),
+      wrap.append(el("h1", null, "Olá, " + nomeDe(porta.id)),
         el("p", null, "Digite o seu código de 4 dígitos."), aviso(),
         el("form", { onsubmit: e => {
             e.preventDefault();
@@ -575,7 +595,7 @@ textarea.notas{
         el("p", { style:"margin-top:18px" }, voltar()));
     } else if(porta.etapa === "esqueci"){
       const conf = el("input", { class:"campo-texto", id:"confApagar", type:"text", autocomplete:"off", "aria-label":"Digite APAGAR para confirmar" });
-      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Código esquecido")), el("h1", null, "Recomeçar o perfil de " + nomeDe(porta.id)),
+      wrap.append(el("h1", null, "Recomeçar o perfil de " + nomeDe(porta.id)),
         el("p", null, "Sem o código não dá para abrir este perfil. A saída é apagar o progresso de " + nomeDe(porta.id) + " neste navegador e começar de novo, com um código novo. Isso não tem volta."), aviso(),
         el("form", { onsubmit: e => {
             e.preventDefault();
@@ -586,11 +606,11 @@ textarea.notas{
           el("div", { class:"acoes" }, el("button", { class:"btn", type:"submit" }, "Apagar o progresso e criar código novo"))),
         el("p", { style:"margin-top:18px" }, voltar()));
     } else {
-      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Claude 101 em português")), el("h1", null, "Quem vai estudar?"),
+      wrap.append(el("h1", null, "Quem vai estudar?"),
         el("p", null, "Cada aluno abre o próprio perfil com um código de 4 dígitos. Um aluno não vê o progresso, as respostas nem as anotações do outro."),
         el("div", { class:"lista-alunos" }, C.alunos.map(a => el("button", { class:"cartao-aluno", type:"button",
           onclick: () => irPara(estado.travas[a.id] ? "entrar" : "criar", a.id) },
-          el("span", null, a.nome), el("small", null, estado.travas[a.id] ? "Entrar com o código" : "Primeiro acesso: criar código")))));
+          el("span", null, a.nome), el("small", null, estado.travas[a.id] ? "Entrar com o código" : "Primeiro acesso: criar código", icone("seta"))))));
     }
     return wrap;
   }
@@ -608,21 +628,21 @@ textarea.notas{
         const parcial = !feita && (a.pratica[n] || a.quiz[n]);
         const b = el("button", { type:"button", class:(tela.tipo==="aula" && tela.n===n ? "ativa " : "") + (feita ? "feita" : parcial ? "parcial" : ""),
           onclick: () => ir({ tipo:"aula", n }) },
-          el("span", { class:"marca-ok", "aria-hidden":"true" }, "✓"),
-          el("span", { class:"rot" }, aula.titulo, el("small", null, "Aula " + n + " · " + (minutosLeitura(aula) + (praticaDe(n).min || 10)) + " min" + (aula.trilha ? " · opcional" : "")))
+          el("span", { class:"marca-ok", "aria-hidden":"true" }, feita ? icone("check") : String(n)),
+          el("span", { class:"rot" }, el("span", { class:"sr" }, "Aula " + n + ": "), aula.titulo, el("small", null, (minutosLeitura(aula) + (praticaDe(n).min || 10)) + " min" + (aula.trilha ? " · opcional" : "") + (feita ? " · concluída" : "")))
         );
         ul.append(el("li", null, b));
       });
       if(m.final){
         const f = a.final;
         const b = el("button", { type:"button", class:(tela.tipo==="final" ? "ativa " : "") + (f && f.aprovado ? "feita" : ""), onclick: () => ir({ tipo:"final" }) },
-          el("span", { class:"marca-ok", "aria-hidden":"true" }, "✓"),
+          el("span", { class:"marca-ok", "aria-hidden":"true" }, icone(f && f.aprovado ? "check" : "fim")),
           el("span", { class:"rot" }, "Quiz final e certificado", el("small", null, f ? (f.aprovado ? "Aprovado" : "Tentar de novo") : "15 perguntas · 8 min"))
         );
         ul.append(el("li", null, b));
       }
       s.append(el("div", { class:"modulo" },
-        el("div", { class:"cab" }, el("span", { class:"num" }, String(i+1)), el("span", { class:"nome" }, m.nome)),
+        el("div", { class:"cab" }, el("span", { class:"nome" }, m.nome)),
         ul
       ));
     });
@@ -636,10 +656,31 @@ textarea.notas{
   }
 
   /* ---------- telas ---------- */
+  let espiao = null;   // observa as seções para marcar a atual no índice da aula
+  function montarTrilho(itens){
+    const t = $("#trilho"); t.innerHTML = "";
+    if(espiao){ espiao.disconnect(); espiao = null; }
+    $("#principal").classList.toggle("sem-trilho", !itens || !itens.length);
+    if(!itens || !itens.length) return;
+    const ul = el("ul");
+    const botoes = new Map();
+    itens.forEach(it => {
+      const b = el("button", { type:"button", class: it.grupo ? "grupo" : "", onclick: () => it.alvo.scrollIntoView({ behavior:"smooth", block:"start" }) }, it.rotulo);
+      botoes.set(it.alvo, b); ul.append(el("li", null, b));
+    });
+    t.append(el("h2", null, "Nesta aula"), ul);
+    if("IntersectionObserver" in window){
+      espiao = new IntersectionObserver(entradas => {
+        entradas.forEach(e => { if(e.isIntersecting){ botoes.forEach(b => b.classList.remove("aqui")); const b = botoes.get(e.target); if(b) b.classList.add("aqui"); } });
+      }, { rootMargin:"-72px 0px -65% 0px" });
+      itens.forEach(it => espiao.observe(it.alvo));
+    }
+  }
   function render(){
     const aberto = livre();
     document.body.classList.toggle("trancado", !aberto);
     const c = $("#conteudo"); c.innerHTML = "";
+    montarTrilho(null);
     if(!aberto){
       $("#sumario").innerHTML = "";
       c.append(telaPorta());
@@ -654,53 +695,56 @@ textarea.notas{
   }
 
   function telaInicio(){
-    const a = A();
-    const cards = C.modulos.filter(m => !m.final).map((m, i) => {
-      const feitas = m.aulas.filter(n => a.concluidas[n]).length;
-      return el("div", { class:"card-mod" },
-        el("span", { class:"n" }, String(i+1)),
-        el("span", { class:"t" }, m.nome),
-        el("span", { class:"q" }, m.pergunta),
-        el("span", { class:"pr" }, feitas + " de " + m.aulas.length + " aulas"),
-        el("div", { class:"mini" }, el("i", { style:"width:" + Math.round(feitas/m.aulas.length*100) + "%" }))
-      );
-    });
+    const a = A(), feitas = concluidas(), f = a.final, aprovado = !!(f && f.aprovado);
     const prox = [1,2,3,4,5,6,7,8,9,10,11,12,13].find(n => !a.concluidas[n]);
-    const f = a.final;
-    return el("div", { class:"inicio" },
-      el("div", { class:"eyebrow" }, el("b", null, "Olá, " + alunoNome()), el("span", null, concluidas() + " de 13 aulas concluídas")),
-      el("h1", null, C.titulo),
-      el("p", { class:"sub" }, C.subtitulo),
-      (C.alunos.find(x => x.id === estado.alunoAtual).recado ? el("p", { class:"recado" }, C.alunos.find(x => x.id === estado.alunoAtual).recado) : null),
-      el("p", null, "Este curso segue a estrutura do Claude 101, o curso oficial da Anthropic Academy, com texto original em português e exemplos do dia a dia. Cada aula tem uma explicação curta, uma prática para fazer no próprio Claude e um quiz com correção na hora. O progresso de cada aluno fica salvo neste navegador."),
+    const aluno = C.alunos.find(x => x.id === estado.alunoAtual);
+    const wrap = el("div", { class:"inicio" });
+    wrap.append(el("h1", null, "Olá, " + alunoNome()),
+      el("p", { class:"resumo" }, feitas === 0 ? "São 13 aulas em 4 módulos, mais um quiz final. Cada aula leva de 10 a 25 minutos."
+        : feitas < 13 ? "Você concluiu " + feitas + " de 13 aulas."
+        : aprovado ? "Você concluiu as 13 aulas e foi aprovado no quiz final." : "Você concluiu as 13 aulas. Falta o quiz final."));
+    // a próxima ação vem primeiro
+    const titulo = prox ? prox + ". " + C.aulas[prox].titulo : aprovado ? "Certificado de conclusão" : "Quiz final";
+    const detalhe = prox ? "Leitura " + minutosLeitura(C.aulas[prox]) + " min · Prática " + (praticaDe(prox).min || 10) + " min" : aprovado ? "Aprovado com " + f.acertos + " de " + f.total : "15 perguntas, mínimo de 70%";
+    const rotulo = prox ? (feitas ? "Continuar" : "Começar") : aprovado ? "Ver o certificado" : "Fazer o quiz";
+    wrap.append(el("div", { class:"proxima" },
+      el("div", null, el("strong", null, titulo), el("p", { class:"meta" }, detalhe)),
+      el("button", { class:"btn primario", type:"button", onclick: () => ir(prox ? { tipo:"aula", n:prox } : { tipo:"final" }) }, rotulo, icone("seta"))));
+    if(aluno.recado) wrap.append(el("p", { class:"recado" }, aluno.recado));
+
+    const lista = el("ol", { class:"lista-mod" });
+    C.modulos.filter(m => !m.final).forEach((m, i) => {
+      const ok = m.aulas.filter(n => a.concluidas[n]).length;
+      const destino = m.aulas.find(n => !a.concluidas[n]) || m.aulas[0];
+      lista.append(el("li", null, el("button", { class:"linha-mod", type:"button", onclick: () => ir({ tipo:"aula", n:destino }) },
+        el("span", { class:"n" }, String(i + 1)),
+        el("span", null, el("span", { class:"t" }, m.nome), el("span", { class:"q" }, m.pergunta)),
+        el("span", { class:"pr" }, ok + " de " + m.aulas.length + " aulas", el("span", { class:"mini" }, el("i", { style:"width:" + Math.round(ok / m.aulas.length * 100) + "%" }))))));
+    });
+    wrap.append(el("section", { class:"bloco" }, el("h2", null, "Módulos"), lista));
+
+    wrap.append(el("section", { class:"bloco" }, el("h2", null, "Como cada aula funciona"),
+      el("ol", { class:"metodo" },
+        el("li", null, el("b", null, "Explicação"), "Leitura de 3 a 6 minutos, com esquemas e exemplos. Da aula 2 em diante, começa com uma pergunta de aquecimento sobre uma aula anterior."),
+        el("li", null, el("b", null, "Prática"), "Um exercício para fazer no Claude, no computador. Você cola o prompt que usou e confere três itens."),
+        el("li", null, el("b", null, "Quiz"), "Três ou quatro perguntas com correção na hora. As alternativas mudam de ordem a cada tentativa."),
+        el("li", null, el("b", null, "Conclusão"), "Você marca a aula como concluída. Ao final, um quiz de 15 perguntas dá o certificado."))));
+
+    wrap.append(el("section", { class:"bloco" }, el("h2", null, "Sobre o curso"),
+      el("p", null, "Segue a estrutura do Claude 101, o curso oficial da Anthropic Academy, com texto original em português e exemplos do dia a dia. O progresso de cada aluno fica salvo neste navegador."),
       C.revisao ? el("p", { class:"revisao" }, C.revisao) : null,
-      el("div", { class:"cards-mod" }, cards),
-      el("div", { class:"bloco" },
-        el("h2", null, "Como cada aula funciona"),
-        el("div", { class:"metodo" },
-          el("div", null, el("b", null, "1. Explicação"), "Leitura de 3 a 6 minutos, com esquemas e exemplos. Da aula 2 em diante, começa com uma pergunta de aquecimento sobre uma aula anterior."),
-          el("div", null, el("b", null, "2. Prática"), "Um exercício para fazer no Claude, no computador. Você cola o prompt que usou e confere três itens."),
-          el("div", null, el("b", null, "3. Quiz"), "Três ou quatro perguntas com correção na hora. As alternativas mudam de ordem a cada tentativa."),
-          el("div", null, el("b", null, "4. Concluir"), "Marque a aula como concluída. Ao final, um quiz de 15 perguntas dá o certificado.")
-        )
-      ),
-      el("div", { class:"rodape-aula" },
-        el("div", null,
-          prox ? el("button", { class:"btn primario", type:"button", onclick: () => ir({ tipo:"aula", n:prox }) }, (concluidas() ? "Continuar na aula " : "Começar pela aula ") + prox + " →")
-               : el("button", { class:"btn primario", type:"button", onclick: () => ir({ tipo:"final" }) }, f && f.aprovado ? "Ver o certificado" : "Fazer o quiz final →")
-        ),
-        el("div", { class:"nav" },
-          el("button", { class:"btn pequeno", type:"button", onclick: () => ir({ tipo:"glossario" }) }, "Glossário"),
-          el("a", { href:"https://academy.claude.com/courses/claude-101", target:"_blank", rel:"noopener", class:"btn pequeno" }, "Curso original (inglês)"))
-      ),
-      blocoFerramentas()
-    );
+      el("div", { class:"nav" },
+        el("button", { class:"btn pequeno", type:"button", onclick: () => ir({ tipo:"glossario" }) }, "Abrir o glossário"),
+        el("a", { href:"https://academy.claude.com/courses/claude-101", target:"_blank", rel:"noopener", class:"btn pequeno" }, "Curso original, em inglês"))));
+
+    wrap.append(el("details", { class:"mais" }, el("summary", null, "Progresso e código de acesso"), blocoFerramentas()));
+    return wrap;
   }
 
   function blocoFerramentas(){
-    const wrap = el("div", { class:"bloco", style:"margin-top:18px" });
+    const wrap = el("div", { class:"bloco" });
     wrap.append(el("h2", null, "Levar o progresso para outro aparelho"));
-    wrap.append(el("p", { class:"nota", style:"margin:0 0 10px" }, "O progresso fica salvo só neste navegador. Para continuar no celular ou em outro computador, copie o código abaixo e cole lá em \"Importar\"."));
+    wrap.append(el("p", null, "O progresso fica salvo só neste navegador. Para continuar no celular ou em outro computador, copie o código abaixo e cole lá em \"Importar\"."));
     const ta = el("textarea", { id:"txtExport", "aria-label":"Código de progresso", placeholder:"Clique em Exportar para gerar o código, ou cole aqui um código e clique em Importar." });
     const conf = el("div", { class:"dialogo" }, "Isso substitui o progresso de " + alunoNome() + " neste navegador. Continuar? ",
       el("button", { class:"btn pequeno", type:"button", onclick: () => { importar(ta.value); conf.hidden = true; } }, "Sim, substituir"),
@@ -715,7 +759,7 @@ textarea.notas{
       el("button", { class:"btn pequeno", type:"button", onclick: () => { if(!ta.value.trim()) { toast("Cole um código primeiro"); return; } conf.hidden = false; } }, "Importar"),
       el("button", { class:"btn pequeno", type:"button", onclick: () => zerar.hidden = false }, "Zerar progresso")
     ), ta, conf, zerar);
-    wrap.append(el("h2", { style:"margin-top:22px" }, "Código de acesso"));
+    wrap.append(el("h2", { style:"margin-top:32px" }, "Código de acesso"));
     const troca = el("div", { class:"porta", style:"margin:0; max-width:none" });
     const avisoTroca = el("p", { class:"erro-porta", role:"alert" }); avisoTroca.hidden = true;
     const formTroca = formCriar(estado.alunoAtual, "Salvar código novo",
@@ -750,8 +794,8 @@ textarea.notas{
     const aula = C.aulas[n], a = A(), m = moduloDaAula(n), p = praticaDe(n);
     const wrap = el("div");
     const cab = el("div", { class:"aula-cab" },
-      el("div", { class:"eyebrow" }, el("b", null, "Aula " + n + " de 13"), el("span", null, m.nome), el("span", null, "Leitura " + minutosLeitura(aula) + " min · Prática " + (p.min || 10) + " min")),
       el("h1", null, aula.titulo),
+      el("p", { class:"meta" }, "Aula " + n + " de 13", el("span", { class:"sep" }, "·"), m.nome, el("span", { class:"sep" }, "·"), "Leitura " + minutosLeitura(aula) + " min", el("span", { class:"sep" }, "·"), "Prática " + (p.min || 10) + " min"),
       el("p", { class:"resumo" }, aula.resumo)
     );
     const selos = el("div", { class:"selos" });
@@ -759,30 +803,31 @@ textarea.notas{
     if(aula.plano) selos.append(el("span", { class:"selo" }, aula.plano));
     if(aula.oficial) selos.append(el("a", { class:"link-oficial", href:"https://academy.claude.com/courses/claude-101/" + aula.oficial, target:"_blank", rel:"noopener" }, "Aula original em inglês, com vídeo"));
     cab.append(selos);
-    if(a.concluidas[n]) cab.append(el("span", { class:"selo-feita" }, "✓ Aula concluída"));
+    if(a.concluidas[n]) selos.prepend(el("span", { class:"selo-feita" }, icone("check"), "Aula concluída"));
     wrap.append(cab);
 
-    wrap.append(el("div", { class:"bloco" },
-      el("h2", null, "Nesta aula"),
-      el("p", { style:"color:var(--texto-2); margin-bottom:6px" }, "Ao final, você vai conseguir:"),
+    wrap.append(el("div", { class:"objetivos-bloco" },
+      el("p", null, "Ao final desta aula, você vai conseguir:"),
       el("ul", { class:"objetivos" }, aula.objetivos.map(o => el("li", null, o)))
     ));
 
-    const aq = blocoAquecimento(n); if(aq) wrap.append(aq);
-    aula.secoes.forEach(x => wrap.append(el("section", { class:"secao" }, el("h2", null, x.h), el("div", { html:x.html }))));
-    const tr = blocoTreino(n); if(tr) wrap.append(tr);
-    wrap.append(blocoPratica(n));
-    wrap.append(blocoQuiz(n));
+    const indice = [];
+    const aq = blocoAquecimento(n); if(aq){ aq.classList.add("primeiro"); wrap.append(aq); indice.push({ rotulo:"Aquecimento", alvo:aq }); }
+    aula.secoes.forEach((x, k) => { const sec = el("section", { class:"secao" + (k === 0 ? " primeira" : "") }, el("h2", null, x.h), el("div", { html:x.html })); wrap.append(sec); indice.push({ rotulo:x.h, alvo:sec }); });
+    const tr = blocoTreino(n); if(tr){ wrap.append(tr); indice.push({ rotulo:"Treino", alvo:tr, grupo:true }); }
+    const pr = blocoPratica(n); wrap.append(pr); indice.push({ rotulo:"Prática", alvo:pr, grupo:!tr });
+    const qz = blocoQuiz(n); wrap.append(qz); indice.push({ rotulo:"Quiz", alvo:qz });
+    setTimeout(() => { if(tela.tipo === "aula" && tela.n === n && livre()) montarTrilho(indice); }, 0);
 
     /* rodapé: concluir + navegação */
     const podeConcluir = !!a.quiz[n];
     const btnConcluir = el("button", { class:"btn " + (a.concluidas[n] ? "feito" : "primario"), type:"button", disabled: podeConcluir ? null : "disabled",
       onclick: () => { a.concluidas[n] = !a.concluidas[n]; salvar(); render(); toast(a.concluidas[n] ? "Aula " + n + " concluída" : "Marcação removida"); } },
-      a.concluidas[n] ? "✓ Concluída (desfazer)" : "Marcar aula como concluída");
+      a.concluidas[n] ? icone("check") : null, a.concluidas[n] ? "Concluída (desfazer)" : "Marcar aula como concluída");
     const nav = el("div", { class:"nav" });
-    if(n > 1) nav.append(el("button", { class:"btn", type:"button", onclick: () => ir({ tipo:"aula", n:n-1 }) }, "← Aula " + (n-1)));
-    if(n < 13) nav.append(el("button", { class:"btn", type:"button", onclick: () => ir({ tipo:"aula", n:n+1 }) }, "Aula " + (n+1) + " →"));
-    else nav.append(el("button", { class:"btn", type:"button", onclick: () => ir({ tipo:"final" }) }, "Quiz final →"));
+    if(n > 1) nav.append(el("button", { class:"btn", type:"button", onclick: () => ir({ tipo:"aula", n:n-1 }) }, icone("voltar"), "Aula " + (n-1)));
+    if(n < 13) nav.append(el("button", { class:"btn", type:"button", onclick: () => ir({ tipo:"aula", n:n+1 }) }, "Aula " + (n+1), icone("seta")));
+    else nav.append(el("button", { class:"btn", type:"button", onclick: () => ir({ tipo:"final" }) }, "Quiz final", icone("seta")));
     const rod = el("div", { class:"rodape-aula" }, btnConcluir, nav);
     if(!podeConcluir) rod.append(el("div", { class:"aviso-concluir" }, "Responda o quiz da aula para liberar a conclusão."));
     wrap.append(rod);
@@ -800,7 +845,7 @@ textarea.notas{
     const qs = C.aulas[origem].quiz, q = qs[Math.floor(r() * qs.length)];
     const ord = ordens([q], a.ordem[chave] + 7)[0];
     const b = el("div", { class:"bloco aquecimento" });
-    b.append(el("span", { class:"tag" }, "Para aquecer"), el("h2", null, "Uma pergunta da aula " + origem),
+    b.append(el("h2", null, "Aquecimento: uma pergunta da aula " + origem),
       el("p", { style:"color:var(--texto-2)" }, "Tente responder de memória, antes de ler a aula de hoje. Não conta para a nota."));
     const pintar = () => {
       b.querySelectorAll(".quiz-q").forEach(x => x.remove());
@@ -831,7 +876,7 @@ textarea.notas{
     const placar = el("p", { class:"salvo" });
     const atualiza = () => { const x = c.situacao(); placar.textContent = x.respondidas ? x.certas + " de " + x.total + " certas" : ""; };
     const c = blocoClassificar(t, "t" + n, atualiza);
-    b.append(el("span", { class:"tag" }, "Treino rápido"), el("h2", null, t.titulo), el("p", null, t.intro), c.el, placar);
+    b.append(el("h2", null, "Treino: " + t.titulo), el("p", null, t.intro), c.el, placar);
     atualiza();
     return b;
   }
@@ -842,7 +887,9 @@ textarea.notas{
     a.evid = a.evid || {};
     const ev = a.evid[n] || { prompt:"", crit:[] };
     const b = el("div", { class:"bloco pratica-bloco" });
-    b.append(el("span", { class:"tag" }, p.doAluno ? "Na prática · versão de " + alunoNome() : "Na prática"), el("h2", null, p.titulo), el("p", null, p.intro));
+    b.append(el("h2", null, "Prática: " + p.titulo));
+    if(p.doAluno) b.append(el("p", { class:"meta", style:"margin-bottom:8px" }, "Exemplos na versão de " + alunoNome()));
+    b.append(el("p", null, p.intro));
     if(p.passos) b.append(el("ol", { class:"passos" }, p.passos.map(x => el("li", null, x))));
     if(p.prompt){
       b.append(el("p", { class:"prompt-titulo" }, "Prompt sugerido (adapte os colchetes)"));
@@ -868,7 +915,8 @@ textarea.notas{
       const r = avaliar();
       const feita = r.mexeu ? r.feita : !!a.pratica[n];   // marcação de versão anterior vale enquanto não for refeita
       status.classList.toggle("on", feita);
-      status.textContent = feita ? "✓ Prática feita" : "Para dar a prática por feita, falta " + r.falta.join(" e ") + ".";
+      status.textContent = "";
+      if(feita) status.append(icone("check"), "Prática feita"); else status.append("Para dar a prática por feita, falta " + r.falta.join(" e ") + ".");
     };
     const mudou = () => {
       const r = avaliar();
@@ -942,15 +990,14 @@ textarea.notas{
   function telaGlossario(){
     const wrap = el("div", { class:"glossario" });
     wrap.append(el("div", { class:"aula-cab" },
-      el("div", { class:"eyebrow" }, el("b", null, "Consulta"), el("span", null, (C.glossario || []).length + " termos")),
       el("h1", null, "Glossário"),
-      el("p", { class:"resumo" }, "Os termos que aparecem no curso, em ordem alfabética, com a aula em que cada um é explicado.")
+      el("p", { class:"resumo" }, "Os " + (C.glossario || []).length + " termos que aparecem no curso, em ordem alfabética, com a aula em que cada um é explicado.")
     ));
     const dl = el("dl");
     (C.glossario || []).slice().sort((x, y) => x.t.localeCompare(y.t, "pt")).forEach(g => {
       dl.append(el("dt", null, g.t), el("dd", null, g.d, el("button", { class:"ref", type:"button", onclick: () => ir({ tipo:"aula", n:g.aula }) }, "Aula " + g.aula)));
     });
-    wrap.append(el("div", { class:"bloco" }, dl));
+    wrap.append(dl);
     return wrap;
   }
 
@@ -1023,8 +1070,8 @@ textarea.notas{
     const a = A(), Q = C.quizFinal;
     const wrap = el("div");
     wrap.append(el("div", { class:"aula-cab" },
-      el("div", { class:"eyebrow" }, el("b", null, "Conclusão"), el("span", null, Q.perguntas.length + " perguntas"), el("span", null, "8 min")),
       el("h1", null, "Quiz final e certificado"),
+      el("p", { class:"meta" }, Q.perguntas.length + " perguntas", el("span", { class:"sep" }, "·"), "Cerca de 8 minutos"),
       el("p", { class:"resumo" }, "Quinze perguntas sobre o curso inteiro. Acerte pelo menos " + Math.round(Q.minimo*100) + "% para ganhar o certificado em nome de " + alunoNome() + ". A correção aparece quando você entregar. Pode refazer quantas vezes quiser.")
     ));
     const faltam = [1,2,3,4,5,6,7,8,9,10,11,12,13].filter(n => !a.concluidas[n]);
