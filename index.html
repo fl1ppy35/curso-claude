@@ -88,6 +88,23 @@ b{font-weight:700}
 .topo .espaco{flex:1}
 .aluno-sel{display:flex; align-items:center; gap:8px}
 .aluno-sel label{font-size:.8rem; color:var(--texto-2); text-transform:uppercase; letter-spacing:.06em}
+#nomeAluno{font-weight:700; white-space:nowrap}
+/* trava por código de acesso: com o perfil fechado, nada de progresso aparece */
+body.trancado .lateral, body.trancado .progresso-topo, body.trancado .aluno-sel, body.trancado .btn-menu{display:none !important}
+body.trancado .app{grid-template-columns:1fr}
+.porta{max-width:540px; margin:5vh auto 0}
+.porta h1{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:600; margin-bottom:10px}
+.porta .lista-alunos{display:flex; flex-direction:column; gap:10px; margin:20px 0}
+.cartao-aluno{display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; text-align:left; padding:14px 16px; border:1px solid var(--linha); border-radius:10px; background:var(--superficie); cursor:pointer; font-size:1.1rem; font-weight:700}
+.cartao-aluno:hover{background:var(--superficie-2); border-color:var(--acento)}
+.cartao-aluno small{font-weight:400; font-size:.85rem; color:var(--texto-2)}
+.porta form{display:flex; flex-direction:column; gap:12px; align-items:flex-start; margin-top:16px}
+.porta label{font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-2); display:flex; flex-direction:column; gap:6px}
+.codigo{font:inherit; font-size:1.7rem; letter-spacing:.45em; width:8.2ch; box-sizing:content-box; text-align:center; padding:8px 4px 8px 14px; border:1px solid var(--linha); border-radius:10px; background:var(--superficie); color:var(--texto); -webkit-text-security:disc; font-variant-numeric:tabular-nums}
+.campo-texto{font:inherit; padding:8px 12px; border:1px solid var(--linha); border-radius:8px; background:var(--superficie); color:var(--texto)}
+.erro-porta{color:var(--errado); background:var(--errado-suave); border-radius:8px; padding:8px 12px; margin:0}
+.porta .acoes{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.link-botao{font:inherit; font-size:.9rem; color:var(--acento); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline}
 .aluno-sel select{
   font:inherit; font-size:.95rem; padding:6px 10px; border-radius:8px;
   border:1px solid var(--linha); background:var(--superficie-2); color:var(--texto);
@@ -374,8 +391,8 @@ textarea.notas{
   <div class="espaco"></div>
   <div class="progresso-topo" aria-live="polite"><div class="barra"><i id="barraProg"></i></div><span id="txtProg"><span class="longo">0 de 13</span><span class="curto">0/13</span></span></div>
   <div class="aluno-sel">
-    <label for="selAluno">Aluno</label>
-    <select id="selAluno" aria-label="Quem está estudando"></select>
+    <span id="nomeAluno"></span>
+    <button class="btn pequeno" id="btnTrocar" type="button">Trocar de aluno</button>
   </div>
 </header>
 
@@ -401,7 +418,7 @@ textarea.notas{
   /* ---------- estado ---------- */
   const VQ = C.versaoQuiz || 1;
   function vazio(){ return { concluidas:{}, pratica:{}, notas:{}, quiz:{}, classif:{}, ordem:{}, evid:{}, rev:{}, final:null, vq:VQ }; }
-  let estado = { alunoAtual: C.alunos[0].id, alunos: {} };
+  let estado = { alunoAtual: C.alunos[0].id, alunos: {}, travas: {} };
   C.alunos.forEach(a => estado.alunos[a.id] = vazio());
 
   function carregar(){
@@ -419,6 +436,7 @@ textarea.notas{
           estado.alunos[a.id] = novo;
         });
         if(o.alunoAtual && estado.alunos[o.alunoAtual]) estado.alunoAtual = o.alunoAtual;
+        if(o.travas) C.alunos.forEach(a => { if(o.travas[a.id] && o.travas[a.id].h) estado.travas[a.id] = o.travas[a.id]; });
       }
     }catch(e){}
   }
@@ -486,13 +504,100 @@ textarea.notas{
   $("#navInicio").addEventListener("click", () => ir({ tipo:"inicio" }));
   $("#navGlossario").addEventListener("click", () => ir({ tipo:"glossario" }));
 
-  /* ---------- seletor de aluno ---------- */
-  const sel = $("#selAluno");
-  C.alunos.forEach(a => sel.append(el("option", { value:a.id }, a.nome)));
-  sel.addEventListener("change", () => { estado.alunoAtual = sel.value; salvar(); render(); toast("Progresso de " + alunoNome()); });
+  /* ---------- trava por código de acesso ---------- */
+  // Cada perfil abre com um código de 4 dígitos. É uma trava de tela para uso em família:
+  // os dados continuam no armazenamento do navegador, então não é um cofre.
+  const CH_SESSAO = "cursoClaude.sessao";
+  let destravado = null;                                   // perfil aberto nesta aba
+  let porta = { etapa:"escolher", id:null, msg:"" };
+  function livre(){ return !!destravado && destravado === estado.alunoAtual && !!estado.travas[destravado]; }
+  function lerSessao(){ try{ const v = sessionStorage.getItem(CH_SESSAO); if(v && estado.alunos[v] && estado.travas[v]){ destravado = v; estado.alunoAtual = v; } }catch(e){} }
+  function gravarSessao(){ try{ if(destravado) sessionStorage.setItem(CH_SESSAO, destravado); else sessionStorage.removeItem(CH_SESSAO); }catch(e){} }
+  function cyrb53(str){
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for(let i = 0, ch; i < str.length; i++){ ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function embaralhaCodigo(codigo, sal){ let h = ""; for(let r = 0; r < 300; r++) h = cyrb53(sal + ":" + codigo + ":" + h).toString(36); return h; }
+  function definirCodigo(id, codigo){ const sal = Math.random().toString(36).slice(2) + Date.now().toString(36); estado.travas[id] = { sal, h: embaralhaCodigo(codigo, sal), erros:0, ate:0 }; }
+  function abrirPerfil(id){
+    destravado = id; estado.alunoAtual = id; porta = { etapa:"escolher", id:null, msg:"" };
+    salvar(); gravarSessao(); render(); window.scrollTo({ top:0, behavior:"auto" }); toast("Olá, " + alunoNome());
+  }
+  function fecharPerfil(){ destravado = null; gravarSessao(); porta = { etapa:"escolher", id:null, msg:"" }; fecharMenu(); render(); window.scrollTo({ top:0, behavior:"auto" }); }
+  $("#btnTrocar").addEventListener("click", fecharPerfil);
+  function campoCodigo(id, rotulo){
+    const inp = el("input", { class:"codigo", id, type:"text", inputmode:"numeric", pattern:"[0-9]*", maxlength:"4", autocomplete:"off", "aria-label":rotulo });
+    inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 4); });
+    return inp;
+  }
+  // formulário de criação de código (primeiro acesso, código esquecido e troca de código)
+  function formCriar(id, textoBotao, aoCriar, aoErro){
+    const c1 = campoCodigo("codNovo", "Código de 4 dígitos"), c2 = campoCodigo("codRepete", "Repita o código");
+    return el("form", { onsubmit: e => {
+        e.preventDefault();
+        if(!/^\d{4}$/.test(c1.value)) return aoErro("O código precisa ter 4 números.");
+        if(c1.value !== c2.value) return aoErro("Os dois códigos não são iguais. Digite de novo.");
+        definirCodigo(id, c1.value); salvar(); aoCriar();
+      } },
+      el("label", null, "Código de 4 dígitos", c1), el("label", null, "Repita o código", c2),
+      el("div", { class:"acoes" }, el("button", { class:"btn primario", type:"submit" }, textoBotao)));
+  }
+  function telaPorta(){
+    const wrap = el("div", { class:"porta" });
+    const nomeDe = id => C.alunos.find(a => a.id === id).nome;
+    const irPara = (etapa, id) => { porta = { etapa, id, msg:"" }; render(); };
+    const erro = m => { porta.msg = m; render(); };
+    const voltar = () => el("button", { class:"link-botao", type:"button", onclick: () => irPara("escolher", null) }, "← Escolher outro aluno");
+    const aviso = () => porta.msg ? el("p", { class:"erro-porta", role:"alert" }, porta.msg) : "";   // "" e não null: append nativo escreveria "null"
+    if(porta.etapa === "criar"){
+      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Primeiro acesso")), el("h1", null, "Crie o seu código, " + nomeDe(porta.id)),
+        el("p", null, "Quatro números que só você sabe. Você vai digitar esse código toda vez que abrir o curso neste navegador."), aviso(),
+        formCriar(porta.id, "Criar código e entrar", () => abrirPerfil(porta.id), erro), el("p", { style:"margin-top:18px" }, voltar()));
+    } else if(porta.etapa === "entrar"){
+      const c = campoCodigo("codEntrar", "Código de acesso de " + nomeDe(porta.id));
+      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Perfil fechado")), el("h1", null, "Olá, " + nomeDe(porta.id)),
+        el("p", null, "Digite o seu código de 4 dígitos."), aviso(),
+        el("form", { onsubmit: e => {
+            e.preventDefault();
+            const t = estado.travas[porta.id], agora = Date.now();
+            if(t.ate && t.ate > agora) return erro("Muitas tentativas. Espere " + Math.ceil((t.ate - agora) / 1000) + " segundos e tente de novo.");
+            if(embaralhaCodigo(c.value, t.sal) === t.h){ t.erros = 0; t.ate = 0; abrirPerfil(porta.id); return; }
+            t.erros = (t.erros || 0) + 1;
+            if(t.erros >= 5){ t.erros = 0; t.ate = agora + 30000; salvar(); return erro("Código incorreto. Foram muitas tentativas: espere 30 segundos."); }
+            salvar(); erro("Código incorreto. Tente de novo.");
+          } },
+          el("label", null, "Código de acesso", c),
+          el("div", { class:"acoes" }, el("button", { class:"btn primario", type:"submit" }, "Entrar"),
+            el("button", { class:"link-botao", type:"button", onclick: () => irPara("esqueci", porta.id) }, "Esqueci o código"))),
+        el("p", { style:"margin-top:18px" }, voltar()));
+    } else if(porta.etapa === "esqueci"){
+      const conf = el("input", { class:"campo-texto", id:"confApagar", type:"text", autocomplete:"off", "aria-label":"Digite APAGAR para confirmar" });
+      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Código esquecido")), el("h1", null, "Recomeçar o perfil de " + nomeDe(porta.id)),
+        el("p", null, "Sem o código não dá para abrir este perfil. A saída é apagar o progresso de " + nomeDe(porta.id) + " neste navegador e começar de novo, com um código novo. Isso não tem volta."), aviso(),
+        el("form", { onsubmit: e => {
+            e.preventDefault();
+            if(conf.value.trim().toUpperCase() !== "APAGAR") return erro("Para confirmar, digite APAGAR.");
+            estado.alunos[porta.id] = vazio(); delete estado.travas[porta.id]; salvar(); irPara("criar", porta.id);
+          } },
+          el("label", null, "Digite APAGAR para confirmar", conf),
+          el("div", { class:"acoes" }, el("button", { class:"btn", type:"submit" }, "Apagar o progresso e criar código novo"))),
+        el("p", { style:"margin-top:18px" }, voltar()));
+    } else {
+      wrap.append(el("div", { class:"eyebrow" }, el("b", null, "Claude 101 em português")), el("h1", null, "Quem vai estudar?"),
+        el("p", null, "Cada aluno abre o próprio perfil com um código de 4 dígitos. Um aluno não vê o progresso, as respostas nem as anotações do outro."),
+        el("div", { class:"lista-alunos" }, C.alunos.map(a => el("button", { class:"cartao-aluno", type:"button",
+          onclick: () => irPara(estado.travas[a.id] ? "entrar" : "criar", a.id) },
+          el("span", null, a.nome), el("small", null, estado.travas[a.id] ? "Entrar com o código" : "Primeiro acesso: criar código")))));
+    }
+    return wrap;
+  }
 
   /* ---------- sumário ---------- */
   function renderSumario(){
+    if(!livre()) return;
     const s = $("#sumario"); s.innerHTML = "";
     const a = A();
     C.modulos.forEach((m, i) => {
@@ -527,13 +632,21 @@ textarea.notas{
     $("#barraProg").style.width = Math.round(n/TOTAL*100) + "%";
     $("#txtProg .longo").textContent = n + " de " + TOTAL;
     $("#txtProg .curto").textContent = n + "/" + TOTAL;
-    sel.value = estado.alunoAtual;
+    $("#nomeAluno").textContent = alunoNome();
   }
 
   /* ---------- telas ---------- */
   function render(){
-    renderSumario();
+    const aberto = livre();
+    document.body.classList.toggle("trancado", !aberto);
     const c = $("#conteudo"); c.innerHTML = "";
+    if(!aberto){
+      $("#sumario").innerHTML = "";
+      c.append(telaPorta());
+      setTimeout(() => { const i = $(".porta input"); if(i) i.focus(); }, 0);
+      return;
+    }
+    renderSumario();
     if(tela.tipo === "aula") c.append(telaAula(tela.n));
     else if(tela.tipo === "final") c.append(telaFinal());
     else if(tela.tipo === "glossario") c.append(telaGlossario());
@@ -602,6 +715,15 @@ textarea.notas{
       el("button", { class:"btn pequeno", type:"button", onclick: () => { if(!ta.value.trim()) { toast("Cole um código primeiro"); return; } conf.hidden = false; } }, "Importar"),
       el("button", { class:"btn pequeno", type:"button", onclick: () => zerar.hidden = false }, "Zerar progresso")
     ), ta, conf, zerar);
+    wrap.append(el("h2", { style:"margin-top:22px" }, "Código de acesso"));
+    const troca = el("div", { class:"porta", style:"margin:0; max-width:none" });
+    const avisoTroca = el("p", { class:"erro-porta", role:"alert" }); avisoTroca.hidden = true;
+    const formTroca = formCriar(estado.alunoAtual, "Salvar código novo",
+      () => { toast("Código de acesso trocado"); render(); },
+      m => { avisoTroca.textContent = m; avisoTroca.hidden = false; });
+    troca.append(avisoTroca, formTroca); troca.hidden = true;
+    wrap.append(el("p", null, "O código de 4 dígitos abre só o perfil de " + alunoNome() + ". Ele vale neste navegador."),
+      el("div", { class:"ferramentas", style:"margin-top:0" }, el("button", { class:"btn pequeno", type:"button", onclick: () => { troca.hidden = !troca.hidden; } }, "Trocar o meu código")), troca);
     return wrap;
   }
   function importar(txt){
@@ -976,6 +1098,7 @@ textarea.notas{
 
   /* ---------- início ---------- */
   carregar();
+  lerSessao();
   tela = lerHash();
   render();
   window.addEventListener("hashchange", () => { const t = lerHash(); if(JSON.stringify(t) !== JSON.stringify(tela)){ tela = t; render(); window.scrollTo({ top:0, behavior:"auto" }); } });

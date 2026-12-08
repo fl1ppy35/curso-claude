@@ -14,6 +14,14 @@ exportação para levar a outro aparelho.
 O conteúdo foi conferido com o curso oficial em dezembro de 2026. O curso oficial muda
 a cada poucos meses, então vale reconferir antes de mexer no texto das aulas.
 
+## Perfis e código de acesso
+
+Cada aluno abre o próprio perfil com um código de 4 dígitos, criado no primeiro acesso.
+Com o perfil fechado, a página não mostra progresso, respostas nem anotações de ninguém.
+É uma trava de tela para uso em família: os dados continuam no armazenamento do navegador,
+então não protege contra quem souber inspecioná-lo. Quem esquece o código só recupera o
+perfil apagando o progresso dele.
+
 ## Como abrir
 
 - Localmente: abra `index.html` no navegador.
